@@ -1,0 +1,29 @@
+{
+  "name": "defi-analysis",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ZKP DeFi Benchmarking — Groth16 vs PLONK across Uniswap V2, Uniswap V3 tick math, Curve StableSwap, and Aave health factor.",
+  "author": "AHSharan",
+  "license": "MIT",
+  "scripts": {
+    "compute-inputs:v2": "node scripts/compute_inputs.js uniswap_v2",
+    "build:v2": "bash scripts/build.sh uniswap_v2",
+    "bench:v2": "bash scripts/benchmark.sh uniswap_v2 inputs/uniswap_v2_input.json 10",
+    "test": "hardhat test",
+    "gas": "REPORT_GAS=true hardhat test"
+  },
+  "dependencies": {
+    "circomlib": "^2.0.5",
+    "circomlibjs": "^0.1.7",
+    "snarkjs": "^0.7.5"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "hardhat": "^2.22.17",
+    "hardhat-gas-reporter": "^2.3.0",
+    "chai": "^4.5.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

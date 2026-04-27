@@ -1,0 +1,45 @@
+# Node / npm
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# Hardhat
+cache/
+artifacts/
+typechain/
+typechain-types/
+
+# Build artifacts (compiled circuits, witnesses, proofs, zkeys)
+build/*
+!build/.gitkeep
+
+# Powers of Tau ceremony files (large, downloaded separately)
+*.ptau
+
+# Generated proofs / public signals
+proof_*.json
+public_*.json
+witness.wtns
+
+# Auto-generated Solidity verifiers (regenerate from zkey)
+contracts/*Verifier.sol
+
+# Benchmark output
+benchmarks/*.json
+benchmarks/*.csv
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Env / secrets
+.env
+.env.local
