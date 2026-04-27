@@ -8,7 +8,9 @@
   "scripts": {
     "compute-inputs:v2": "node scripts/compute_inputs.js uniswap_v2",
     "build:v2": "bash scripts/build.sh uniswap_v2",
-    "bench:v2": "bash scripts/benchmark.sh uniswap_v2 inputs/uniswap_v2_input.json 10",
+    "bench:v2": "node scripts/benchmark.js uniswap_v2 inputs/uniswap_v2_input.json 10",
+    "bench:v2:legacy": "bash scripts/benchmark.sh uniswap_v2 inputs/uniswap_v2_input.json 10",
+    "summarize:v2": "node scripts/summarize.js benchmarks/uniswap_v2_results.json",
     "test": "hardhat test",
     "gas": "cross-env REPORT_GAS=true hardhat test"
   },
