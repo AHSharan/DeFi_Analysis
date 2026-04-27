@@ -10,7 +10,7 @@
     "build:v2": "bash scripts/build.sh uniswap_v2",
     "bench:v2": "bash scripts/benchmark.sh uniswap_v2 inputs/uniswap_v2_input.json 10",
     "test": "hardhat test",
-    "gas": "REPORT_GAS=true hardhat test"
+    "gas": "cross-env REPORT_GAS=true hardhat test"
   },
   "dependencies": {
     "circomlib": "^2.0.5",
@@ -19,9 +19,10 @@
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "chai": "^4.5.0",
+    "cross-env": "^7.0.3",
     "hardhat": "^2.22.17",
-    "hardhat-gas-reporter": "^2.3.0",
-    "chai": "^4.5.0"
+    "hardhat-gas-reporter": "^2.3.0"
   },
   "engines": {
     "node": ">=18.0.0"
