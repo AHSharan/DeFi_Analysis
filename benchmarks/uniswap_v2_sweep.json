@@ -1,0 +1,337 @@
+{
+  "circuit": "uniswap_v2",
+  "regimes": [
+    "small",
+    "medium",
+    "large",
+    "boundary",
+    "worst_case"
+  ],
+  "n_per_regime": 30,
+  "metrics": {
+    "witness_ms": {
+      "small": {
+        "mean": 28.61,
+        "stddev": 8.12,
+        "min": 24.375,
+        "max": 70.15
+      },
+      "medium": {
+        "mean": 26.91,
+        "stddev": 2.32,
+        "min": 23.913,
+        "max": 34.793
+      },
+      "large": {
+        "mean": 27.23,
+        "stddev": 3.84,
+        "min": 24.351,
+        "max": 44.304
+      },
+      "boundary": {
+        "mean": 27.32,
+        "stddev": 7.84,
+        "min": 23.709,
+        "max": 69.157
+      },
+      "worst_case": {
+        "mean": 27,
+        "stddev": 5.38,
+        "min": 24.076,
+        "max": 47.91
+      }
+    },
+    "groth16_prove_ms": {
+      "small": {
+        "mean": 420.15,
+        "stddev": 1972.7,
+        "min": 46.121,
+        "max": 11043.428
+      },
+      "medium": {
+        "mean": 55.9,
+        "stddev": 9.04,
+        "min": 46.71,
+        "max": 87.315
+      },
+      "large": {
+        "mean": 64.44,
+        "stddev": 37.01,
+        "min": 46.594,
+        "max": 217.931
+      },
+      "boundary": {
+        "mean": 136.82,
+        "stddev": 426.03,
+        "min": 44.999,
+        "max": 2429.957
+      },
+      "worst_case": {
+        "mean": 168.23,
+        "stddev": 613.67,
+        "min": 46.495,
+        "max": 3472.58
+      }
+    },
+    "groth16_verify_ms": {
+      "small": {
+        "mean": 10.53,
+        "stddev": 11.1,
+        "min": 6.951,
+        "max": 67.866
+      },
+      "medium": {
+        "mean": 8.1,
+        "stddev": 1.65,
+        "min": 6.733,
+        "max": 15.817
+      },
+      "large": {
+        "mean": 8.72,
+        "stddev": 3.94,
+        "min": 6.924,
+        "max": 29.29
+      },
+      "boundary": {
+        "mean": 7.88,
+        "stddev": 1.14,
+        "min": 6.697,
+        "max": 11.323
+      },
+      "worst_case": {
+        "mean": 8,
+        "stddev": 1.49,
+        "min": 6.768,
+        "max": 12.726
+      }
+    },
+    "groth16_size_B": {
+      "small": {
+        "mean": 722.8,
+        "stddev": 1.42,
+        "min": 720,
+        "max": 725
+      },
+      "medium": {
+        "mean": 722.67,
+        "stddev": 1.27,
+        "min": 720,
+        "max": 725
+      },
+      "large": {
+        "mean": 723.3,
+        "stddev": 1.44,
+        "min": 720,
+        "max": 725
+      },
+      "boundary": {
+        "mean": 722.5,
+        "stddev": 1.86,
+        "min": 718,
+        "max": 725
+      },
+      "worst_case": {
+        "mean": 722.87,
+        "stddev": 1.59,
+        "min": 719,
+        "max": 725
+      }
+    },
+    "plonk_prove_ms": {
+      "small": {
+        "mean": 884.29,
+        "stddev": 403.47,
+        "min": 720.494,
+        "max": 3012.534
+      },
+      "medium": {
+        "mean": 859.79,
+        "stddev": 242.61,
+        "min": 712.777,
+        "max": 2097.749
+      },
+      "large": {
+        "mean": 799.08,
+        "stddev": 73.67,
+        "min": 704.26,
+        "max": 1002.457
+      },
+      "boundary": {
+        "mean": 895.25,
+        "stddev": 728.27,
+        "min": 701.716,
+        "max": 4808.132
+      },
+      "worst_case": {
+        "mean": 858.78,
+        "stddev": 560.35,
+        "min": 688.067,
+        "max": 3868.153
+      }
+    },
+    "plonk_verify_ms": {
+      "small": {
+        "mean": 9.53,
+        "stddev": 2.35,
+        "min": 8.645,
+        "max": 22.031
+      },
+      "medium": {
+        "mean": 9.34,
+        "stddev": 0.81,
+        "min": 8.567,
+        "max": 12.556
+      },
+      "large": {
+        "mean": 9.81,
+        "stddev": 2.83,
+        "min": 8.658,
+        "max": 24.832
+      },
+      "boundary": {
+        "mean": 9.85,
+        "stddev": 4.23,
+        "min": 8.671,
+        "max": 32.542
+      },
+      "worst_case": {
+        "mean": 9.44,
+        "stddev": 2.05,
+        "min": 8.426,
+        "max": 17.127
+      }
+    },
+    "plonk_size_B": {
+      "small": {
+        "mean": 2099.4,
+        "stddev": 3.05,
+        "min": 2092,
+        "max": 2105
+      },
+      "medium": {
+        "mean": 2099.57,
+        "stddev": 2.72,
+        "min": 2094,
+        "max": 2107
+      },
+      "large": {
+        "mean": 2098.57,
+        "stddev": 3.18,
+        "min": 2093,
+        "max": 2105
+      },
+      "boundary": {
+        "mean": 2098.9,
+        "stddev": 2.69,
+        "min": 2092,
+        "max": 2104
+      },
+      "worst_case": {
+        "mean": 2098.03,
+        "stddev": 2.75,
+        "min": 2092,
+        "max": 2103
+      }
+    }
+  },
+  "input_dependence": {
+    "witness_ms": {
+      "regime_means": [
+        28.61,
+        26.91,
+        27.23,
+        27.32,
+        27
+      ],
+      "cross_regime_mean": 27.414,
+      "cross_regime_stddev": 0.616,
+      "pooled_within_stddev": 5.941,
+      "ratio_cross_to_within": 0.104,
+      "likely_input_independent": true
+    },
+    "groth16_prove_ms": {
+      "regime_means": [
+        420.15,
+        55.9,
+        64.44,
+        136.82,
+        168.23
+      ],
+      "cross_regime_mean": 169.108,
+      "cross_regime_stddev": 132.542,
+      "pooled_within_stddev": 943.514,
+      "ratio_cross_to_within": 0.14,
+      "likely_input_independent": false
+    },
+    "groth16_verify_ms": {
+      "regime_means": [
+        10.53,
+        8.1,
+        8.72,
+        7.88,
+        8
+      ],
+      "cross_regime_mean": 8.646,
+      "cross_regime_stddev": 0.986,
+      "pooled_within_stddev": 5.385,
+      "ratio_cross_to_within": 0.183,
+      "likely_input_independent": false
+    },
+    "groth16_size_B": {
+      "regime_means": [
+        722.8,
+        722.67,
+        723.3,
+        722.5,
+        722.87
+      ],
+      "cross_regime_mean": 722.828,
+      "cross_regime_stddev": 0.268,
+      "pooled_within_stddev": 1.529,
+      "ratio_cross_to_within": 0.175,
+      "likely_input_independent": true
+    },
+    "plonk_prove_ms": {
+      "regime_means": [
+        884.29,
+        859.79,
+        799.08,
+        895.25,
+        858.78
+      ],
+      "cross_regime_mean": 859.438,
+      "cross_regime_stddev": 33.298,
+      "pooled_within_stddev": 462.913,
+      "ratio_cross_to_within": 0.072,
+      "likely_input_independent": true
+    },
+    "plonk_verify_ms": {
+      "regime_means": [
+        9.53,
+        9.34,
+        9.81,
+        9.85,
+        9.44
+      ],
+      "cross_regime_mean": 9.594,
+      "cross_regime_stddev": 0.202,
+      "pooled_within_stddev": 2.694,
+      "ratio_cross_to_within": 0.075,
+      "likely_input_independent": true
+    },
+    "plonk_size_B": {
+      "regime_means": [
+        2099.4,
+        2099.57,
+        2098.57,
+        2098.9,
+        2098.03
+      ],
+      "cross_regime_mean": 2098.894,
+      "cross_regime_stddev": 0.559,
+      "pooled_within_stddev": 2.885,
+      "ratio_cross_to_within": 0.194,
+      "likely_input_independent": true
+    }
+  }
+}

@@ -1,0 +1,39 @@
+========================================
+Benchmarking uniswap_v2
+  input:  inputs/uniswap_v2_input_large.json
+  runs:   30  (+1 warmup, discarded)
+========================================
+warmup:  wtns  29.5 ms   g16(prove  294.7 verify  10.3 720B)   plk(prove  776.5 verify  11.1 2100B)
+run 01/30:  wtns  26.7 ms   g16(prove   60.5 verify   7.8 722B)   plk(prove  881.6 verify   9.5 2100B)
+run 02/30:  wtns  27.0 ms   g16(prove   49.3 verify   7.7 724B)   plk(prove  746.9 verify  10.4 2102B)
+run 03/30:  wtns  35.6 ms   g16(prove  217.9 verify  29.3 724B)   plk(prove  731.8 verify   9.0 2096B)
+run 04/30:  wtns  25.9 ms   g16(prove   52.3 verify   7.6 723B)   plk(prove  747.1 verify   9.1 2104B)
+run 05/30:  wtns  26.7 ms   g16(prove   59.5 verify   8.7 725B)   plk(prove  784.8 verify   9.1 2099B)
+run 06/30:  wtns  25.9 ms   g16(prove   61.9 verify   7.9 724B)   plk(prove  939.5 verify   9.8 2104B)
+run 07/30:  wtns  27.9 ms   g16(prove   53.1 verify   8.0 721B)   plk(prove 1002.5 verify   9.9 2093B)
+run 08/30:  wtns  26.6 ms   g16(prove   49.2 verify   7.5 725B)   plk(prove  869.4 verify   9.3 2096B)
+run 09/30:  wtns  26.6 ms   g16(prove   55.2 verify   8.0 724B)   plk(prove  772.4 verify   9.6 2095B)
+run 10/30:  wtns  25.5 ms   g16(prove   46.8 verify   7.5 722B)   plk(prove  770.9 verify  10.1 2099B)
+run 11/30:  wtns  24.9 ms   g16(prove   47.8 verify   7.4 723B)   plk(prove  735.0 verify   9.2 2102B)
+run 12/30:  wtns  27.5 ms   g16(prove   85.6 verify   8.1 722B)   plk(prove  754.5 verify   9.0 2099B)
+run 13/30:  wtns  25.7 ms   g16(prove   48.2 verify   7.3 722B)   plk(prove  722.0 verify  10.4 2103B)
+run 14/30:  wtns  30.7 ms   g16(prove   52.5 verify   7.8 720B)   plk(prove  735.5 verify   8.7 2097B)
+run 15/30:  wtns  26.8 ms   g16(prove   47.9 verify   6.9 725B)   plk(prove  746.6 verify   9.0 2102B)
+run 16/30:  wtns  28.1 ms   g16(prove   48.2 verify   7.0 725B)   plk(prove  928.5 verify   8.7 2102B)
+run 17/30:  wtns  24.7 ms   g16(prove   50.5 verify   8.7 724B)   plk(prove  753.5 verify   9.3 2097B)
+run 18/30:  wtns  26.0 ms   g16(prove   81.4 verify   8.7 723B)   plk(prove  897.2 verify   9.1 2100B)
+run 19/30:  wtns  25.8 ms   g16(prove   50.1 verify   7.3 723B)   plk(prove  826.4 verify   9.3 2105B)
+run 20/30:  wtns  25.0 ms   g16(prove   51.1 verify   7.8 724B)   plk(prove  704.3 verify   8.7 2096B)
+run 21/30:  wtns  24.4 ms   g16(prove   47.4 verify   7.5 725B)   plk(prove  828.0 verify   8.7 2095B)
+run 22/30:  wtns  29.4 ms   g16(prove   46.6 verify   7.4 720B)   plk(prove  793.1 verify  24.8 2099B)
+run 23/30:  wtns  44.3 ms   g16(prove  172.9 verify  11.2 723B)   plk(prove  753.9 verify   8.9 2094B)
+run 24/30:  wtns  26.2 ms   g16(prove   49.2 verify   7.4 725B)   plk(prove  814.5 verify   9.6 2097B)
+run 25/30:  wtns  25.4 ms   g16(prove   47.6 verify   8.7 725B)   plk(prove  876.5 verify   9.5 2096B)
+run 26/30:  wtns  24.5 ms   g16(prove   83.0 verify  10.6 723B)   plk(prove  713.9 verify   9.5 2097B)
+run 27/30:  wtns  24.5 ms   g16(prove   50.9 verify   7.3 722B)   plk(prove  815.9 verify   9.8 2097B)
+run 28/30:  wtns  26.6 ms   g16(prove   49.8 verify   7.6 723B)   plk(prove  771.7 verify   8.8 2095B)
+run 29/30:  wtns  26.5 ms   g16(prove   65.6 verify   9.6 723B)   plk(prove  815.3 verify   8.8 2099B)
+run 30/30:  wtns  25.6 ms   g16(prove   50.7 verify   7.2 725B)   plk(prove  739.3 verify   8.9 2097B)
+
+Wrote P:\Cryptology\DeFi_Analysis\benchmarks\uniswap_v2_results.json
+Summarise:  node scripts/summarize.js benchmarks/uniswap_v2_results.json

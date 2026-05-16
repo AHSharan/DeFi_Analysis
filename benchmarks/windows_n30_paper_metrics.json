@@ -1,0 +1,47 @@
+{
+    "generated_at":  "2026-05-16T20:18:51+02:00",
+    "platform":  "windows",
+    "runs":  30,
+    "circuits":  {
+                     "uniswap_v2":  {
+                                        "witness_ms_mean":  28.5,
+                                        "witness_ms_stddev":  7.55,
+                                        "groth16_prove_ms_mean":  263.82,
+                                        "groth16_prove_ms_stddev":  1095.7,
+                                        "groth16_verify_ms_mean":  8.19,
+                                        "groth16_size_B_mean":  722.63,
+                                        "plonk_prove_ms_mean":  792.03,
+                                        "plonk_prove_ms_stddev":  53.98,
+                                        "plonk_verify_ms_mean":  9.64,
+                                        "plonk_size_B_mean":  2099.4,
+                                        "groth16_verify_gas":  221497,
+                                        "plonk_verify_gas":  296289,
+                                        "sources":  [
+                                                        "benchmarks/uniswap_v2_summary.json",
+                                                        "benchmarks/v2_n30_win_console.log"
+                                                    ]
+                                    },
+                     "aave_health":  {
+                                         "witness_ms_mean":  29.05,
+                                         "witness_ms_stddev":  9.93,
+                                         "groth16_prove_ms_mean":  301.02,
+                                         "groth16_prove_ms_stddev":  1305.2,
+                                         "groth16_verify_ms_mean":  8.58,
+                                         "groth16_size_B_mean":  723,
+                                         "plonk_prove_ms_mean":  890.59,
+                                         "plonk_prove_ms_stddev":  466.84,
+                                         "plonk_verify_ms_mean":  10.41,
+                                         "plonk_size_B_mean":  2099.57,
+                                         "groth16_verify_gas":  228185,
+                                         "plonk_verify_gas":  296908,
+                                         "sources":  [
+                                                         "benchmarks/aave_health_summary.json",
+                                                         "benchmarks/aave_n30_win_console.log"
+                                                     ]
+                                     }
+                 },
+    "notes":  [
+                  "This file is for cross-platform research comparison (Windows vs macOS).",
+                  "Validation outputs are not required for latency/size/gas comparison tables."
+              ]
+}

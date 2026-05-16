@@ -1,0 +1,3 @@
+circuit,witness_ms_mean,witness_ms_stddev,groth16_prove_ms_mean,groth16_prove_ms_stddev,groth16_verify_ms_mean,groth16_size_B_mean,plonk_prove_ms_mean,plonk_prove_ms_stddev,plonk_verify_ms_mean,plonk_size_B_mean,groth16_verify_gas,plonk_verify_gas
+uniswap_v2,28.5,7.55,263.82,1095.7,8.19,722.63,792.03,53.98,9.64,2099.4,221497,296289
+aave_health,29.05,9.93,301.02,1305.2,8.58,723.0,890.59,466.84,10.41,2099.57,228185,296908

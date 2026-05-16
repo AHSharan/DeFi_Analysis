@@ -1,0 +1,244 @@
+
+[1;34m[run][0m Checking tooling...
+
+[1;34m[run][0m   node v24.15.0
+
+[1;34m[run][0m   npm  11.0.0
+
+[1;34m[run][0m   cargo cargo 1.95.0 (f2d3ce0bd 2026-03-21)
+
+[1;34m[run][0m   circom circom compiler 2.2.3
+
+[1;34m[run][0m node_modules already present — skipping npm install.
+
+[1;34m[run][0m ptau already present at build/pot16_final.ptau — skipping download.
+
+[1;34m[run][0m Computing inputs for uniswap_v2...
+wrote P:\Cryptology\DeFi_Analysis\inputs\uniswap_v2_input.json
+{
+  amountIn: '1000000000000000000',
+  reserveIn: '5000000000000000000000',
+  reserveOut: '10000000000000000000',
+  amountOut: '1993602475666352',
+  commitment: '188157947698882726658723421734605080379521370731632175955671697157645789561'
+}
+
+[1;34m[run][0m Building circuit + trusted setup...
+=========================================
+Building circuit: uniswap_v2
+PTAU file:        build/pot16_final.ptau
+=========================================
+[1/6] Compiling circuit...
+[32mtemplate instances[0m: 75
+non-linear constraints: 523
+linear constraints: 349
+public inputs: 2
+private inputs: 3
+public outputs: 0
+wires: 874
+labels: 1211
+[32mWritten successfully:[0m build/uniswap_v2.r1cs
+[32mWritten successfully:[0m build/uniswap_v2.sym
+[32mWritten successfully:[0m build/uniswap_v2_js\uniswap_v2.wasm
+[32mEverything went okay[0m
+[2/6] Circuit info:
+[32;22m[INFO]  [39;1msnarkJS[0m: Curve: bn-128
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Wires: 874
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Constraints: 872
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Private Inputs: 3
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Public Inputs: 2
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Labels: 1211
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Outputs: 0
+[3/6] Groth16 trusted setup...
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading r1cs
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading tauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading tauG2
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading alphatauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading betatauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Circuit hash: 
+		e445b38d 93f01ca4 2f829343 4b74a5fc
+		f5a49997 7e745816 6219143c 8605751a
+		86131356 85940a5d 8e5b4be1 8c039264
+		9cb322e1 4ef023a6 5d798df8 1b3e9ca2
+[36;22m[DEBUG] [39;1msnarkJS[0m: Applying key: L Section: 0/871
+[36;22m[DEBUG] [39;1msnarkJS[0m: Applying key: H Section: 0/1024
+[32;22m[INFO]  [39;1msnarkJS[0m: Circuit Hash: 
+		e445b38d 93f01ca4 2f829343 4b74a5fc
+		f5a49997 7e745816 6219143c 8605751a
+		86131356 85940a5d 8e5b4be1 8c039264
+		9cb322e1 4ef023a6 5d798df8 1b3e9ca2
+[32;22m[INFO]  [39;1msnarkJS[0m: Contribution Hash: 
+		1bc6f8b9 408d8ae6 2978e032 be79f809
+		c31c2d10 d3afeb12 8290c4d8 a28a7739
+		641f9065 c06ec4c8 cf5f9194 b1ed8ef5
+		f13d55f1 fce76524 c9a5aef9 64005440
+[4/6] PLONK setup...
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading r1cs
+[32;22m[INFO]  [39;1msnarkJS[0m: Plonk constraints: 1297
+[32;22m[INFO]  [39;1msnarkJS[0m: Setup Finished
+[5/6] Exporting verification keys...
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
+[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: groth16
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
+[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: plonk
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
+[6/6] Exporting Solidity verifiers...
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
+[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: groth16
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
+[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: plonk
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
+=========================================
+Build complete for uniswap_v2
+  - build/uniswap_v2.r1cs
+  - build/uniswap_v2_groth16_final.zkey
+  - build/uniswap_v2_plonk_final.zkey
+  - contracts/uniswap_v2_Groth16Verifier.sol
+  - contracts/uniswap_v2_PlonkVerifier.sol
+=========================================
+
+[1;34m[run][0m Running benchmark.js (NUM_RUNS=30)...
+========================================
+Benchmarking uniswap_v2
+  input:  inputs/uniswap_v2_input.json
+  runs:   30  (+1 warmup, discarded)
+========================================
+warmup:  wtns  29.3 ms   g16(prove  269.9 verify  10.1 725B)   plk(prove  777.2 verify  10.5 2093B)
+run 01/30:  wtns  28.7 ms   g16(prove   55.2 verify   9.8 724B)   plk(prove  850.4 verify  10.2 2097B)
+run 02/30:  wtns  35.5 ms   g16(prove  101.9 verify   9.9 721B)   plk(prove  782.7 verify  10.0 2099B)
+run 03/30:  wtns  28.4 ms   g16(prove   65.8 verify  10.5 725B)   plk(prove  896.7 verify   9.8 2103B)
+run 04/30:  wtns  26.7 ms   g16(prove   50.2 verify   8.5 722B)   plk(prove  770.1 verify   9.8 2100B)
+run 05/30:  wtns  27.4 ms   g16(prove  115.3 verify   9.7 719B)   plk(prove  773.4 verify   8.8 2099B)
+run 06/30:  wtns  25.7 ms   g16(prove   59.6 verify   7.4 721B)   plk(prove  756.7 verify   9.2 2094B)
+run 07/30:  wtns  27.3 ms   g16(prove   56.9 verify   8.9 721B)   plk(prove  818.9 verify  18.6 2100B)
+run 08/30:  wtns  62.0 ms   g16(prove   56.0 verify   7.4 724B)   plk(prove  773.9 verify   9.5 2099B)
+run 09/30:  wtns  26.5 ms   g16(prove   49.6 verify   7.2 724B)   plk(prove  783.2 verify  10.2 2101B)
+run 10/30:  wtns  23.2 ms   g16(prove   56.3 verify   8.1 722B)   plk(prove  706.6 verify   9.1 2099B)
+run 11/30:  wtns  26.1 ms   g16(prove   51.4 verify   7.5 727B)   plk(prove  787.8 verify   8.7 2101B)
+run 12/30:  wtns  32.0 ms   g16(prove   58.5 verify   7.5 723B)   plk(prove  815.4 verify   8.7 2102B)
+run 13/30:  wtns  30.0 ms   g16(prove   53.3 verify   7.8 724B)   plk(prove  717.1 verify   8.6 2100B)
+run 14/30:  wtns  24.5 ms   g16(prove   48.4 verify   8.2 722B)   plk(prove  811.1 verify   8.6 2095B)
+run 15/30:  wtns  25.5 ms   g16(prove   48.8 verify   7.3 722B)   plk(prove  830.9 verify  16.2 2100B)
+run 16/30:  wtns  45.5 ms   g16(prove 6163.0 verify  11.6 724B)   plk(prove  849.6 verify   8.7 2101B)
+run 17/30:  wtns  25.5 ms   g16(prove   47.8 verify   7.7 722B)   plk(prove  852.5 verify   8.9 2102B)
+run 18/30:  wtns  25.5 ms   g16(prove   51.5 verify   8.0 721B)   plk(prove  840.1 verify   8.8 2106B)
+run 19/30:  wtns  25.7 ms   g16(prove   48.8 verify   7.0 726B)   plk(prove  696.7 verify   8.7 2096B)
+run 20/30:  wtns  25.5 ms   g16(prove   47.6 verify   8.7 723B)   plk(prove  847.9 verify   9.3 2100B)
+run 21/30:  wtns  23.9 ms   g16(prove   47.9 verify   7.5 722B)   plk(prove  896.4 verify   8.8 2093B)
+run 22/30:  wtns  24.9 ms   g16(prove   50.8 verify   7.6 721B)   plk(prove  714.9 verify   8.8 2100B)
+run 23/30:  wtns  25.5 ms   g16(prove   49.4 verify   7.0 724B)   plk(prove  764.3 verify   8.7 2095B)
+run 24/30:  wtns  24.6 ms   g16(prove   47.5 verify   6.9 724B)   plk(prove  739.7 verify   8.6 2096B)
+run 25/30:  wtns  28.3 ms   g16(prove   84.5 verify   9.4 720B)   plk(prove  729.8 verify   8.7 2104B)
+run 26/30:  wtns  24.7 ms   g16(prove   47.1 verify   6.9 721B)   plk(prove  825.4 verify   8.9 2099B)
+run 27/30:  wtns  25.4 ms   g16(prove   52.1 verify   8.4 724B)   plk(prove  813.2 verify   9.4 2096B)
+run 28/30:  wtns  31.2 ms   g16(prove  151.1 verify   8.4 721B)   plk(prove  754.6 verify   8.8 2102B)
+run 29/30:  wtns  25.1 ms   g16(prove   49.2 verify   7.7 721B)   plk(prove  832.7 verify   8.6 2099B)
+run 30/30:  wtns  24.1 ms   g16(prove   49.2 verify   7.1 724B)   plk(prove  728.4 verify   9.5 2104B)
+
+Wrote P:\Cryptology\DeFi_Analysis\benchmarks\uniswap_v2_results.json
+Summarise:  node scripts/summarize.js benchmarks/uniswap_v2_results.json
+
+[1;34m[run][0m Summarizing results...
+{
+  "circuit": "uniswap_v2",
+  "runs": 30,
+  "witness_ms": {
+    "mean": 28.5,
+    "stddev": 7.55,
+    "min": 23.237,
+    "max": 62.049,
+    "n": 30
+  },
+  "groth16_prove_ms": {
+    "mean": 263.82,
+    "stddev": 1095.7,
+    "min": 47.127,
+    "max": 6163.045,
+    "n": 30
+  },
+  "groth16_verify_ms": {
+    "mean": 8.19,
+    "stddev": 1.16,
+    "min": 6.86,
+    "max": 11.63,
+    "n": 30
+  },
+  "groth16_size_B": {
+    "mean": 722.63,
+    "stddev": 1.8,
+    "min": 719,
+    "max": 727,
+    "n": 30
+  },
+  "plonk_prove_ms": {
+    "mean": 792.03,
+    "stddev": 53.98,
+    "min": 696.69,
+    "max": 896.742,
+    "n": 30
+  },
+  "plonk_verify_ms": {
+    "mean": 9.64,
+    "stddev": 2.15,
+    "min": 8.558,
+    "max": 18.599,
+    "n": 30
+  },
+  "plonk_size_B": {
+    "mean": 2099.4,
+    "stddev": 3.05,
+    "min": 2093,
+    "max": 2106,
+    "n": 30
+  }
+}
+
+[1;34m[run][0m Dumping proof files to disk for gas test...
+
+[1;34m[run][0m Measuring on-chain gas via Hardhat...
+
+> defi-analysis@0.1.0 gas
+> cross-env REPORT_GAS=true hardhat test
+
+Compiled 1 Solidity file successfully (evm target: paris).
+
+
+  Uniswap V2 — Groth16
+    Groth16 verifyProof gas: 221497
+    ✔ verifies proof on-chain and reports gas (67ms)
+
+  Uniswap V2 — PLONK
+    PLONK verifyProof gas: 296289
+    ✔ verifies proof on-chain and reports gas (228ms)
+
+
+  2 passing (297ms)
+
+
+[1;34m[run][0m ============================================================
+
+[1;34m[run][0m DONE — Uniswap V2 benchmark complete.
+
+[1;34m[run][0m Key files to send back to Claude for analysis:
+
+[1;34m[run][0m   benchmarks/uniswap_v2_results.json    (raw runs)
+
+[1;34m[run][0m   benchmarks/uniswap_v2_summary.json    (mean/stddev)
+
+[1;34m[run][0m   benchmarks/uniswap_v2_build.log       (constraint count)
+
+[1;34m[run][0m   benchmarks/uniswap_v2_benchmark.log   (per-run console)
+
+[1;34m[run][0m   benchmarks/gas-report.txt             (on-chain gas, if not skipped)
+
+[1;34m[run][0m Constraint count snippet from build:
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Wires: 874
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Constraints: 872
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Private Inputs: 3
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Public Inputs: 2
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Labels: 1211
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Outputs: 0
+
+[1;34m[run][0m ============================================================

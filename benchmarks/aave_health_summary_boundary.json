@@ -1,0 +1,53 @@
+{
+  "circuit": "aave_health",
+  "runs": 30,
+  "witness_ms": {
+    "mean": 26.42,
+    "stddev": 2.28,
+    "min": 23.826,
+    "max": 34.17,
+    "n": 30
+  },
+  "groth16_prove_ms": {
+    "mean": 59.23,
+    "stddev": 12.02,
+    "min": 45.544,
+    "max": 103.384,
+    "n": 30
+  },
+  "groth16_verify_ms": {
+    "mean": 9.13,
+    "stddev": 4.55,
+    "min": 6.899,
+    "max": 32.757,
+    "n": 30
+  },
+  "groth16_size_B": {
+    "mean": 722.67,
+    "stddev": 1.4,
+    "min": 720,
+    "max": 726,
+    "n": 30
+  },
+  "plonk_prove_ms": {
+    "mean": 843.92,
+    "stddev": 99.39,
+    "min": 728.3,
+    "max": 1105.828,
+    "n": 30
+  },
+  "plonk_verify_ms": {
+    "mean": 9.65,
+    "stddev": 0.68,
+    "min": 8.554,
+    "max": 11.909,
+    "n": 30
+  },
+  "plonk_size_B": {
+    "mean": 2098.83,
+    "stddev": 2.97,
+    "min": 2093,
+    "max": 2107,
+    "n": 30
+  }
+}

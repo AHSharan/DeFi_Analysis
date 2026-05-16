@@ -1,0 +1,53 @@
+{
+  "circuit": "uniswap_v2",
+  "runs": 30,
+  "witness_ms": {
+    "mean": 28.61,
+    "stddev": 8.12,
+    "min": 24.375,
+    "max": 70.15,
+    "n": 30
+  },
+  "groth16_prove_ms": {
+    "mean": 420.15,
+    "stddev": 1972.7,
+    "min": 46.121,
+    "max": 11043.428,
+    "n": 30
+  },
+  "groth16_verify_ms": {
+    "mean": 10.53,
+    "stddev": 11.1,
+    "min": 6.951,
+    "max": 67.866,
+    "n": 30
+  },
+  "groth16_size_B": {
+    "mean": 722.8,
+    "stddev": 1.42,
+    "min": 720,
+    "max": 725,
+    "n": 30
+  },
+  "plonk_prove_ms": {
+    "mean": 884.29,
+    "stddev": 403.47,
+    "min": 720.494,
+    "max": 3012.534,
+    "n": 30
+  },
+  "plonk_verify_ms": {
+    "mean": 9.53,
+    "stddev": 2.35,
+    "min": 8.645,
+    "max": 22.031,
+    "n": 30
+  },
+  "plonk_size_B": {
+    "mean": 2099.4,
+    "stddev": 3.05,
+    "min": 2092,
+    "max": 2105,
+    "n": 30
+  }
+}

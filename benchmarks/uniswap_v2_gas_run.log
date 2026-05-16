@@ -1,0 +1,18 @@
+
+> defi-analysis@0.1.0 gas
+> cross-env REPORT_GAS=true hardhat test
+
+Compiled 1 Solidity file successfully (evm target: paris).
+
+
+  Uniswap V2 — Groth16
+    Groth16 verifyProof gas: 221497
+    ✔ verifies proof on-chain and reports gas (67ms)
+
+  Uniswap V2 — PLONK
+    PLONK verifyProof gas: 296289
+    ✔ verifies proof on-chain and reports gas (228ms)
+
+
+  2 passing (297ms)
+

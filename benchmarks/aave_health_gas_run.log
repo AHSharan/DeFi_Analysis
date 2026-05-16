@@ -1,0 +1,60 @@
+
+> defi-analysis@0.1.0 gas
+> cross-env REPORT_GAS=true hardhat test
+
+[1m[33mWarning:[39m[22m Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_PlonkVerifier.sol:125:26:
+    |
+125 |     function verifyProof(uint256[24] calldata _proof, uint256[3] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Compiled 2 Solidity files successfully (evm target: paris).
+
+
+  Uniswap V2 — Groth16
+    1) verifies proof on-chain and reports gas
+
+  Uniswap V2 — PLONK
+    2) verifies proof on-chain and reports gas
+
+  Aave Health Factor — Groth16
+    Groth16 verifyProof gas: 228185
+    ✔ verifies proof on-chain and reports gas
+
+  Aave Health Factor — PLONK
+    PLONK verifyProof gas: 296908
+    ✔ verifies proof on-chain and reports gas
+
+
+  2 passing (300ms)
+  2 failing
+
+  1) Uniswap V2 — Groth16
+       verifies proof on-chain and reports gas:
+     Error: array is wrong length
+      at ParamType.#walkAsync (node_modules\ethers\src.ts\abi\fragments.ts:730:23)
+      at ParamType.walkAsync (node_modules\ethers\src.ts\abi\fragments.ts:797:24)
+      at P:\Cryptology\DeFi_Analysis\node_modules\ethers\src.ts\contract\contract.ts:170:22
+      at Array.map (<anonymous>)
+      at resolveArgs (node_modules\ethers\src.ts\contract\contract.ts:169:37)
+      at populateTransaction (node_modules\ethers\src.ts\contract\contract.ts:294:36)
+      at staticCallResult (node_modules\ethers\src.ts\contract\contract.ts:333:26)
+      at verifyProof.staticCall (node_modules\ethers\src.ts\contract\contract.ts:303:30)
+      at Context.<anonymous> (test\gasTest.js:190:51)
+
+  2) Uniswap V2 — PLONK
+       verifies proof on-chain and reports gas:
+     Error: array is wrong length
+      at ParamType.#walkAsync (node_modules\ethers\src.ts\abi\fragments.ts:730:23)
+      at ParamType.walkAsync (node_modules\ethers\src.ts\abi\fragments.ts:797:24)
+      at P:\Cryptology\DeFi_Analysis\node_modules\ethers\src.ts\contract\contract.ts:170:22
+      at Array.map (<anonymous>)
+      at resolveArgs (node_modules\ethers\src.ts\contract\contract.ts:169:37)
+      at populateTransaction (node_modules\ethers\src.ts\contract\contract.ts:294:36)
+      at staticCallResult (node_modules\ethers\src.ts\contract\contract.ts:333:26)
+      at verifyProof.staticCall (node_modules\ethers\src.ts\contract\contract.ts:303:30)
+      at Context.<anonymous> (test\gasTest.js:210:51)
+
+
+

@@ -1,0 +1,128 @@
+{
+  "total": 15,
+  "matched": 15,
+  "mismatched": 0,
+  "independent_recomputation_passed": true,
+  "results": [
+    {
+      "circuit": "uniswap_v2",
+      "regime": "small",
+      "field": "amountOut",
+      "expected": "996006981039903",
+      "stored": "996006981039903",
+      "match": true
+    },
+    {
+      "circuit": "aave_health",
+      "regime": "small",
+      "field": "healthFactor",
+      "expected": "16000",
+      "stored": "16000",
+      "match": true
+    },
+    {
+      "circuit": "aave_health",
+      "regime": "small",
+      "field": "isHealthy",
+      "expected": "1",
+      "stored": "1",
+      "match": true
+    },
+    {
+      "circuit": "uniswap_v2",
+      "regime": "medium",
+      "field": "amountOut",
+      "expected": "1993602475666352",
+      "stored": "1993602475666352",
+      "match": true
+    },
+    {
+      "circuit": "aave_health",
+      "regime": "medium",
+      "field": "healthFactor",
+      "expected": "16000",
+      "stored": "16000",
+      "match": true
+    },
+    {
+      "circuit": "aave_health",
+      "regime": "medium",
+      "field": "isHealthy",
+      "expected": "1",
+      "stored": "1",
+      "match": true
+    },
+    {
+      "circuit": "uniswap_v2",
+      "regime": "large",
+      "field": "amountOut",
+      "expected": "996006981039903216",
+      "stored": "996006981039903216",
+      "match": true
+    },
+    {
+      "circuit": "aave_health",
+      "regime": "large",
+      "field": "healthFactor",
+      "expected": "12800",
+      "stored": "12800",
+      "match": true
+    },
+    {
+      "circuit": "aave_health",
+      "regime": "large",
+      "field": "isHealthy",
+      "expected": "1",
+      "stored": "1",
+      "match": true
+    },
+    {
+      "circuit": "uniswap_v2",
+      "regime": "boundary",
+      "field": "amountOut",
+      "expected": "90661089388014913158134036555",
+      "stored": "90661089388014913158134036555",
+      "match": true
+    },
+    {
+      "circuit": "aave_health",
+      "regime": "boundary",
+      "field": "healthFactor",
+      "expected": "10000",
+      "stored": "10000",
+      "match": true
+    },
+    {
+      "circuit": "aave_health",
+      "regime": "boundary",
+      "field": "isHealthy",
+      "expected": "1",
+      "stored": "1",
+      "match": true
+    },
+    {
+      "circuit": "uniswap_v2",
+      "regime": "worst_case",
+      "field": "amountOut",
+      "expected": "2496244366549824737105",
+      "stored": "2496244366549824737105",
+      "match": true
+    },
+    {
+      "circuit": "aave_health",
+      "regime": "worst_case",
+      "field": "healthFactor",
+      "expected": "159984000",
+      "stored": "159984000",
+      "match": true
+    },
+    {
+      "circuit": "aave_health",
+      "regime": "worst_case",
+      "field": "isHealthy",
+      "expected": "1",
+      "stored": "1",
+      "match": true
+    }
+  ]
+}

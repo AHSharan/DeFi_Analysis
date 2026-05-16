@@ -1,0 +1,15 @@
+{
+  "negative_tests": {
+    "passed": true,
+    "report": "benchmarks/negative_test_results.json"
+  },
+  "test_vector_verification": {
+    "passed": true,
+    "report": "benchmarks/test_vector_verification.json"
+  },
+  "gas_determinism": {
+    "passed": false,
+    "report": "benchmarks/gas_determinism.json"
+  },
+  "tier2_ready": false
+}

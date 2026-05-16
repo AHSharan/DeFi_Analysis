@@ -1,0 +1,1136 @@
+
+[1;34m[sweep][0m =======================================================
+
+[1;34m[sweep][0m Circuit: uniswap_v2
+
+[1;34m[sweep][0m =======================================================
+
+[1;34m[sweep][0m Generating 5 regime input files for uniswap_v2...
+[uniswap_v2/small] wrote P:\Cryptology\DeFi_Analysis\inputs\uniswap_v2_input_small.json
+  amountIn=1000000000000000  amountOut=996006981039903
+[uniswap_v2/medium] wrote P:\Cryptology\DeFi_Analysis\inputs\uniswap_v2_input_medium.json
+  amountIn=1000000000000000000  amountOut=1993602475666352
+[uniswap_v2/large] wrote P:\Cryptology\DeFi_Analysis\inputs\uniswap_v2_input_large.json
+  amountIn=100000000000000000000  amountOut=996006981039903216
+[uniswap_v2/boundary] wrote P:\Cryptology\DeFi_Analysis\inputs\uniswap_v2_input_boundary.json
+  amountIn=10000000000000000000000000000000000  amountOut=90661089388014913158134036555
+[uniswap_v2/worst_case] wrote P:\Cryptology\DeFi_Analysis\inputs\uniswap_v2_input_worst_case.json
+  amountIn=10000000000000000000000  amountOut=2496244366549824737105
+
+[1;34m[sweep][0m [uniswap_v2 / small]  benchmarking (30 runs)...
+========================================
+Benchmarking uniswap_v2
+  input:  inputs/uniswap_v2_input_small.json
+  runs:   30  (+1 warmup, discarded)
+========================================
+warmup:  wtns  30.2 ms   g16(prove  269.1 verify  10.5 725B)   plk(prove  906.9 verify  10.4 2100B)
+run 01/30:  wtns  33.7 ms   g16(prove   58.5 verify   9.8 722B)   plk(prove  853.0 verify  10.1 2099B)
+run 02/30:  wtns  30.1 ms   g16(prove   54.2 verify   7.9 721B)   plk(prove  826.8 verify   9.6 2098B)
+run 03/30:  wtns  27.4 ms   g16(prove   72.1 verify  10.5 722B)   plk(prove  887.7 verify   9.1 2102B)
+run 04/30:  wtns  31.3 ms   g16(prove   53.6 verify  10.0 722B)   plk(prove  805.2 verify   9.7 2096B)
+run 05/30:  wtns  26.7 ms   g16(prove   58.4 verify   7.8 724B)   plk(prove  870.2 verify   8.7 2100B)
+run 06/30:  wtns  25.7 ms   g16(prove   63.2 verify   7.6 721B)   plk(prove  780.1 verify   8.6 2100B)
+run 07/30:  wtns  26.9 ms   g16(prove   59.8 verify   7.4 721B)   plk(prove  812.9 verify   9.1 2103B)
+run 08/30:  wtns  27.4 ms   g16(prove   56.0 verify   8.0 723B)   plk(prove  880.2 verify   9.5 2103B)
+run 09/30:  wtns  27.4 ms   g16(prove   49.3 verify   7.0 722B)   plk(prove  827.4 verify   9.2 2104B)
+run 10/30:  wtns  24.4 ms   g16(prove   48.5 verify   7.7 721B)   plk(prove  720.5 verify   9.0 2103B)
+run 11/30:  wtns  24.8 ms   g16(prove   49.0 verify   7.4 721B)   plk(prove  787.3 verify   8.9 2097B)
+run 12/30:  wtns  32.7 ms   g16(prove   54.2 verify   8.0 725B)   plk(prove  800.0 verify   8.8 2102B)
+run 13/30:  wtns  32.1 ms   g16(prove   51.5 verify   7.6 722B)   plk(prove  748.6 verify   9.5 2097B)
+run 14/30:  wtns  25.9 ms   g16(prove   48.9 verify   7.0 723B)   plk(prove  779.6 verify   8.7 2105B)
+run 15/30:  wtns  25.6 ms   g16(prove   54.0 verify   7.8 725B)   plk(prove  735.8 verify   9.3 2100B)
+run 16/30:  wtns  25.8 ms   g16(prove   54.4 verify  67.9 723B)   plk(prove  811.0 verify   8.7 2101B)
+run 17/30:  wtns  24.7 ms   g16(prove   47.6 verify   8.5 724B)   plk(prove  810.9 verify   9.1 2100B)
+run 18/30:  wtns  26.2 ms   g16(prove   49.0 verify   7.5 725B)   plk(prove  763.2 verify   9.7 2095B)
+run 19/30:  wtns  25.9 ms   g16(prove   50.2 verify   8.4 720B)   plk(prove  875.7 verify   8.8 2095B)
+run 20/30:  wtns  24.9 ms   g16(prove   48.8 verify   7.6 725B)   plk(prove  768.7 verify   9.2 2092B)
+run 21/30:  wtns  28.3 ms   g16(prove   51.0 verify   8.3 724B)   plk(prove  744.5 verify   9.1 2101B)
+run 22/30:  wtns  25.7 ms   g16(prove   50.5 verify   7.0 724B)   plk(prove  742.3 verify   8.8 2101B)
+run 23/30:  wtns  24.6 ms   g16(prove   46.1 verify   7.0 722B)   plk(prove 3012.5 verify  22.0 2103B)
+run 24/30:  wtns  70.2 ms   g16(prove 11043.4 verify  24.8 722B)   plk(prove 1167.1 verify   8.9 2097B)
+run 25/30:  wtns  27.1 ms   g16(prove   50.6 verify   7.9 725B)   plk(prove  843.4 verify   9.2 2099B)
+run 26/30:  wtns  25.2 ms   g16(prove   50.8 verify   7.4 724B)   plk(prove  848.8 verify   8.7 2100B)
+run 27/30:  wtns  30.7 ms   g16(prove   59.8 verify   7.9 723B)   plk(prove  745.9 verify   9.4 2099B)
+run 28/30:  wtns  25.9 ms   g16(prove   50.0 verify   7.3 723B)   plk(prove  799.0 verify   8.9 2097B)
+run 29/30:  wtns  25.7 ms   g16(prove   58.8 verify   9.1 722B)   plk(prove  743.8 verify   8.8 2095B)
+run 30/30:  wtns  25.2 ms   g16(prove   62.5 verify   7.8 723B)   plk(prove  736.4 verify   8.7 2098B)
+
+Wrote P:\Cryptology\DeFi_Analysis\benchmarks\uniswap_v2_results.json
+Summarise:  node scripts/summarize.js benchmarks/uniswap_v2_results.json
+
+[1;34m[sweep][0m [uniswap_v2 / medium]  benchmarking (30 runs)...
+========================================
+Benchmarking uniswap_v2
+  input:  inputs/uniswap_v2_input_medium.json
+  runs:   30  (+1 warmup, discarded)
+========================================
+warmup:  wtns  51.7 ms   g16(prove  269.7 verify   9.9 724B)   plk(prove  815.0 verify  11.0 2094B)
+run 01/30:  wtns  26.1 ms   g16(prove   87.3 verify  10.5 722B)   plk(prove  877.7 verify   9.1 2097B)
+run 02/30:  wtns  28.1 ms   g16(prove   52.0 verify   8.1 722B)   plk(prove  861.3 verify   8.9 2099B)
+run 03/30:  wtns  28.3 ms   g16(prove   71.7 verify   9.2 722B)   plk(prove 1016.2 verify   8.8 2097B)
+run 04/30:  wtns  31.2 ms   g16(prove   70.7 verify   7.7 722B)   plk(prove  806.4 verify   9.4 2098B)
+run 05/30:  wtns  28.9 ms   g16(prove   56.4 verify   7.9 725B)   plk(prove  836.3 verify   8.9 2098B)
+run 06/30:  wtns  27.3 ms   g16(prove   58.9 verify   7.6 725B)   plk(prove  823.1 verify   8.8 2103B)
+run 07/30:  wtns  26.9 ms   g16(prove   50.6 verify   7.6 724B)   plk(prove  746.6 verify   8.6 2101B)
+run 08/30:  wtns  26.5 ms   g16(prove   50.0 verify   7.1 724B)   plk(prove  874.3 verify  10.0 2100B)
+run 09/30:  wtns  25.7 ms   g16(prove   50.2 verify  15.8 724B)   plk(prove  886.3 verify  10.3 2101B)
+run 10/30:  wtns  25.6 ms   g16(prove   49.8 verify   7.8 722B)   plk(prove  721.0 verify   9.1 2099B)
+run 11/30:  wtns  25.0 ms   g16(prove   53.2 verify   6.9 721B)   plk(prove  936.5 verify  10.0 2101B)
+run 12/30:  wtns  25.5 ms   g16(prove   47.5 verify   7.1 724B)   plk(prove  863.4 verify   8.9 2100B)
+run 13/30:  wtns  28.5 ms   g16(prove   53.0 verify   8.1 723B)   plk(prove  772.3 verify   9.5 2097B)
+run 14/30:  wtns  27.1 ms   g16(prove   51.1 verify   7.6 721B)   plk(prove  780.8 verify   9.6 2102B)
+run 15/30:  wtns  26.8 ms   g16(prove   52.5 verify   8.0 723B)   plk(prove  778.1 verify   9.0 2107B)
+run 16/30:  wtns  26.2 ms   g16(prove   61.2 verify   7.6 721B)   plk(prove  824.6 verify   9.0 2102B)
+run 17/30:  wtns  27.7 ms   g16(prove   53.5 verify   6.7 723B)   plk(prove  755.2 verify   9.3 2097B)
+run 18/30:  wtns  30.5 ms   g16(prove   55.6 verify   7.5 723B)   plk(prove  749.6 verify   8.6 2103B)
+run 19/30:  wtns  24.2 ms   g16(prove   51.5 verify   7.6 722B)   plk(prove  903.5 verify   9.2 2094B)
+run 20/30:  wtns  25.3 ms   g16(prove   48.8 verify   7.3 722B)   plk(prove  780.4 verify   9.0 2097B)
+run 21/30:  wtns  24.5 ms   g16(prove   50.0 verify   7.6 722B)   plk(prove  773.4 verify   8.7 2099B)
+run 22/30:  wtns  25.8 ms   g16(prove   72.0 verify   7.8 723B)   plk(prove  763.0 verify   9.3 2101B)
+run 23/30:  wtns  24.9 ms   g16(prove   47.4 verify   7.1 724B)   plk(prove  757.1 verify  12.6 2103B)
+run 24/30:  wtns  29.7 ms   g16(prove   52.1 verify   8.0 723B)   plk(prove  712.8 verify   9.6 2095B)
+run 25/30:  wtns  23.9 ms   g16(prove   50.2 verify   7.4 724B)   plk(prove 2097.7 verify  11.2 2100B)
+run 26/30:  wtns  34.8 ms   g16(prove   57.2 verify   8.0 723B)   plk(prove  772.2 verify   8.9 2099B)
+run 27/30:  wtns  25.0 ms   g16(prove   62.1 verify  10.2 720B)   plk(prove  764.9 verify   9.1 2096B)
+run 28/30:  wtns  25.9 ms   g16(prove   63.0 verify   7.6 721B)   plk(prove 1019.4 verify   8.8 2100B)
+run 29/30:  wtns  24.9 ms   g16(prove   50.5 verify   8.0 724B)   plk(prove  722.8 verify   9.0 2102B)
+run 30/30:  wtns  26.2 ms   g16(prove   46.7 verify   7.4 721B)   plk(prove  816.8 verify   9.1 2099B)
+
+Wrote P:\Cryptology\DeFi_Analysis\benchmarks\uniswap_v2_results.json
+Summarise:  node scripts/summarize.js benchmarks/uniswap_v2_results.json
+
+[1;34m[sweep][0m [uniswap_v2 / large]  benchmarking (30 runs)...
+========================================
+Benchmarking uniswap_v2
+  input:  inputs/uniswap_v2_input_large.json
+  runs:   30  (+1 warmup, discarded)
+========================================
+warmup:  wtns  29.5 ms   g16(prove  294.7 verify  10.3 720B)   plk(prove  776.5 verify  11.1 2100B)
+run 01/30:  wtns  26.7 ms   g16(prove   60.5 verify   7.8 722B)   plk(prove  881.6 verify   9.5 2100B)
+run 02/30:  wtns  27.0 ms   g16(prove   49.3 verify   7.7 724B)   plk(prove  746.9 verify  10.4 2102B)
+run 03/30:  wtns  35.6 ms   g16(prove  217.9 verify  29.3 724B)   plk(prove  731.8 verify   9.0 2096B)
+run 04/30:  wtns  25.9 ms   g16(prove   52.3 verify   7.6 723B)   plk(prove  747.1 verify   9.1 2104B)
+run 05/30:  wtns  26.7 ms   g16(prove   59.5 verify   8.7 725B)   plk(prove  784.8 verify   9.1 2099B)
+run 06/30:  wtns  25.9 ms   g16(prove   61.9 verify   7.9 724B)   plk(prove  939.5 verify   9.8 2104B)
+run 07/30:  wtns  27.9 ms   g16(prove   53.1 verify   8.0 721B)   plk(prove 1002.5 verify   9.9 2093B)
+run 08/30:  wtns  26.6 ms   g16(prove   49.2 verify   7.5 725B)   plk(prove  869.4 verify   9.3 2096B)
+run 09/30:  wtns  26.6 ms   g16(prove   55.2 verify   8.0 724B)   plk(prove  772.4 verify   9.6 2095B)
+run 10/30:  wtns  25.5 ms   g16(prove   46.8 verify   7.5 722B)   plk(prove  770.9 verify  10.1 2099B)
+run 11/30:  wtns  24.9 ms   g16(prove   47.8 verify   7.4 723B)   plk(prove  735.0 verify   9.2 2102B)
+run 12/30:  wtns  27.5 ms   g16(prove   85.6 verify   8.1 722B)   plk(prove  754.5 verify   9.0 2099B)
+run 13/30:  wtns  25.7 ms   g16(prove   48.2 verify   7.3 722B)   plk(prove  722.0 verify  10.4 2103B)
+run 14/30:  wtns  30.7 ms   g16(prove   52.5 verify   7.8 720B)   plk(prove  735.5 verify   8.7 2097B)
+run 15/30:  wtns  26.8 ms   g16(prove   47.9 verify   6.9 725B)   plk(prove  746.6 verify   9.0 2102B)
+run 16/30:  wtns  28.1 ms   g16(prove   48.2 verify   7.0 725B)   plk(prove  928.5 verify   8.7 2102B)
+run 17/30:  wtns  24.7 ms   g16(prove   50.5 verify   8.7 724B)   plk(prove  753.5 verify   9.3 2097B)
+run 18/30:  wtns  26.0 ms   g16(prove   81.4 verify   8.7 723B)   plk(prove  897.2 verify   9.1 2100B)
+run 19/30:  wtns  25.8 ms   g16(prove   50.1 verify   7.3 723B)   plk(prove  826.4 verify   9.3 2105B)
+run 20/30:  wtns  25.0 ms   g16(prove   51.1 verify   7.8 724B)   plk(prove  704.3 verify   8.7 2096B)
+run 21/30:  wtns  24.4 ms   g16(prove   47.4 verify   7.5 725B)   plk(prove  828.0 verify   8.7 2095B)
+run 22/30:  wtns  29.4 ms   g16(prove   46.6 verify   7.4 720B)   plk(prove  793.1 verify  24.8 2099B)
+run 23/30:  wtns  44.3 ms   g16(prove  172.9 verify  11.2 723B)   plk(prove  753.9 verify   8.9 2094B)
+run 24/30:  wtns  26.2 ms   g16(prove   49.2 verify   7.4 725B)   plk(prove  814.5 verify   9.6 2097B)
+run 25/30:  wtns  25.4 ms   g16(prove   47.6 verify   8.7 725B)   plk(prove  876.5 verify   9.5 2096B)
+run 26/30:  wtns  24.5 ms   g16(prove   83.0 verify  10.6 723B)   plk(prove  713.9 verify   9.5 2097B)
+run 27/30:  wtns  24.5 ms   g16(prove   50.9 verify   7.3 722B)   plk(prove  815.9 verify   9.8 2097B)
+run 28/30:  wtns  26.6 ms   g16(prove   49.8 verify   7.6 723B)   plk(prove  771.7 verify   8.8 2095B)
+run 29/30:  wtns  26.5 ms   g16(prove   65.6 verify   9.6 723B)   plk(prove  815.3 verify   8.8 2099B)
+run 30/30:  wtns  25.6 ms   g16(prove   50.7 verify   7.2 725B)   plk(prove  739.3 verify   8.9 2097B)
+
+Wrote P:\Cryptology\DeFi_Analysis\benchmarks\uniswap_v2_results.json
+Summarise:  node scripts/summarize.js benchmarks/uniswap_v2_results.json
+
+[1;34m[sweep][0m [uniswap_v2 / boundary]  benchmarking (30 runs)...
+========================================
+Benchmarking uniswap_v2
+  input:  inputs/uniswap_v2_input_boundary.json
+  runs:   30  (+1 warmup, discarded)
+========================================
+warmup:  wtns  28.0 ms   g16(prove  261.2 verify  10.2 724B)   plk(prove  844.7 verify   9.6 2101B)
+run 01/30:  wtns  26.2 ms   g16(prove   57.9 verify  10.6 725B)   plk(prove  773.3 verify   9.4 2097B)
+run 02/30:  wtns  26.4 ms   g16(prove   62.9 verify   8.0 724B)   plk(prove  722.2 verify   9.2 2092B)
+run 03/30:  wtns  24.9 ms   g16(prove   71.8 verify  11.3 725B)   plk(prove  736.2 verify   9.6 2101B)
+run 04/30:  wtns  27.0 ms   g16(prove   51.1 verify   7.5 724B)   plk(prove  735.7 verify   8.9 2098B)
+run 05/30:  wtns  26.7 ms   g16(prove   55.1 verify   7.4 722B)   plk(prove  896.0 verify   8.7 2096B)
+run 06/30:  wtns  27.0 ms   g16(prove   60.7 verify   7.1 722B)   plk(prove  817.8 verify   9.0 2103B)
+run 07/30:  wtns  27.5 ms   g16(prove   58.6 verify   7.7 725B)   plk(prove  747.8 verify   9.1 2099B)
+run 08/30:  wtns  27.7 ms   g16(prove   86.0 verify   8.6 724B)   plk(prove  817.3 verify   9.0 2098B)
+run 09/30:  wtns  27.2 ms   g16(prove  107.9 verify   7.1 721B)   plk(prove  818.5 verify   9.9 2099B)
+run 10/30:  wtns  26.2 ms   g16(prove   52.1 verify   7.4 721B)   plk(prove  710.2 verify   9.4 2098B)
+run 11/30:  wtns  25.3 ms   g16(prove   47.0 verify   7.3 722B)   plk(prove  744.5 verify   9.2 2097B)
+run 12/30:  wtns  25.4 ms   g16(prove   58.2 verify   8.6 720B)   plk(prove  705.5 verify   8.7 2098B)
+run 13/30:  wtns  24.6 ms   g16(prove   62.6 verify   8.7 720B)   plk(prove  719.4 verify   8.8 2098B)
+run 14/30:  wtns  26.7 ms   g16(prove   54.2 verify   7.1 722B)   plk(prove  744.9 verify   8.8 2103B)
+run 15/30:  wtns  27.7 ms   g16(prove   54.1 verify   7.5 723B)   plk(prove  729.4 verify   8.8 2100B)
+run 16/30:  wtns  25.7 ms   g16(prove   48.2 verify   7.0 725B)   plk(prove  803.9 verify   9.0 2104B)
+run 17/30:  wtns  25.3 ms   g16(prove   52.6 verify   7.1 723B)   plk(prove  710.0 verify   8.7 2099B)
+run 18/30:  wtns  25.3 ms   g16(prove   53.1 verify   7.6 719B)   plk(prove  781.0 verify   9.0 2099B)
+run 19/30:  wtns  25.6 ms   g16(prove   47.2 verify   6.9 722B)   plk(prove  751.4 verify   9.3 2098B)
+run 20/30:  wtns  25.0 ms   g16(prove   61.1 verify   7.2 721B)   plk(prove  726.4 verify   8.7 2093B)
+run 21/30:  wtns  25.0 ms   g16(prove   46.2 verify   6.7 724B)   plk(prove  701.7 verify   8.8 2098B)
+run 22/30:  wtns  24.4 ms   g16(prove   45.0 verify   6.9 718B)   plk(prove  704.8 verify   9.1 2100B)
+run 23/30:  wtns  24.9 ms   g16(prove   79.6 verify  10.5 723B)   plk(prove  798.0 verify   8.8 2101B)
+run 24/30:  wtns  23.7 ms   g16(prove   45.6 verify   6.7 720B)   plk(prove  741.0 verify   9.0 2098B)
+run 25/30:  wtns  25.2 ms   g16(prove   54.6 verify   7.8 722B)   plk(prove  715.9 verify   8.7 2099B)
+run 26/30:  wtns  24.9 ms   g16(prove   49.0 verify   7.9 723B)   plk(prove 4808.1 verify  32.5 2098B)
+run 27/30:  wtns  69.2 ms   g16(prove 2430.0 verify   8.2 723B)   plk(prove  843.3 verify   9.4 2097B)
+run 28/30:  wtns  25.5 ms   g16(prove   50.5 verify   8.9 725B)   plk(prove  848.7 verify  10.3 2100B)
+run 29/30:  wtns  26.8 ms   g16(prove   50.5 verify   7.4 723B)   plk(prove  782.2 verify   8.8 2102B)
+run 30/30:  wtns  26.7 ms   g16(prove   51.2 verify   7.9 724B)   plk(prove  722.1 verify   9.0 2104B)
+
+Wrote P:\Cryptology\DeFi_Analysis\benchmarks\uniswap_v2_results.json
+Summarise:  node scripts/summarize.js benchmarks/uniswap_v2_results.json
+
+[1;34m[sweep][0m [uniswap_v2 / worst_case]  benchmarking (30 runs)...
+========================================
+Benchmarking uniswap_v2
+  input:  inputs/uniswap_v2_input_worst_case.json
+  runs:   30  (+1 warmup, discarded)
+========================================
+warmup:  wtns  35.7 ms   g16(prove  254.3 verify   9.5 724B)   plk(prove  746.0 verify  10.0 2099B)
+run 01/30:  wtns  25.4 ms   g16(prove   75.0 verify  12.0 723B)   plk(prove  781.8 verify   9.0 2095B)
+run 02/30:  wtns  25.6 ms   g16(prove   50.5 verify   7.5 723B)   plk(prove  782.9 verify   9.0 2096B)
+run 03/30:  wtns  28.7 ms   g16(prove   60.2 verify   9.9 719B)   plk(prove  716.2 verify   8.8 2103B)
+run 04/30:  wtns  27.1 ms   g16(prove   61.4 verify   9.5 724B)   plk(prove  843.5 verify   9.0 2102B)
+run 05/30:  wtns  27.4 ms   g16(prove   53.8 verify   7.5 721B)   plk(prove  734.5 verify   8.9 2098B)
+run 06/30:  wtns  29.5 ms   g16(prove   61.4 verify   7.3 725B)   plk(prove  711.0 verify   8.8 2093B)
+run 07/30:  wtns  26.0 ms   g16(prove   62.3 verify   7.8 722B)   plk(prove  739.7 verify   9.3 2100B)
+run 08/30:  wtns  25.7 ms   g16(prove   46.6 verify   7.0 725B)   plk(prove 3868.2 verify  16.8 2100B)
+run 09/30:  wtns  47.9 ms   g16(prove 3472.6 verify   8.4 725B)   plk(prove  747.1 verify   9.6 2099B)
+run 10/30:  wtns  24.5 ms   g16(prove   47.4 verify   7.6 724B)   plk(prove  799.2 verify   8.6 2098B)
+run 11/30:  wtns  24.2 ms   g16(prove   52.3 verify   7.1 723B)   plk(prove  746.8 verify  17.1 2100B)
+run 12/30:  wtns  44.9 ms   g16(prove   89.1 verify  10.9 724B)   plk(prove  768.4 verify   8.5 2098B)
+run 13/30:  wtns  26.7 ms   g16(prove   58.8 verify   7.4 724B)   plk(prove  738.8 verify  10.0 2098B)
+run 14/30:  wtns  27.5 ms   g16(prove   48.4 verify   7.2 722B)   plk(prove  702.1 verify   8.6 2100B)
+run 15/30:  wtns  24.1 ms   g16(prove   51.3 verify   8.5 721B)   plk(prove  772.1 verify   8.8 2101B)
+run 16/30:  wtns  27.3 ms   g16(prove   63.8 verify   7.5 722B)   plk(prove  798.2 verify   8.5 2101B)
+run 17/30:  wtns  24.4 ms   g16(prove   51.3 verify   7.3 721B)   plk(prove  723.8 verify   9.0 2094B)
+run 18/30:  wtns  25.1 ms   g16(prove   46.8 verify   6.9 723B)   plk(prove  792.8 verify   9.9 2097B)
+run 19/30:  wtns  24.9 ms   g16(prove   46.5 verify   6.8 723B)   plk(prove  693.0 verify   8.7 2099B)
+run 20/30:  wtns  24.7 ms   g16(prove   51.8 verify   7.6 723B)   plk(prove  742.1 verify   8.6 2092B)
+run 21/30:  wtns  24.3 ms   g16(prove   57.1 verify   7.5 724B)   plk(prove  776.3 verify   8.5 2101B)
+run 22/30:  wtns  24.2 ms   g16(prove   47.4 verify   7.0 723B)   plk(prove  723.9 verify   8.7 2100B)
+run 23/30:  wtns  24.2 ms   g16(prove   49.3 verify   7.7 721B)   plk(prove  797.4 verify   8.8 2095B)
+run 24/30:  wtns  24.8 ms   g16(prove   47.0 verify   6.9 723B)   plk(prove  829.8 verify   8.7 2094B)
+run 25/30:  wtns  25.0 ms   g16(prove   48.6 verify   7.8 725B)   plk(prove  688.1 verify   8.5 2095B)
+run 26/30:  wtns  24.5 ms   g16(prove   48.1 verify   6.9 723B)   plk(prove  767.1 verify   9.0 2097B)
+run 27/30:  wtns  24.5 ms   g16(prove   47.6 verify   7.1 723B)   plk(prove  713.1 verify   9.7 2101B)
+run 28/30:  wtns  24.2 ms   g16(prove   54.3 verify  12.7 725B)   plk(prove  753.1 verify   8.8 2099B)
+run 29/30:  wtns  26.5 ms   g16(prove   46.9 verify   7.5 723B)   plk(prove  821.8 verify   8.4 2098B)
+run 30/30:  wtns  26.2 ms   g16(prove   49.0 verify   7.0 719B)   plk(prove  690.6 verify   8.6 2097B)
+
+Wrote P:\Cryptology\DeFi_Analysis\benchmarks\uniswap_v2_results.json
+Summarise:  node scripts/summarize.js benchmarks/uniswap_v2_results.json
+
+[1;34m[sweep][0m Aggregating uniswap_v2 regimes...
+{
+  "circuit": "uniswap_v2",
+  "regimes": [
+    "small",
+    "medium",
+    "large",
+    "boundary",
+    "worst_case"
+  ],
+  "n_per_regime": 30,
+  "metrics": {
+    "witness_ms": {
+      "small": {
+        "mean": 28.61,
+        "stddev": 8.12,
+        "min": 24.375,
+        "max": 70.15
+      },
+      "medium": {
+        "mean": 26.91,
+        "stddev": 2.32,
+        "min": 23.913,
+        "max": 34.793
+      },
+      "large": {
+        "mean": 27.23,
+        "stddev": 3.84,
+        "min": 24.351,
+        "max": 44.304
+      },
+      "boundary": {
+        "mean": 27.32,
+        "stddev": 7.84,
+        "min": 23.709,
+        "max": 69.157
+      },
+      "worst_case": {
+        "mean": 27,
+        "stddev": 5.38,
+        "min": 24.076,
+        "max": 47.91
+      }
+    },
+    "groth16_prove_ms": {
+      "small": {
+        "mean": 420.15,
+        "stddev": 1972.7,
+        "min": 46.121,
+        "max": 11043.428
+      },
+      "medium": {
+        "mean": 55.9,
+        "stddev": 9.04,
+        "min": 46.71,
+        "max": 87.315
+      },
+      "large": {
+        "mean": 64.44,
+        "stddev": 37.01,
+        "min": 46.594,
+        "max": 217.931
+      },
+      "boundary": {
+        "mean": 136.82,
+        "stddev": 426.03,
+        "min": 44.999,
+        "max": 2429.957
+      },
+      "worst_case": {
+        "mean": 168.23,
+        "stddev": 613.67,
+        "min": 46.495,
+        "max": 3472.58
+      }
+    },
+    "groth16_verify_ms": {
+      "small": {
+        "mean": 10.53,
+        "stddev": 11.1,
+        "min": 6.951,
+        "max": 67.866
+      },
+      "medium": {
+        "mean": 8.1,
+        "stddev": 1.65,
+        "min": 6.733,
+        "max": 15.817
+      },
+      "large": {
+        "mean": 8.72,
+        "stddev": 3.94,
+        "min": 6.924,
+        "max": 29.29
+      },
+      "boundary": {
+        "mean": 7.88,
+        "stddev": 1.14,
+        "min": 6.697,
+        "max": 11.323
+      },
+      "worst_case": {
+        "mean": 8,
+        "stddev": 1.49,
+        "min": 6.768,
+        "max": 12.726
+      }
+    },
+    "groth16_size_B": {
+      "small": {
+        "mean": 722.8,
+        "stddev": 1.42,
+        "min": 720,
+        "max": 725
+      },
+      "medium": {
+        "mean": 722.67,
+        "stddev": 1.27,
+        "min": 720,
+        "max": 725
+      },
+      "large": {
+        "mean": 723.3,
+        "stddev": 1.44,
+        "min": 720,
+        "max": 725
+      },
+      "boundary": {
+        "mean": 722.5,
+        "stddev": 1.86,
+        "min": 718,
+        "max": 725
+      },
+      "worst_case": {
+        "mean": 722.87,
+        "stddev": 1.59,
+        "min": 719,
+        "max": 725
+      }
+    },
+    "plonk_prove_ms": {
+      "small": {
+        "mean": 884.29,
+        "stddev": 403.47,
+        "min": 720.494,
+        "max": 3012.534
+      },
+      "medium": {
+        "mean": 859.79,
+        "stddev": 242.61,
+        "min": 712.777,
+        "max": 2097.749
+      },
+      "large": {
+        "mean": 799.08,
+        "stddev": 73.67,
+        "min": 704.26,
+        "max": 1002.457
+      },
+      "boundary": {
+        "mean": 895.25,
+        "stddev": 728.27,
+        "min": 701.716,
+        "max": 4808.132
+      },
+      "worst_case": {
+        "mean": 858.78,
+        "stddev": 560.35,
+        "min": 688.067,
+        "max": 3868.153
+      }
+    },
+    "plonk_verify_ms": {
+      "small": {
+        "mean": 9.53,
+        "stddev": 2.35,
+        "min": 8.645,
+        "max": 22.031
+      },
+      "medium": {
+        "mean": 9.34,
+        "stddev": 0.81,
+        "min": 8.567,
+        "max": 12.556
+      },
+      "large": {
+        "mean": 9.81,
+        "stddev": 2.83,
+        "min": 8.658,
+        "max": 24.832
+      },
+      "boundary": {
+        "mean": 9.85,
+        "stddev": 4.23,
+        "min": 8.671,
+        "max": 32.542
+      },
+      "worst_case": {
+        "mean": 9.44,
+        "stddev": 2.05,
+        "min": 8.426,
+        "max": 17.127
+      }
+    },
+    "plonk_size_B": {
+      "small": {
+        "mean": 2099.4,
+        "stddev": 3.05,
+        "min": 2092,
+        "max": 2105
+      },
+      "medium": {
+        "mean": 2099.57,
+        "stddev": 2.72,
+        "min": 2094,
+        "max": 2107
+      },
+      "large": {
+        "mean": 2098.57,
+        "stddev": 3.18,
+        "min": 2093,
+        "max": 2105
+      },
+      "boundary": {
+        "mean": 2098.9,
+        "stddev": 2.69,
+        "min": 2092,
+        "max": 2104
+      },
+      "worst_case": {
+        "mean": 2098.03,
+        "stddev": 2.75,
+        "min": 2092,
+        "max": 2103
+      }
+    }
+  },
+  "input_dependence": {
+    "witness_ms": {
+      "regime_means": [
+        28.61,
+        26.91,
+        27.23,
+        27.32,
+        27
+      ],
+      "cross_regime_mean": 27.414,
+      "cross_regime_stddev": 0.616,
+      "pooled_within_stddev": 5.941,
+      "ratio_cross_to_within": 0.104,
+      "likely_input_independent": true
+    },
+    "groth16_prove_ms": {
+      "regime_means": [
+        420.15,
+        55.9,
+        64.44,
+        136.82,
+        168.23
+      ],
+      "cross_regime_mean": 169.108,
+      "cross_regime_stddev": 132.542,
+      "pooled_within_stddev": 943.514,
+      "ratio_cross_to_within": 0.14,
+      "likely_input_independent": false
+    },
+    "groth16_verify_ms": {
+      "regime_means": [
+        10.53,
+        8.1,
+        8.72,
+        7.88,
+        8
+      ],
+      "cross_regime_mean": 8.646,
+      "cross_regime_stddev": 0.986,
+      "pooled_within_stddev": 5.385,
+      "ratio_cross_to_within": 0.183,
+      "likely_input_independent": false
+    },
+    "groth16_size_B": {
+      "regime_means": [
+        722.8,
+        722.67,
+        723.3,
+        722.5,
+        722.87
+      ],
+      "cross_regime_mean": 722.828,
+      "cross_regime_stddev": 0.268,
+      "pooled_within_stddev": 1.529,
+      "ratio_cross_to_within": 0.175,
+      "likely_input_independent": true
+    },
+    "plonk_prove_ms": {
+      "regime_means": [
+        884.29,
+        859.79,
+        799.08,
+        895.25,
+        858.78
+      ],
+      "cross_regime_mean": 859.438,
+      "cross_regime_stddev": 33.298,
+      "pooled_within_stddev": 462.913,
+      "ratio_cross_to_within": 0.072,
+      "likely_input_independent": true
+    },
+    "plonk_verify_ms": {
+      "regime_means": [
+        9.53,
+        9.34,
+        9.81,
+        9.85,
+        9.44
+      ],
+      "cross_regime_mean": 9.594,
+      "cross_regime_stddev": 0.202,
+      "pooled_within_stddev": 2.694,
+      "ratio_cross_to_within": 0.075,
+      "likely_input_independent": true
+    },
+    "plonk_size_B": {
+      "regime_means": [
+        2099.4,
+        2099.57,
+        2098.57,
+        2098.9,
+        2098.03
+      ],
+      "cross_regime_mean": 2098.894,
+      "cross_regime_stddev": 0.559,
+      "pooled_within_stddev": 2.885,
+      "ratio_cross_to_within": 0.194,
+      "likely_input_independent": true
+    }
+  }
+}
+
+[1;34m[sweep][0m =======================================================
+
+[1;34m[sweep][0m Circuit: aave_health
+
+[1;34m[sweep][0m =======================================================
+
+[1;34m[sweep][0m Generating 5 regime input files for aave_health...
+[aave_health/small] wrote P:\Cryptology\DeFi_Analysis\inputs\aave_health_input_small.json
+  collateral=100000000000000000  debt=50000000000000000  HF=16000  healthy=1
+[aave_health/medium] wrote P:\Cryptology\DeFi_Analysis\inputs\aave_health_input_medium.json
+  collateral=10000000000000000000  debt=5000000000000000000  HF=16000  healthy=1
+[aave_health/large] wrote P:\Cryptology\DeFi_Analysis\inputs\aave_health_input_large.json
+  collateral=16000000000000000000  debt=10000000000000000000  HF=12800  healthy=1
+[aave_health/boundary] wrote P:\Cryptology\DeFi_Analysis\inputs\aave_health_input_boundary.json
+  collateral=10000000000000000000  debt=8000000000000000000  HF=10000  healthy=1
+[aave_health/worst_case] wrote P:\Cryptology\DeFi_Analysis\inputs\aave_health_input_worst_case.json
+  collateral=16000000000000000000  debt=1000000000000000  HF=159984000  healthy=1
+
+[1;34m[sweep][0m [aave_health / small]  benchmarking (30 runs)...
+========================================
+Benchmarking aave_health
+  input:  inputs/aave_health_input_small.json
+  runs:   30  (+1 warmup, discarded)
+========================================
+warmup:  wtns  30.9 ms   g16(prove  258.7 verify  11.2 723B)   plk(prove  791.2 verify  11.1 2098B)
+run 01/30:  wtns  26.0 ms   g16(prove   51.8 verify  10.3 726B)   plk(prove  822.1 verify  10.2 2100B)
+run 02/30:  wtns  27.7 ms   g16(prove   51.5 verify   7.8 724B)   plk(prove  787.9 verify  10.1 2098B)
+run 03/30:  wtns  28.9 ms   g16(prove  111.2 verify   9.9 725B)   plk(prove  828.3 verify   9.1 2098B)
+run 04/30:  wtns  24.4 ms   g16(prove   48.6 verify  10.7 722B)   plk(prove  810.3 verify   9.8 2102B)
+run 05/30:  wtns  28.1 ms   g16(prove   55.3 verify   7.6 722B)   plk(prove  793.3 verify   9.8 2095B)
+run 06/30:  wtns  30.0 ms   g16(prove   65.8 verify   8.2 722B)   plk(prove  863.5 verify   8.8 2104B)
+run 07/30:  wtns  25.5 ms   g16(prove   47.4 verify  18.5 721B)   plk(prove  797.0 verify   8.7 2095B)
+run 08/30:  wtns  26.2 ms   g16(prove   56.2 verify   7.4 725B)   plk(prove  769.2 verify  10.0 2099B)
+run 09/30:  wtns  25.2 ms   g16(prove  103.7 verify  17.2 722B)   plk(prove  832.2 verify   9.8 2095B)
+run 10/30:  wtns  27.1 ms   g16(prove   50.0 verify   7.9 721B)   plk(prove  845.5 verify   8.7 2104B)
+run 11/30:  wtns  25.9 ms   g16(prove   47.4 verify   7.3 725B)   plk(prove  719.4 verify   8.9 2100B)
+run 12/30:  wtns  25.9 ms   g16(prove  116.4 verify  38.9 724B)   plk(prove  903.9 verify   9.2 2101B)
+run 13/30:  wtns  26.2 ms   g16(prove   49.8 verify   7.6 726B)   plk(prove  882.7 verify   9.5 2103B)
+run 14/30:  wtns  25.6 ms   g16(prove   47.2 verify   7.3 720B)   plk(prove  738.7 verify   9.6 2097B)
+run 15/30:  wtns  24.4 ms   g16(prove  180.9 verify  27.2 722B)   plk(prove  784.7 verify   9.3 2093B)
+run 16/30:  wtns  26.7 ms   g16(prove   65.0 verify   7.2 721B)   plk(prove  956.7 verify   9.5 2100B)
+run 17/30:  wtns  26.5 ms   g16(prove   64.1 verify   7.9 724B)   plk(prove  785.4 verify   8.8 2100B)
+run 18/30:  wtns  25.9 ms   g16(prove   63.9 verify   8.1 725B)   plk(prove  744.6 verify   8.8 2098B)
+run 19/30:  wtns  23.8 ms   g16(prove   51.4 verify   7.5 724B)   plk(prove  729.0 verify   9.2 2099B)
+run 20/30:  wtns  25.1 ms   g16(prove   64.3 verify   7.2 723B)   plk(prove  722.0 verify   8.8 2096B)
+run 21/30:  wtns  23.8 ms   g16(prove   53.3 verify   7.7 723B)   plk(prove  935.3 verify   8.9 2105B)
+run 22/30:  wtns  30.7 ms   g16(prove   53.9 verify   6.6 725B)   plk(prove  769.7 verify   8.8 2096B)
+run 23/30:  wtns  25.9 ms   g16(prove   51.9 verify   7.1 724B)   plk(prove  727.3 verify   8.6 2098B)
+run 24/30:  wtns  24.9 ms   g16(prove   45.1 verify   9.6 723B)   plk(prove  844.9 verify   9.0 2099B)
+run 25/30:  wtns  25.0 ms   g16(prove   50.1 verify   7.7 722B)   plk(prove  867.3 verify  12.0 2101B)
+run 26/30:  wtns  35.1 ms   g16(prove   55.1 verify   7.7 723B)   plk(prove  742.4 verify   9.1 2097B)
+run 27/30:  wtns  24.3 ms   g16(prove   53.1 verify   8.1 722B)   plk(prove  766.6 verify   8.6 2098B)
+run 28/30:  wtns  24.4 ms   g16(prove   55.5 verify   7.1 724B)   plk(prove  753.8 verify   9.4 2102B)
+run 29/30:  wtns  27.5 ms   g16(prove   52.4 verify   7.3 723B)   plk(prove  740.0 verify   8.7 2102B)
+run 30/30:  wtns  25.7 ms   g16(prove   44.6 verify  10.1 726B)   plk(prove  976.9 verify   9.0 2099B)
+
+Wrote P:\Cryptology\DeFi_Analysis\benchmarks\aave_health_results.json
+Summarise:  node scripts/summarize.js benchmarks/aave_health_results.json
+
+[1;34m[sweep][0m [aave_health / medium]  benchmarking (30 runs)...
+========================================
+Benchmarking aave_health
+  input:  inputs/aave_health_input_medium.json
+  runs:   30  (+1 warmup, discarded)
+========================================
+warmup:  wtns  29.2 ms   g16(prove  281.1 verify  11.1 725B)   plk(prove  797.3 verify  10.4 2101B)
+run 01/30:  wtns  25.4 ms   g16(prove   49.5 verify   8.5 722B)   plk(prove  843.9 verify  10.2 2099B)
+run 02/30:  wtns  30.5 ms   g16(prove   55.3 verify   7.1 723B)   plk(prove  721.0 verify   8.8 2098B)
+run 03/30:  wtns  28.7 ms   g16(prove   86.4 verify   8.2 723B)   plk(prove  841.3 verify   9.1 2096B)
+run 04/30:  wtns  25.8 ms   g16(prove   49.9 verify  10.6 723B)   plk(prove  895.5 verify   9.5 2103B)
+run 05/30:  wtns  29.5 ms   g16(prove   59.2 verify   8.0 724B)   plk(prove  784.6 verify   9.2 2101B)
+run 06/30:  wtns  26.2 ms   g16(prove   59.6 verify   7.5 724B)   plk(prove  845.5 verify   9.6 2098B)
+run 07/30:  wtns  28.0 ms   g16(prove   59.4 verify  10.6 725B)   plk(prove  820.6 verify   9.4 2100B)
+run 08/30:  wtns  27.4 ms   g16(prove   49.2 verify   7.6 723B)   plk(prove 1213.1 verify  11.3 2102B)
+run 09/30:  wtns  30.2 ms   g16(prove   69.9 verify   9.3 720B)   plk(prove 1055.3 verify  10.0 2099B)
+run 10/30:  wtns  25.4 ms   g16(prove  127.7 verify  12.4 720B)   plk(prove 1017.3 verify  32.4 2104B)
+run 11/30:  wtns  77.3 ms   g16(prove   83.4 verify  15.9 723B)   plk(prove  863.9 verify  11.4 2104B)
+run 12/30:  wtns  30.0 ms   g16(prove   61.3 verify  10.9 717B)   plk(prove  840.9 verify  12.6 2103B)
+run 13/30:  wtns  44.6 ms   g16(prove   68.4 verify   9.8 721B)   plk(prove 1178.3 verify   9.9 2099B)
+run 14/30:  wtns  28.7 ms   g16(prove   66.4 verify  10.1 723B)   plk(prove 1076.0 verify  12.9 2093B)
+run 15/30:  wtns  28.1 ms   g16(prove   56.4 verify   8.5 726B)   plk(prove  990.2 verify  10.8 2094B)
+run 16/30:  wtns  26.1 ms   g16(prove  273.9 verify  35.4 724B)   plk(prove  937.0 verify   9.7 2096B)
+run 17/30:  wtns  26.0 ms   g16(prove   50.1 verify   7.5 721B)   plk(prove  754.6 verify   9.3 2103B)
+run 18/30:  wtns  25.5 ms   g16(prove   53.3 verify   7.6 725B)   plk(prove  844.6 verify   8.6 2103B)
+run 19/30:  wtns  24.4 ms   g16(prove   58.1 verify   8.6 725B)   plk(prove  726.9 verify   8.6 2101B)
+run 20/30:  wtns  25.8 ms   g16(prove   49.5 verify   7.5 723B)   plk(prove  735.1 verify   9.5 2097B)
+run 21/30:  wtns  25.1 ms   g16(prove   49.6 verify   7.2 724B)   plk(prove  764.9 verify  10.0 2103B)
+run 22/30:  wtns  26.4 ms   g16(prove   67.6 verify  30.5 723B)   plk(prove  977.0 verify   9.8 2096B)
+run 23/30:  wtns  25.4 ms   g16(prove   46.0 verify   6.9 718B)   plk(prove  903.2 verify   9.0 2097B)
+run 24/30:  wtns  25.3 ms   g16(prove   55.6 verify   7.4 722B)   plk(prove  879.6 verify  18.6 2097B)
+run 25/30:  wtns  40.0 ms   g16(prove   57.0 verify   8.1 721B)   plk(prove  727.6 verify   8.8 2095B)
+run 26/30:  wtns  26.3 ms   g16(prove   51.5 verify   6.6 725B)   plk(prove  817.5 verify   9.1 2096B)
+run 27/30:  wtns  25.7 ms   g16(prove   49.9 verify   7.2 723B)   plk(prove  741.7 verify   9.3 2096B)
+run 28/30:  wtns  25.7 ms   g16(prove   93.6 verify  11.5 723B)   plk(prove  746.4 verify   8.9 2098B)
+run 29/30:  wtns  26.4 ms   g16(prove   44.8 verify   7.4 721B)   plk(prove 4823.2 verify  15.3 2097B)
+run 30/30:  wtns  52.6 ms   g16(prove 1607.0 verify   9.1 727B)   plk(prove  767.6 verify   8.8 2096B)
+
+Wrote P:\Cryptology\DeFi_Analysis\benchmarks\aave_health_results.json
+Summarise:  node scripts/summarize.js benchmarks/aave_health_results.json
+
+[1;34m[sweep][0m [aave_health / large]  benchmarking (30 runs)...
+========================================
+Benchmarking aave_health
+  input:  inputs/aave_health_input_large.json
+  runs:   30  (+1 warmup, discarded)
+========================================
+warmup:  wtns  36.4 ms   g16(prove  265.3 verify   9.6 725B)   plk(prove  740.5 verify  10.8 2095B)
+run 01/30:  wtns  32.5 ms   g16(prove  101.6 verify  14.7 723B)   plk(prove  780.6 verify   9.1 2098B)
+run 02/30:  wtns  27.0 ms   g16(prove   48.1 verify   6.9 723B)   plk(prove  830.3 verify  10.2 2104B)
+run 03/30:  wtns  29.5 ms   g16(prove   73.9 verify   9.5 720B)   plk(prove  743.1 verify   8.8 2095B)
+run 04/30:  wtns  30.2 ms   g16(prove   66.9 verify   9.3 724B)   plk(prove  815.9 verify   8.7 2099B)
+run 05/30:  wtns  25.0 ms   g16(prove   56.9 verify   7.4 720B)   plk(prove  726.9 verify   9.5 2102B)
+run 06/30:  wtns  26.6 ms   g16(prove   57.4 verify   7.5 720B)   plk(prove  701.2 verify   8.8 2097B)
+run 07/30:  wtns  24.5 ms   g16(prove   45.7 verify   8.4 722B)   plk(prove  888.6 verify   8.9 2100B)
+run 08/30:  wtns  25.9 ms   g16(prove   45.8 verify   7.0 723B)   plk(prove  881.1 verify  14.3 2103B)
+run 09/30:  wtns 119.7 ms   g16(prove   55.6 verify   7.9 721B)   plk(prove  727.1 verify   9.2 2099B)
+run 10/30:  wtns  24.3 ms   g16(prove   47.9 verify   7.1 725B)   plk(prove  781.1 verify   8.7 2098B)
+run 11/30:  wtns  24.4 ms   g16(prove   50.7 verify   7.4 721B)   plk(prove  714.1 verify   9.5 2100B)
+run 12/30:  wtns  24.8 ms   g16(prove   70.2 verify  48.1 721B)   plk(prove  772.8 verify   9.2 2098B)
+run 13/30:  wtns  24.2 ms   g16(prove   45.5 verify   7.6 722B)   plk(prove  792.0 verify   8.7 2103B)
+run 14/30:  wtns  24.7 ms   g16(prove   46.7 verify   8.3 725B)   plk(prove  729.8 verify   9.4 2096B)
+run 15/30:  wtns  24.4 ms   g16(prove   44.3 verify   7.3 720B)   plk(prove  716.8 verify   8.8 2101B)
+run 16/30:  wtns  25.0 ms   g16(prove   47.8 verify   7.1 724B)   plk(prove  713.9 verify   9.5 2097B)
+run 17/30:  wtns  24.6 ms   g16(prove   65.3 verify   9.2 725B)   plk(prove  733.2 verify   9.4 2102B)
+run 18/30:  wtns  24.6 ms   g16(prove   49.1 verify   7.4 723B)   plk(prove  740.5 verify   8.8 2102B)
+run 19/30:  wtns  24.3 ms   g16(prove   54.0 verify   8.3 721B)   plk(prove  709.4 verify   8.5 2099B)
+run 20/30:  wtns  24.8 ms   g16(prove   49.4 verify   7.0 721B)   plk(prove  854.6 verify   8.8 2095B)
+run 21/30:  wtns  24.8 ms   g16(prove   48.8 verify   7.1 723B)   plk(prove  878.7 verify   9.0 2099B)
+run 22/30:  wtns  24.2 ms   g16(prove   48.0 verify   7.5 721B)   plk(prove  732.8 verify   9.2 2097B)
+run 23/30:  wtns  25.6 ms   g16(prove   67.7 verify   7.7 719B)   plk(prove  705.5 verify   8.9 2095B)
+run 24/30:  wtns  23.2 ms   g16(prove   44.5 verify   6.6 722B)   plk(prove  685.0 verify   8.6 2100B)
+run 25/30:  wtns  27.0 ms   g16(prove   54.1 verify   8.1 723B)   plk(prove  840.1 verify   8.8 2101B)
+run 26/30:  wtns  25.1 ms   g16(prove   48.2 verify   7.1 723B)   plk(prove  771.5 verify  10.1 2099B)
+run 27/30:  wtns  23.9 ms   g16(prove   45.6 verify   7.2 722B)   plk(prove  711.8 verify   8.7 2097B)
+run 28/30:  wtns  24.1 ms   g16(prove   45.7 verify   6.8 724B)   plk(prove  734.0 verify   8.5 2097B)
+run 29/30:  wtns  24.2 ms   g16(prove   47.6 verify   7.5 725B)   plk(prove  736.5 verify   9.5 2098B)
+run 30/30:  wtns  27.2 ms   g16(prove   64.1 verify  21.0 724B)   plk(prove  739.8 verify   8.7 2103B)
+
+Wrote P:\Cryptology\DeFi_Analysis\benchmarks\aave_health_results.json
+Summarise:  node scripts/summarize.js benchmarks/aave_health_results.json
+
+[1;34m[sweep][0m [aave_health / boundary]  benchmarking (30 runs)...
+========================================
+Benchmarking aave_health
+  input:  inputs/aave_health_input_boundary.json
+  runs:   30  (+1 warmup, discarded)
+========================================
+warmup:  wtns  39.3 ms   g16(prove  276.7 verify   9.9 722B)   plk(prove  806.1 verify  10.5 2098B)
+run 01/30:  wtns  26.2 ms   g16(prove   68.6 verify   8.9 722B)   plk(prove  962.6 verify  10.6 2101B)
+run 02/30:  wtns  32.8 ms   g16(prove   56.7 verify   8.9 723B)   plk(prove  920.8 verify  10.1 2097B)
+run 03/30:  wtns  26.1 ms   g16(prove   77.1 verify   7.8 721B)   plk(prove  917.0 verify   8.8 2098B)
+run 04/30:  wtns  25.6 ms   g16(prove   51.1 verify   9.7 722B)   plk(prove  885.9 verify   9.6 2098B)
+run 05/30:  wtns  28.6 ms   g16(prove   56.6 verify   8.5 726B)   plk(prove  781.2 verify   9.1 2094B)
+run 06/30:  wtns  25.7 ms   g16(prove   55.4 verify   7.7 723B)   plk(prove  839.2 verify   9.5 2103B)
+run 07/30:  wtns  24.8 ms   g16(prove   64.8 verify   7.2 723B)   plk(prove  779.9 verify   9.2 2097B)
+run 08/30:  wtns  27.0 ms   g16(prove   73.1 verify   8.2 721B)   plk(prove 1103.4 verify   9.9 2101B)
+run 09/30:  wtns  26.1 ms   g16(prove   52.8 verify   7.9 720B)   plk(prove  783.9 verify   9.6 2098B)
+run 10/30:  wtns  26.0 ms   g16(prove   57.1 verify   9.2 723B)   plk(prove  744.2 verify   9.8 2097B)
+run 11/30:  wtns  23.8 ms   g16(prove   63.0 verify   8.4 723B)   plk(prove  807.5 verify   9.4 2097B)
+run 12/30:  wtns  27.0 ms   g16(prove   66.0 verify   7.9 722B)   plk(prove  835.0 verify  10.4 2099B)
+run 13/30:  wtns  28.6 ms   g16(prove   47.0 verify   7.2 724B)   plk(prove  756.9 verify   9.3 2096B)
+run 14/30:  wtns  26.5 ms   g16(prove   50.3 verify   8.2 725B)   plk(prove  862.6 verify   9.3 2107B)
+run 15/30:  wtns  24.5 ms   g16(prove   48.3 verify   7.3 724B)   plk(prove  793.5 verify   9.4 2098B)
+run 16/30:  wtns  26.1 ms   g16(prove   49.1 verify   8.0 722B)   plk(prove  767.2 verify  10.0 2097B)
+run 17/30:  wtns  24.9 ms   g16(prove   64.5 verify   7.4 721B)   plk(prove  877.5 verify   8.8 2101B)
+run 18/30:  wtns  25.1 ms   g16(prove   59.7 verify  13.2 722B)   plk(prove  844.7 verify   9.5 2103B)
+run 19/30:  wtns  28.7 ms   g16(prove   53.5 verify   7.4 721B)   plk(prove  728.3 verify   8.6 2097B)
+run 20/30:  wtns  24.3 ms   g16(prove   46.9 verify   8.1 723B)   plk(prove  760.0 verify   8.8 2097B)
+run 21/30:  wtns  24.7 ms   g16(prove   57.5 verify   8.3 722B)   plk(prove 1105.8 verify  10.3 2094B)
+run 22/30:  wtns  26.4 ms   g16(prove   52.4 verify   7.7 723B)   plk(prove  794.5 verify  10.4 2101B)
+run 23/30:  wtns  24.5 ms   g16(prove  103.4 verify  32.8 722B)   plk(prove 1049.4 verify  10.3 2093B)
+run 24/30:  wtns  26.1 ms   g16(prove   52.5 verify   8.5 721B)   plk(prove  790.7 verify   9.8 2101B)
+run 25/30:  wtns  26.7 ms   g16(prove   56.4 verify   8.8 723B)   plk(prove  761.2 verify   9.9 2100B)
+run 26/30:  wtns  27.1 ms   g16(prove   58.1 verify   8.1 726B)   plk(prove  789.1 verify   9.3 2099B)
+run 27/30:  wtns  24.7 ms   g16(prove   45.5 verify   6.9 723B)   plk(prove  859.1 verify  11.9 2102B)
+run 28/30:  wtns  34.2 ms   g16(prove   58.8 verify   7.1 723B)   plk(prove  888.3 verify  10.0 2101B)
+run 29/30:  wtns  24.2 ms   g16(prove   81.4 verify  10.7 724B)   plk(prove  772.3 verify   8.8 2097B)
+run 30/30:  wtns  25.5 ms   g16(prove   49.1 verify   8.0 722B)   plk(prove  755.7 verify   9.3 2101B)
+
+Wrote P:\Cryptology\DeFi_Analysis\benchmarks\aave_health_results.json
+Summarise:  node scripts/summarize.js benchmarks/aave_health_results.json
+
+[1;34m[sweep][0m [aave_health / worst_case]  benchmarking (30 runs)...
+========================================
+Benchmarking aave_health
+  input:  inputs/aave_health_input_worst_case.json
+  runs:   30  (+1 warmup, discarded)
+========================================
+warmup:  wtns  31.5 ms   g16(prove  272.2 verify  11.1 723B)   plk(prove  975.0 verify  11.5 2102B)
+run 01/30:  wtns  29.2 ms   g16(prove   54.1 verify   8.3 724B)   plk(prove  874.8 verify   9.4 2101B)
+run 02/30:  wtns  26.2 ms   g16(prove   51.5 verify   7.8 724B)   plk(prove  746.9 verify   9.7 2101B)
+run 03/30:  wtns  26.6 ms   g16(prove   61.6 verify   8.3 723B)   plk(prove  793.7 verify   9.6 2097B)
+run 04/30:  wtns  25.8 ms   g16(prove   49.8 verify   9.2 725B)   plk(prove  967.7 verify   8.9 2100B)
+run 05/30:  wtns  26.0 ms   g16(prove   56.2 verify   8.2 722B)   plk(prove  777.2 verify   9.2 2098B)
+run 06/30:  wtns  26.2 ms   g16(prove   56.3 verify   7.7 722B)   plk(prove  829.2 verify   9.4 2101B)
+run 07/30:  wtns  26.4 ms   g16(prove   60.1 verify   7.6 724B)   plk(prove  753.5 verify   9.5 2101B)
+run 08/30:  wtns  26.1 ms   g16(prove   69.3 verify   7.4 725B)   plk(prove  754.2 verify  10.0 2099B)
+run 09/30:  wtns  25.1 ms   g16(prove   51.3 verify   8.4 724B)   plk(prove  908.2 verify   9.3 2100B)
+run 10/30:  wtns  25.0 ms   g16(prove   46.3 verify   7.4 724B)   plk(prove  827.7 verify   8.8 2098B)
+run 11/30:  wtns  26.6 ms   g16(prove   47.0 verify   7.4 723B)   plk(prove  703.8 verify   8.8 2090B)
+run 12/30:  wtns  24.6 ms   g16(prove   47.8 verify   7.0 722B)   plk(prove  749.6 verify   8.6 2098B)
+run 13/30:  wtns  25.0 ms   g16(prove   45.2 verify   7.1 724B)   plk(prove  749.8 verify   8.9 2094B)
+run 14/30:  wtns  25.7 ms   g16(prove   95.7 verify   9.5 723B)   plk(prove  777.2 verify   9.4 2105B)
+run 15/30:  wtns  23.9 ms   g16(prove   43.5 verify   6.9 722B)   plk(prove  913.4 verify   8.7 2094B)
+run 16/30:  wtns  24.3 ms   g16(prove   45.5 verify   7.9 723B)   plk(prove  720.0 verify   9.3 2101B)
+run 17/30:  wtns  24.6 ms   g16(prove   50.9 verify   7.7 722B)   plk(prove  922.0 verify   8.5 2102B)
+run 18/30:  wtns  23.7 ms   g16(prove   46.1 verify   7.3 722B)   plk(prove  832.7 verify   9.1 2101B)
+run 19/30:  wtns  24.9 ms   g16(prove   60.3 verify   8.6 723B)   plk(prove  730.9 verify   8.5 2095B)
+run 20/30:  wtns  25.3 ms   g16(prove   60.4 verify   8.1 722B)   plk(prove  845.6 verify   8.8 2104B)
+run 21/30:  wtns  22.8 ms   g16(prove   46.2 verify   7.2 721B)   plk(prove  871.9 verify   8.5 2098B)
+run 22/30:  wtns  26.2 ms   g16(prove   48.7 verify   7.6 725B)   plk(prove  728.0 verify   9.0 2104B)
+run 23/30:  wtns  24.2 ms   g16(prove   48.7 verify   7.3 725B)   plk(prove  818.4 verify   9.0 2101B)
+run 24/30:  wtns  24.5 ms   g16(prove   55.6 verify   7.1 723B)   plk(prove  780.9 verify  10.7 2090B)
+run 25/30:  wtns  37.4 ms   g16(prove   63.7 verify   9.5 721B)   plk(prove  849.1 verify   9.9 2096B)
+run 26/30:  wtns  24.8 ms   g16(prove   50.1 verify   7.1 720B)   plk(prove  853.8 verify  10.2 2096B)
+run 27/30:  wtns  26.6 ms   g16(prove   51.3 verify   7.5 724B)   plk(prove  805.2 verify  13.3 2100B)
+run 28/30:  wtns  29.9 ms   g16(prove  102.0 verify  12.6 724B)   plk(prove  742.4 verify   8.6 2103B)
+run 29/30:  wtns  23.4 ms   g16(prove   42.9 verify   8.0 722B)   plk(prove  814.6 verify   8.5 2099B)
+run 30/30:  wtns  26.6 ms   g16(prove   48.6 verify   6.9 723B)   plk(prove  727.3 verify   9.0 2102B)
+
+Wrote P:\Cryptology\DeFi_Analysis\benchmarks\aave_health_results.json
+Summarise:  node scripts/summarize.js benchmarks/aave_health_results.json
+
+[1;34m[sweep][0m Aggregating aave_health regimes...
+{
+  "circuit": "aave_health",
+  "regimes": [
+    "small",
+    "medium",
+    "large",
+    "boundary",
+    "worst_case"
+  ],
+  "n_per_regime": 30,
+  "metrics": {
+    "witness_ms": {
+      "small": {
+        "mean": 26.41,
+        "stddev": 2.31,
+        "min": 23.834,
+        "max": 35.052
+      },
+      "medium": {
+        "mean": 30.42,
+        "stddev": 10.64,
+        "min": 24.397,
+        "max": 77.313
+      },
+      "large": {
+        "mean": 28.67,
+        "stddev": 17.02,
+        "min": 23.223,
+        "max": 119.672
+      },
+      "boundary": {
+        "mean": 26.42,
+        "stddev": 2.28,
+        "min": 23.826,
+        "max": 34.17
+      },
+      "worst_case": {
+        "mean": 25.92,
+        "stddev": 2.59,
+        "min": 22.819,
+        "max": 37.387
+      }
+    },
+    "groth16_prove_ms": {
+      "small": {
+        "mean": 63.57,
+        "stddev": 28.27,
+        "min": 44.555,
+        "max": 180.893
+      },
+      "medium": {
+        "mean": 120.32,
+        "stddev": 279.19,
+        "min": 44.801,
+        "max": 1607.022
+      },
+      "large": {
+        "mean": 54.57,
+        "stddev": 12.12,
+        "min": 44.297,
+        "max": 101.616
+      },
+      "boundary": {
+        "mean": 59.23,
+        "stddev": 12.02,
+        "min": 45.544,
+        "max": 103.384
+      },
+      "worst_case": {
+        "mean": 55.23,
+        "stddev": 13.31,
+        "min": 42.944,
+        "max": 102.006
+      }
+    },
+    "groth16_verify_ms": {
+      "small": {
+        "mean": 10.36,
+        "stddev": 6.78,
+        "min": 6.643,
+        "max": 38.907
+      },
+      "medium": {
+        "mean": 10.45,
+        "stddev": 6.35,
+        "min": 6.613,
+        "max": 35.375
+      },
+      "large": {
+        "mean": 9.66,
+        "stddev": 7.66,
+        "min": 6.621,
+        "max": 48.121
+      },
+      "boundary": {
+        "mean": 9.13,
+        "stddev": 4.55,
+        "min": 6.899,
+        "max": 32.757
+      },
+      "worst_case": {
+        "mean": 7.94,
+        "stddev": 1.12,
+        "min": 6.872,
+        "max": 12.635
+      }
+    },
+    "groth16_size_B": {
+      "small": {
+        "mean": 723.3,
+        "stddev": 1.62,
+        "min": 720,
+        "max": 726
+      },
+      "medium": {
+        "mean": 722.73,
+        "stddev": 2.16,
+        "min": 717,
+        "max": 727
+      },
+      "large": {
+        "mean": 722.33,
+        "stddev": 1.7,
+        "min": 719,
+        "max": 725
+      },
+      "boundary": {
+        "mean": 722.67,
+        "stddev": 1.4,
+        "min": 720,
+        "max": 726
+      },
+      "worst_case": {
+        "mean": 723.03,
+        "stddev": 1.28,
+        "min": 720,
+        "max": 725
+      }
+    },
+    "plonk_prove_ms": {
+      "small": {
+        "mean": 808.02,
+        "stddev": 70.07,
+        "min": 719.438,
+        "max": 976.887
+      },
+      "medium": {
+        "mean": 1004.48,
+        "stddev": 720.94,
+        "min": 721.02,
+        "max": 4823.208
+      },
+      "large": {
+        "mean": 762.96,
+        "stddev": 57.88,
+        "min": 685.033,
+        "max": 888.551
+      },
+      "boundary": {
+        "mean": 843.92,
+        "stddev": 99.39,
+        "min": 728.3,
+        "max": 1105.828
+      },
+      "worst_case": {
+        "mean": 805.65,
+        "stddev": 67.29,
+        "min": 703.76,
+        "max": 967.696
+      }
+    },
+    "plonk_verify_ms": {
+      "small": {
+        "mean": 9.28,
+        "stddev": 0.68,
+        "min": 8.553,
+        "max": 11.997
+      },
+      "medium": {
+        "mean": 11.01,
+        "stddev": 4.5,
+        "min": 8.599,
+        "max": 32.412
+      },
+      "large": {
+        "mean": 9.24,
+        "stddev": 1.04,
+        "min": 8.472,
+        "max": 14.327
+      },
+      "boundary": {
+        "mean": 9.65,
+        "stddev": 0.68,
+        "min": 8.554,
+        "max": 11.909
+      },
+      "worst_case": {
+        "mean": 9.31,
+        "stddev": 0.91,
+        "min": 8.465,
+        "max": 13.292
+      }
+    },
+    "plonk_size_B": {
+      "small": {
+        "mean": 2099.13,
+        "stddev": 2.92,
+        "min": 2093,
+        "max": 2105
+      },
+      "medium": {
+        "mean": 2098.8,
+        "stddev": 3.15,
+        "min": 2093,
+        "max": 2104
+      },
+      "large": {
+        "mean": 2099.13,
+        "stddev": 2.53,
+        "min": 2095,
+        "max": 2104
+      },
+      "boundary": {
+        "mean": 2098.83,
+        "stddev": 2.97,
+        "min": 2093,
+        "max": 2107
+      },
+      "worst_case": {
+        "mean": 2098.97,
+        "stddev": 3.67,
+        "min": 2090,
+        "max": 2105
+      }
+    }
+  },
+  "input_dependence": {
+    "witness_ms": {
+      "regime_means": [
+        26.41,
+        30.42,
+        28.67,
+        26.42,
+        25.92
+      ],
+      "cross_regime_mean": 27.568,
+      "cross_regime_stddev": 1.716,
+      "pooled_within_stddev": 9.167,
+      "ratio_cross_to_within": 0.187,
+      "likely_input_independent": false
+    },
+    "groth16_prove_ms": {
+      "regime_means": [
+        63.57,
+        120.32,
+        54.57,
+        59.23,
+        55.23
+      ],
+      "cross_regime_mean": 70.584,
+      "cross_regime_stddev": 25.076,
+      "pooled_within_stddev": 125.869,
+      "ratio_cross_to_within": 0.199,
+      "likely_input_independent": false
+    },
+    "groth16_verify_ms": {
+      "regime_means": [
+        10.36,
+        10.45,
+        9.66,
+        9.13,
+        7.94
+      ],
+      "cross_regime_mean": 9.508,
+      "cross_regime_stddev": 0.921,
+      "pooled_within_stddev": 5.778,
+      "ratio_cross_to_within": 0.159,
+      "likely_input_independent": false
+    },
+    "groth16_size_B": {
+      "regime_means": [
+        723.3,
+        722.73,
+        722.33,
+        722.67,
+        723.03
+      ],
+      "cross_regime_mean": 722.812,
+      "cross_regime_stddev": 0.33,
+      "pooled_within_stddev": 1.66,
+      "ratio_cross_to_within": 0.199,
+      "likely_input_independent": true
+    },
+    "plonk_prove_ms": {
+      "regime_means": [
+        808.02,
+        1004.48,
+        762.96,
+        843.92,
+        805.65
+      ],
+      "cross_regime_mean": 845.006,
+      "cross_regime_stddev": 83.763,
+      "pooled_within_stddev": 329.369,
+      "ratio_cross_to_within": 0.254,
+      "likely_input_independent": false
+    },
+    "plonk_verify_ms": {
+      "regime_means": [
+        9.28,
+        11.01,
+        9.24,
+        9.65,
+        9.31
+      ],
+      "cross_regime_mean": 9.698,
+      "cross_regime_stddev": 0.672,
+      "pooled_within_stddev": 2.149,
+      "ratio_cross_to_within": 0.313,
+      "likely_input_independent": false
+    },
+    "plonk_size_B": {
+      "regime_means": [
+        2099.13,
+        2098.8,
+        2099.13,
+        2098.83,
+        2098.97
+      ],
+      "cross_regime_mean": 2098.972,
+      "cross_regime_stddev": 0.141,
+      "pooled_within_stddev": 3.07,
+      "ratio_cross_to_within": 0.046,
+      "likely_input_independent": true
+    }
+  }
+}
+
+[1;34m[sweep][0m =======================================================
+
+[1;34m[sweep][0m Sweep complete.
+
+[1;34m[sweep][0m Per-circuit aggregates:
+
+[1;34m[sweep][0m   benchmarks/uniswap_v2_sweep.json
+
+[1;34m[sweep][0m   benchmarks/aave_health_sweep.json
+
+[1;34m[sweep][0m =======================================================

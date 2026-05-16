@@ -1,0 +1,144 @@
+
+[1;34m[validate][0m ============================================================
+
+[1;34m[validate][0m 1/3  Negative tests (corrupted inputs must be rejected)
+
+[1;34m[validate][0m ============================================================
+ERROR:  4 Error in template UniswapV2Swap_74 line: 83
+
+[32m[OK][0m  uniswap_v2 / wrong_amountOut: rejected (Error: Assert Failed. Error in template UniswapV2Swap_74 line: 83)
+(node:12304) Warning: Closing file descriptor 3 on garbage collection
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12304) [DEP0137] DeprecationWarning: Closing a FileHandle object on garbage collection is deprecated. Please close FileHandle objects explicitly using FileHandle.prototype.close(). In the future, an error will be thrown if a file descriptor is closed during garbage collection.
+ERROR:  4 Error in template UniswapV2Swap_74 line: 53
+
+[32m[OK][0m  uniswap_v2 / wrong_commitment: rejected (Error: Assert Failed. Error in template UniswapV2Swap_74 line: 53)
+(node:12304) Warning: Closing file descriptor 3 on garbage collection
+ERROR:  4 Error in template UniswapV2Swap_74 line: 53
+
+[32m[OK][0m  uniswap_v2 / wrong_amountIn: rejected (Error: Assert Failed. Error in template UniswapV2Swap_74 line: 53)
+(node:12304) Warning: Closing file descriptor 3 on garbage collection
+ERROR:  4 Error in template UniswapV2Swap_74 line: 53
+
+[32m[OK][0m  uniswap_v2 / wrong_reserveIn: rejected (Error: Assert Failed. Error in template UniswapV2Swap_74 line: 53)
+(node:12304) Warning: Closing file descriptor 3 on garbage collection
+ERROR:  4 Error in template UniswapV2Swap_74 line: 53
+
+[32m[OK][0m  uniswap_v2 / swapped_reserves: rejected (Error: Assert Failed. Error in template UniswapV2Swap_74 line: 53)
+(node:12304) Warning: Closing file descriptor 3 on garbage collection
+ERROR:  4 Error in template AaveHealthFactor_75 line: 58
+
+[32m[OK][0m  aave_health / wrong_healthFactor: rejected (Error: Assert Failed. Error in template AaveHealthFactor_75 line: 58)
+(node:12304) Warning: Closing file descriptor 3 on garbage collection
+ERROR:  4 Error in template AaveHealthFactor_75 line: 66
+
+[32m[OK][0m  aave_health / flipped_isHealthy: rejected (Error: Assert Failed. Error in template AaveHealthFactor_75 line: 66)
+(node:12304) Warning: Closing file descriptor 3 on garbage collection
+ERROR:  4 Error in template AaveHealthFactor_75 line: 49
+
+[32m[OK][0m  aave_health / wrong_commitment: rejected (Error: Assert Failed. Error in template AaveHealthFactor_75 line: 49)
+(node:12304) Warning: Closing file descriptor 3 on garbage collection
+ERROR:  4 Error in template AaveHealthFactor_75 line: 49
+
+[32m[OK][0m  aave_health / wrong_collateral: rejected (Error: Assert Failed. Error in template AaveHealthFactor_75 line: 49)
+(node:12304) Warning: Closing file descriptor 3 on garbage collection
+ERROR:  4 Error in template AaveHealthFactor_75 line: 49
+
+[32m[OK][0m  aave_health / wrong_threshold: rejected (Error: Assert Failed. Error in template AaveHealthFactor_75 line: 49)
+
+=== Summary: 10 rejected as expected, 0 ACCEPTED INVALID ===
+Report: P:\Cryptology\DeFi_Analysis\benchmarks\negative_test_results.json
+
+[1;34m[validate][0m ============================================================
+
+[1;34m[validate][0m 2/3  Independent test-vector verification (BigInt recompute)
+
+[1;34m[validate][0m ============================================================
+[32m[OK][0m  uniswap_v2 / small / amountOut: 996006981039903
+[32m[OK][0m  aave_health / small / healthFactor: 16000
+[32m[OK][0m  aave_health / small / isHealthy: 1
+[32m[OK][0m  uniswap_v2 / medium / amountOut: 1993602475666352
+[32m[OK][0m  aave_health / medium / healthFactor: 16000
+[32m[OK][0m  aave_health / medium / isHealthy: 1
+[32m[OK][0m  uniswap_v2 / large / amountOut: 996006981039903216
+[32m[OK][0m  aave_health / large / healthFactor: 12800
+[32m[OK][0m  aave_health / large / isHealthy: 1
+[32m[OK][0m  uniswap_v2 / boundary / amountOut: 90661089388014913158134036555
+[32m[OK][0m  aave_health / boundary / healthFactor: 10000
+[32m[OK][0m  aave_health / boundary / isHealthy: 1
+[32m[OK][0m  uniswap_v2 / worst_case / amountOut: 2496244366549824737105
+[32m[OK][0m  aave_health / worst_case / healthFactor: 159984000
+[32m[OK][0m  aave_health / worst_case / isHealthy: 1
+
+=== Summary: 15 matched, 0 mismatched ===
+Report: P:\Cryptology\DeFi_Analysis\benchmarks\test_vector_verification.json
+
+[1;34m[validate][0m ============================================================
+
+[1;34m[validate][0m 3/3  Gas determinism (3x per circuit, must be identical)
+
+[1;34m[validate][0m ============================================================
+
+[gas-det] =========================================
+
+[gas-det] Circuit: uniswap_v2
+
+[gas-det] =========================================
+
+[gas-det] Regenerating uniswap_v2 witness + proofs...
+
+[gas-det]   Run 1/3 of npm run gas...
+    Groth16: 221485   PLONK: 295983
+
+[gas-det]   Run 2/3 of npm run gas...
+    Groth16: 221485   PLONK: 295983
+
+[gas-det]   Run 3/3 of npm run gas...
+    Groth16: 221485   PLONK: 295983
+
+[gas-det] =========================================
+
+[gas-det] Circuit: aave_health
+
+[gas-det] =========================================
+
+[gas-det] Regenerating aave_health witness + proofs...
+
+[gas-det]   Run 1/3 of npm run gas...
+    Groth16: 228161   PLONK: 297104
+
+[gas-det]   Run 2/3 of npm run gas...
+    Groth16: 228161   PLONK: 297104
+
+[gas-det]   Run 3/3 of npm run gas...
+    Groth16: 228161   PLONK: 297104
+
+[gas-det] =========================================
+
+[gas-det] Determinism summary
+
+[gas-det] =========================================
+  [OK]  V2 Groth16: deterministic at 221485
+
+[1;34m[validate][0m ============================================================
+
+[1;34m[validate][0m Validation summary  →  benchmarks/validation_summary.json
+
+[1;34m[validate][0m ============================================================
+{
+  "negative_tests": {
+    "passed": true,
+    "report": "benchmarks/negative_test_results.json"
+  },
+  "test_vector_verification": {
+    "passed": true,
+    "report": "benchmarks/test_vector_verification.json"
+  },
+  "gas_determinism": {
+    "passed": false,
+    "report": "benchmarks/gas_determinism.json"
+  },
+  "tier2_ready": false
+}
+
+[1;34m[validate][0m ONE OR MORE CHECKS FAILED — see individual reports.
