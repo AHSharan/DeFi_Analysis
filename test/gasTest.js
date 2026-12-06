@@ -216,9 +216,56 @@ describe("Uniswap V2 — PLONK", function () {
 });
 
 // =====================================================================
-// TODO: enable once aave_health / curve_stableswap / uniswap_v3_tick
-// circuits are built and their verifier .sol files exist.
+// Aave Health Factor — Groth16 + PLONK
+// Each block self-skips if the verifier .sol file isn't present, so V2
+// runs alone work fine and Aave runs activate only after build.sh
+// aave_health has produced contracts/aave_health_*Verifier.sol.
 // =====================================================================
-// describe("Aave Health Factor — Groth16", function () { ... });
+const aaveGrothSol = path.join(
+    __dirname, "..", "contracts", "aave_health_Groth16Verifier.sol"
+);
+if (fs.existsSync(aaveGrothSol)) {
+    describe("Aave Health Factor — Groth16", function () {
+        it("verifies proof on-chain and reports gas", async function () {
+            const verifier = await deployVerifier("aave_health", "groth16");
+            const [pA, pB, pC, pubSignals] =
+                await loadCalldata("aave_health", "groth16");
+            const result = await verifier.verifyProof.staticCall(
+                pA, pB, pC, pubSignals
+            );
+            expect(result).to.be.true;
+            const gas = await verifier.verifyProof.estimateGas(
+                pA, pB, pC, pubSignals
+            );
+            console.log(`    Groth16 verifyProof gas: ${gas.toString()}`);
+        });
+    });
+}
+
+const aavePlonkSol = path.join(
+    __dirname, "..", "contracts", "aave_health_PlonkVerifier.sol"
+);
+if (fs.existsSync(aavePlonkSol)) {
+    describe("Aave Health Factor — PLONK", function () {
+        it("verifies proof on-chain and reports gas", async function () {
+            const verifier = await deployVerifier("aave_health", "plonk");
+            const [proofArray, pubSignals] =
+                await loadCalldata("aave_health", "plonk");
+            const result = await verifier.verifyProof.staticCall(
+                proofArray, pubSignals
+            );
+            expect(result).to.be.true;
+            const gas = await verifier.verifyProof.estimateGas(
+                proofArray, pubSignals
+            );
+            console.log(`    PLONK verifyProof gas: ${gas.toString()}`);
+        });
+    });
+}
+
+// =====================================================================
+// TODO: enable once curve_stableswap / uniswap_v3_tick circuits are
+// built and their verifier .sol files exist.
+// =====================================================================
 // describe("Curve StableSwap — Groth16", function () { ... });
 // describe("Uniswap V3 TickMath — Groth16", function () { ... });

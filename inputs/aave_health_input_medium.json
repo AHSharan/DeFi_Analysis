@@ -1,0 +1,8 @@
+{
+  "totalCollateralETH": "10000000000000000000",
+  "totalDebtETH": "5000000000000000000",
+  "liquidationThreshold": "8000",
+  "healthFactor": "16000",
+  "isHealthy": "1",
+  "commitment": "5857142887189663010110458874511651284729553454376807100718483961516305373513"
+}

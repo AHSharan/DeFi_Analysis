@@ -1,0 +1,74 @@
+=========================================
+Building circuit: uniswap_v2
+PTAU file:        build/pot16_final.ptau
+=========================================
+[1/6] Compiling circuit...
+[32mtemplate instances[0m: 75
+non-linear constraints: 523
+linear constraints: 349
+public inputs: 2
+private inputs: 3
+public outputs: 0
+wires: 874
+labels: 1211
+[32mWritten successfully:[0m build/uniswap_v2.r1cs
+[32mWritten successfully:[0m build/uniswap_v2.sym
+[32mWritten successfully:[0m build/uniswap_v2_js/uniswap_v2.wasm
+[32mEverything went okay[0m
+[2/6] Circuit info:
+[32;22m[INFO]  [39;1msnarkJS[0m: Curve: bn-128
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Wires: 874
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Constraints: 872
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Private Inputs: 3
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Public Inputs: 2
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Labels: 1211
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Outputs: 0
+[3/6] Groth16 trusted setup...
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading r1cs
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading tauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading tauG2
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading alphatauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading betatauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Circuit hash: 
+		e445b38d 93f01ca4 2f829343 4b74a5fc
+		f5a49997 7e745816 6219143c 8605751a
+		86131356 85940a5d 8e5b4be1 8c039264
+		9cb322e1 4ef023a6 5d798df8 1b3e9ca2
+[36;22m[DEBUG] [39;1msnarkJS[0m: Applying key: L Section: 0/871
+[36;22m[DEBUG] [39;1msnarkJS[0m: Applying key: H Section: 0/1024
+[32;22m[INFO]  [39;1msnarkJS[0m: Circuit Hash: 
+		e445b38d 93f01ca4 2f829343 4b74a5fc
+		f5a49997 7e745816 6219143c 8605751a
+		86131356 85940a5d 8e5b4be1 8c039264
+		9cb322e1 4ef023a6 5d798df8 1b3e9ca2
+[32;22m[INFO]  [39;1msnarkJS[0m: Contribution Hash: 
+		101abe70 8260da3e 2b1a0f35 eabe342d
+		4420855a 6273fd1c 8b7073c5 0d7f442f
+		0da03039 e86c7e24 f5752987 0547a147
+		fae89692 e7138ecd ac022fd3 56a23c9f
+[4/6] PLONK setup...
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading r1cs
+[32;22m[INFO]  [39;1msnarkJS[0m: Plonk constraints: 1297
+[32;22m[INFO]  [39;1msnarkJS[0m: Setup Finished
+[5/6] Exporting verification keys...
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
+[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: groth16
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
+[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: plonk
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
+[6/6] Exporting Solidity verifiers...
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
+[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: groth16
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
+[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: plonk
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
+=========================================
+Build complete for uniswap_v2
+  - build/uniswap_v2.r1cs
+  - build/uniswap_v2_groth16_final.zkey
+  - build/uniswap_v2_plonk_final.zkey
+  - contracts/uniswap_v2_Groth16Verifier.sol
+  - contracts/uniswap_v2_PlonkVerifier.sol
+=========================================

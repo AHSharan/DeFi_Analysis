@@ -1,0 +1,74 @@
+=========================================
+Building circuit: aave_health
+PTAU file:        build/pot16_final.ptau
+=========================================
+[1/6] Compiling circuit...
+[32mtemplate instances[0m: 76
+non-linear constraints: 460
+linear constraints: 350
+public inputs: 3
+private inputs: 3
+public outputs: 0
+wires: 811
+labels: 1154
+[32mWritten successfully:[0m build/aave_health.r1cs
+[32mWritten successfully:[0m build/aave_health.sym
+[32mWritten successfully:[0m build/aave_health_js/aave_health.wasm
+[32mEverything went okay[0m
+[2/6] Circuit info:
+[32;22m[INFO]  [39;1msnarkJS[0m: Curve: bn-128
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Wires: 811
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Constraints: 810
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Private Inputs: 3
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Public Inputs: 3
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Labels: 1154
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Outputs: 0
+[3/6] Groth16 trusted setup...
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading r1cs
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading tauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading tauG2
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading alphatauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading betatauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Circuit hash: 
+		9dc380cd 4656f3d7 59e34968 072c61b3
+		990153e9 c60e7cc2 54044d07 fd27f75a
+		ef24403b 31c498b6 6bead661 4052ee16
+		90fb3818 0dbc1fba 90ec6b7c baba25fc
+[36;22m[DEBUG] [39;1msnarkJS[0m: Applying key: L Section: 0/807
+[36;22m[DEBUG] [39;1msnarkJS[0m: Applying key: H Section: 0/1024
+[32;22m[INFO]  [39;1msnarkJS[0m: Circuit Hash: 
+		9dc380cd 4656f3d7 59e34968 072c61b3
+		990153e9 c60e7cc2 54044d07 fd27f75a
+		ef24403b 31c498b6 6bead661 4052ee16
+		90fb3818 0dbc1fba 90ec6b7c baba25fc
+[32;22m[INFO]  [39;1msnarkJS[0m: Contribution Hash: 
+		009c2930 ee6dc927 c100a6e3 6eb0b23b
+		e1caded5 65e99ed3 7bad39ea 13905ad2
+		3aa7fce1 b60e53a5 a85cc586 8745bc76
+		efaaf93e 45e308f2 59c78b21 b2bc472c
+[4/6] PLONK setup...
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading r1cs
+[32;22m[INFO]  [39;1msnarkJS[0m: Plonk constraints: 1171
+[32;22m[INFO]  [39;1msnarkJS[0m: Setup Finished
+[5/6] Exporting verification keys...
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
+[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: groth16
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
+[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: plonk
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
+[6/6] Exporting Solidity verifiers...
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
+[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: groth16
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
+[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: plonk
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
+=========================================
+Build complete for aave_health
+  - build/aave_health.r1cs
+  - build/aave_health_groth16_final.zkey
+  - build/aave_health_plonk_final.zkey
+  - contracts/aave_health_Groth16Verifier.sol
+  - contracts/aave_health_PlonkVerifier.sol
+=========================================

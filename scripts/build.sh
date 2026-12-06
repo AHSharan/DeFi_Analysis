@@ -98,6 +98,7 @@ npx snarkjs zkey export verificationkey \
 # Step 6 — export Solidity verifiers, patched to ^0.8.20
 # ---------------------------------------------------------------------
 echo "[6/6] Exporting Solidity verifiers..."
+mkdir -p contracts
 GROTH_SOL="contracts/${CIRCUIT_NAME}_Groth16Verifier.sol"
 PLONK_SOL="contracts/${CIRCUIT_NAME}_PlonkVerifier.sol"
 
