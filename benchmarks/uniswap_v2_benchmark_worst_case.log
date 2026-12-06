@@ -1,0 +1,39 @@
+========================================
+Benchmarking uniswap_v2
+  input:  inputs/uniswap_v2_input_worst_case.json
+  runs:   30  (+1 warmup, discarded)
+========================================
+warmup:  wtns  23.5 ms   g16(prove  156.1 verify   6.9 725B)   plk(prove  577.5 verify   7.6 2100B)
+run 01/30:  wtns  20.6 ms   g16(prove   38.1 verify   5.3 723B)   plk(prove  560.6 verify   7.2 2100B)
+run 02/30:  wtns  20.6 ms   g16(prove   35.6 verify   5.1 720B)   plk(prove  557.9 verify   7.1 2103B)
+run 03/30:  wtns  20.5 ms   g16(prove   36.5 verify   5.2 720B)   plk(prove  565.1 verify   7.2 2102B)
+run 04/30:  wtns  20.6 ms   g16(prove   36.0 verify   5.3 724B)   plk(prove  567.9 verify   7.1 2099B)
+run 05/30:  wtns  20.2 ms   g16(prove   35.7 verify   5.1 723B)   plk(prove  563.9 verify   7.0 2096B)
+run 06/30:  wtns  20.3 ms   g16(prove   35.7 verify   5.1 721B)   plk(prove  559.3 verify   7.1 2098B)
+run 07/30:  wtns  22.0 ms   g16(prove   36.3 verify   5.1 726B)   plk(prove  555.2 verify   7.0 2101B)
+run 08/30:  wtns  20.5 ms   g16(prove   41.8 verify   5.1 723B)   plk(prove  562.2 verify   7.0 2095B)
+run 09/30:  wtns  20.1 ms   g16(prove   35.0 verify   5.5 723B)   plk(prove  567.5 verify   7.0 2100B)
+run 10/30:  wtns  19.7 ms   g16(prove   35.7 verify   5.1 723B)   plk(prove  579.3 verify   7.1 2101B)
+run 11/30:  wtns  20.3 ms   g16(prove   35.9 verify   5.2 725B)   plk(prove  569.8 verify   7.0 2103B)
+run 12/30:  wtns  19.6 ms   g16(prove   36.2 verify   6.1 722B)   plk(prove  561.2 verify   7.0 2097B)
+run 13/30:  wtns  20.3 ms   g16(prove   37.1 verify   5.5 725B)   plk(prove  559.8 verify   7.0 2099B)
+run 14/30:  wtns  19.4 ms   g16(prove   34.9 verify   5.0 721B)   plk(prove  559.5 verify   7.1 2096B)
+run 15/30:  wtns  19.5 ms   g16(prove   36.9 verify   6.0 724B)   plk(prove  553.6 verify   7.1 2099B)
+run 16/30:  wtns  20.2 ms   g16(prove   35.7 verify   5.1 723B)   plk(prove  552.6 verify   7.0 2104B)
+run 17/30:  wtns  19.4 ms   g16(prove   35.4 verify   5.1 722B)   plk(prove  552.4 verify   7.0 2094B)
+run 18/30:  wtns  19.7 ms   g16(prove   36.1 verify   5.1 721B)   plk(prove  551.6 verify   7.1 2100B)
+run 19/30:  wtns  19.4 ms   g16(prove   35.1 verify   5.1 723B)   plk(prove  555.4 verify   7.0 2102B)
+run 20/30:  wtns  19.9 ms   g16(prove   35.9 verify   5.1 724B)   plk(prove  564.7 verify   7.0 2100B)
+run 21/30:  wtns  19.6 ms   g16(prove   35.7 verify   6.1 725B)   plk(prove  571.2 verify   7.1 2093B)
+run 22/30:  wtns  19.9 ms   g16(prove   35.0 verify   5.0 721B)   plk(prove  564.6 verify   7.0 2101B)
+run 23/30:  wtns  20.1 ms   g16(prove   38.1 verify   5.0 723B)   plk(prove  571.4 verify   7.0 2097B)
+run 24/30:  wtns  19.3 ms   g16(prove   37.4 verify   5.0 723B)   plk(prove  573.6 verify   7.0 2099B)
+run 25/30:  wtns  19.7 ms   g16(prove   36.5 verify   5.0 722B)   plk(prove  560.6 verify   7.0 2100B)
+run 26/30:  wtns  20.0 ms   g16(prove   36.7 verify   5.0 724B)   plk(prove  581.4 verify   7.0 2102B)
+run 27/30:  wtns  20.6 ms   g16(prove   39.2 verify   5.5 724B)   plk(prove  583.9 verify   7.0 2100B)
+run 28/30:  wtns  20.0 ms   g16(prove   38.9 verify   5.2 721B)   plk(prove  564.3 verify   7.1 2095B)
+run 29/30:  wtns  20.4 ms   g16(prove   37.2 verify   5.0 725B)   plk(prove  561.5 verify   6.9 2099B)
+run 30/30:  wtns  20.7 ms   g16(prove   36.2 verify   5.2 724B)   plk(prove  581.5 verify   7.0 2103B)
+
+Wrote benchmarks/uniswap_v2_results.json
+Summarise:  node scripts/summarize.js benchmarks/uniswap_v2_results.json

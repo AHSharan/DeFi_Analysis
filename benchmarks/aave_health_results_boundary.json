@@ -1,0 +1,427 @@
+{
+  "circuit": "aave_health",
+  "input_file": "inputs/aave_health_input_boundary.json",
+  "num_runs": 30,
+  "runs": [
+    {
+      "run": 1,
+      "witness_ms": 20.761,
+      "groth16": {
+        "prove_ms": 39.906,
+        "verify_ms": 5.372,
+        "size_bytes": 727
+      },
+      "plonk": {
+        "prove_ms": 598.921,
+        "verify_ms": 7.228,
+        "size_bytes": 2099
+      }
+    },
+    {
+      "run": 2,
+      "witness_ms": 20.727,
+      "groth16": {
+        "prove_ms": 38.96,
+        "verify_ms": 5.352,
+        "size_bytes": 723
+      },
+      "plonk": {
+        "prove_ms": 595.995,
+        "verify_ms": 7.115,
+        "size_bytes": 2092
+      }
+    },
+    {
+      "run": 3,
+      "witness_ms": 20.417,
+      "groth16": {
+        "prove_ms": 36.87,
+        "verify_ms": 5.184,
+        "size_bytes": 724
+      },
+      "plonk": {
+        "prove_ms": 566.31,
+        "verify_ms": 7.14,
+        "size_bytes": 2099
+      }
+    },
+    {
+      "run": 4,
+      "witness_ms": 20.306,
+      "groth16": {
+        "prove_ms": 36.696,
+        "verify_ms": 6.026,
+        "size_bytes": 725
+      },
+      "plonk": {
+        "prove_ms": 583.268,
+        "verify_ms": 7.082,
+        "size_bytes": 2101
+      }
+    },
+    {
+      "run": 5,
+      "witness_ms": 20.041,
+      "groth16": {
+        "prove_ms": 36.038,
+        "verify_ms": 5.188,
+        "size_bytes": 726
+      },
+      "plonk": {
+        "prove_ms": 586.761,
+        "verify_ms": 7.054,
+        "size_bytes": 2098
+      }
+    },
+    {
+      "run": 6,
+      "witness_ms": 19.765,
+      "groth16": {
+        "prove_ms": 39.538,
+        "verify_ms": 4.831,
+        "size_bytes": 723
+      },
+      "plonk": {
+        "prove_ms": 584.705,
+        "verify_ms": 7.092,
+        "size_bytes": 2095
+      }
+    },
+    {
+      "run": 7,
+      "witness_ms": 20.056,
+      "groth16": {
+        "prove_ms": 38.872,
+        "verify_ms": 4.955,
+        "size_bytes": 722
+      },
+      "plonk": {
+        "prove_ms": 589.668,
+        "verify_ms": 7.058,
+        "size_bytes": 2096
+      }
+    },
+    {
+      "run": 8,
+      "witness_ms": 19.779,
+      "groth16": {
+        "prove_ms": 36.082,
+        "verify_ms": 5.247,
+        "size_bytes": 725
+      },
+      "plonk": {
+        "prove_ms": 576.207,
+        "verify_ms": 7.125,
+        "size_bytes": 2103
+      }
+    },
+    {
+      "run": 9,
+      "witness_ms": 19.769,
+      "groth16": {
+        "prove_ms": 37.321,
+        "verify_ms": 4.897,
+        "size_bytes": 722
+      },
+      "plonk": {
+        "prove_ms": 583.655,
+        "verify_ms": 7.05,
+        "size_bytes": 2103
+      }
+    },
+    {
+      "run": 10,
+      "witness_ms": 19.877,
+      "groth16": {
+        "prove_ms": 37.709,
+        "verify_ms": 4.977,
+        "size_bytes": 723
+      },
+      "plonk": {
+        "prove_ms": 579.428,
+        "verify_ms": 7.044,
+        "size_bytes": 2095
+      }
+    },
+    {
+      "run": 11,
+      "witness_ms": 19.932,
+      "groth16": {
+        "prove_ms": 37.46,
+        "verify_ms": 4.951,
+        "size_bytes": 721
+      },
+      "plonk": {
+        "prove_ms": 576.228,
+        "verify_ms": 7.026,
+        "size_bytes": 2101
+      }
+    },
+    {
+      "run": 12,
+      "witness_ms": 19.854,
+      "groth16": {
+        "prove_ms": 35.5,
+        "verify_ms": 5.841,
+        "size_bytes": 724
+      },
+      "plonk": {
+        "prove_ms": 574.327,
+        "verify_ms": 7.017,
+        "size_bytes": 2100
+      }
+    },
+    {
+      "run": 13,
+      "witness_ms": 19.849,
+      "groth16": {
+        "prove_ms": 36.296,
+        "verify_ms": 5.09,
+        "size_bytes": 722
+      },
+      "plonk": {
+        "prove_ms": 595.052,
+        "verify_ms": 7.021,
+        "size_bytes": 2104
+      }
+    },
+    {
+      "run": 14,
+      "witness_ms": 19.885,
+      "groth16": {
+        "prove_ms": 36.381,
+        "verify_ms": 5.062,
+        "size_bytes": 719
+      },
+      "plonk": {
+        "prove_ms": 579.409,
+        "verify_ms": 7.052,
+        "size_bytes": 2097
+      }
+    },
+    {
+      "run": 15,
+      "witness_ms": 19.907,
+      "groth16": {
+        "prove_ms": 37.133,
+        "verify_ms": 5.141,
+        "size_bytes": 722
+      },
+      "plonk": {
+        "prove_ms": 588.094,
+        "verify_ms": 7.09,
+        "size_bytes": 2101
+      }
+    },
+    {
+      "run": 16,
+      "witness_ms": 20.012,
+      "groth16": {
+        "prove_ms": 38.084,
+        "verify_ms": 5.15,
+        "size_bytes": 723
+      },
+      "plonk": {
+        "prove_ms": 571.852,
+        "verify_ms": 7.06,
+        "size_bytes": 2098
+      }
+    },
+    {
+      "run": 17,
+      "witness_ms": 20.069,
+      "groth16": {
+        "prove_ms": 36.644,
+        "verify_ms": 5.053,
+        "size_bytes": 723
+      },
+      "plonk": {
+        "prove_ms": 563.557,
+        "verify_ms": 7.018,
+        "size_bytes": 2102
+      }
+    },
+    {
+      "run": 18,
+      "witness_ms": 19.805,
+      "groth16": {
+        "prove_ms": 36.026,
+        "verify_ms": 5.039,
+        "size_bytes": 724
+      },
+      "plonk": {
+        "prove_ms": 595.278,
+        "verify_ms": 7.031,
+        "size_bytes": 2095
+      }
+    },
+    {
+      "run": 19,
+      "witness_ms": 20.456,
+      "groth16": {
+        "prove_ms": 35.709,
+        "verify_ms": 5.064,
+        "size_bytes": 724
+      },
+      "plonk": {
+        "prove_ms": 591.193,
+        "verify_ms": 7.025,
+        "size_bytes": 2098
+      }
+    },
+    {
+      "run": 20,
+      "witness_ms": 20.048,
+      "groth16": {
+        "prove_ms": 36.216,
+        "verify_ms": 5.018,
+        "size_bytes": 721
+      },
+      "plonk": {
+        "prove_ms": 589.917,
+        "verify_ms": 7.018,
+        "size_bytes": 2098
+      }
+    },
+    {
+      "run": 21,
+      "witness_ms": 20.336,
+      "groth16": {
+        "prove_ms": 38.079,
+        "verify_ms": 4.881,
+        "size_bytes": 725
+      },
+      "plonk": {
+        "prove_ms": 604.604,
+        "verify_ms": 7.053,
+        "size_bytes": 2098
+      }
+    },
+    {
+      "run": 22,
+      "witness_ms": 19.752,
+      "groth16": {
+        "prove_ms": 36.075,
+        "verify_ms": 5.139,
+        "size_bytes": 720
+      },
+      "plonk": {
+        "prove_ms": 579.631,
+        "verify_ms": 7.021,
+        "size_bytes": 2100
+      }
+    },
+    {
+      "run": 23,
+      "witness_ms": 19.759,
+      "groth16": {
+        "prove_ms": 35.309,
+        "verify_ms": 5.995,
+        "size_bytes": 724
+      },
+      "plonk": {
+        "prove_ms": 575.262,
+        "verify_ms": 7.019,
+        "size_bytes": 2097
+      }
+    },
+    {
+      "run": 24,
+      "witness_ms": 19.729,
+      "groth16": {
+        "prove_ms": 34.811,
+        "verify_ms": 5.113,
+        "size_bytes": 726
+      },
+      "plonk": {
+        "prove_ms": 587.089,
+        "verify_ms": 7.047,
+        "size_bytes": 2098
+      }
+    },
+    {
+      "run": 25,
+      "witness_ms": 20.179,
+      "groth16": {
+        "prove_ms": 36.954,
+        "verify_ms": 5.009,
+        "size_bytes": 724
+      },
+      "plonk": {
+        "prove_ms": 581.127,
+        "verify_ms": 6.966,
+        "size_bytes": 2101
+      }
+    },
+    {
+      "run": 26,
+      "witness_ms": 19.963,
+      "groth16": {
+        "prove_ms": 36.638,
+        "verify_ms": 4.997,
+        "size_bytes": 726
+      },
+      "plonk": {
+        "prove_ms": 585.241,
+        "verify_ms": 7.004,
+        "size_bytes": 2100
+      }
+    },
+    {
+      "run": 27,
+      "witness_ms": 20.541,
+      "groth16": {
+        "prove_ms": 38.582,
+        "verify_ms": 4.996,
+        "size_bytes": 722
+      },
+      "plonk": {
+        "prove_ms": 577.139,
+        "verify_ms": 6.944,
+        "size_bytes": 2100
+      }
+    },
+    {
+      "run": 28,
+      "witness_ms": 19.738,
+      "groth16": {
+        "prove_ms": 36.274,
+        "verify_ms": 5.026,
+        "size_bytes": 722
+      },
+      "plonk": {
+        "prove_ms": 596.125,
+        "verify_ms": 7.015,
+        "size_bytes": 2102
+      }
+    },
+    {
+      "run": 29,
+      "witness_ms": 20.287,
+      "groth16": {
+        "prove_ms": 39.637,
+        "verify_ms": 4.857,
+        "size_bytes": 723
+      },
+      "plonk": {
+        "prove_ms": 589.253,
+        "verify_ms": 6.999,
+        "size_bytes": 2100
+      }
+    },
+    {
+      "run": 30,
+      "witness_ms": 20.034,
+      "groth16": {
+        "prove_ms": 34.892,
+        "verify_ms": 4.98,
+        "size_bytes": 724
+      },
+      "plonk": {
+        "prove_ms": 610.987,
+        "verify_ms": 6.993,
+        "size_bytes": 2097
+      }
+    }
+  ]
+}

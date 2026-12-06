@@ -1,0 +1,3 @@
+Circuit,Witness,Groth16 prove,Groth16 verify,Groth16 size,PLONK prove,PLONK verify,PLONK size
+Uniswap V2,20.36 +/- 0.56 ms,38.35 +/- 3.14 ms,5.34 +/- 0.44 ms,723.40 +/- 1.96 B,573.80 +/- 10.65 ms,7.13 +/- 0.12 ms,"2,099.47 +/- 2.74 B"
+Aave,20.04 +/- 0.60 ms,37.11 +/- 2.04 ms,5.18 +/- 0.27 ms,723.30 +/- 1.74 B,580.34 +/- 7.63 ms,7.07 +/- 0.08 ms,"2,098.47 +/- 2.73 B"

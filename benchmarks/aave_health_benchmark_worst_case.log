@@ -1,0 +1,39 @@
+========================================
+Benchmarking aave_health
+  input:  inputs/aave_health_input_worst_case.json
+  runs:   30  (+1 warmup, discarded)
+========================================
+warmup:  wtns  23.8 ms   g16(prove  156.0 verify   7.2 720B)   plk(prove  598.0 verify   7.7 2097B)
+run 01/30:  wtns  20.8 ms   g16(prove   42.2 verify   5.4 724B)   plk(prove  580.6 verify   7.2 2105B)
+run 02/30:  wtns  20.7 ms   g16(prove   36.3 verify   5.2 726B)   plk(prove  597.7 verify   7.1 2104B)
+run 03/30:  wtns  19.5 ms   g16(prove   35.1 verify   5.1 725B)   plk(prove  583.9 verify   7.2 2099B)
+run 04/30:  wtns  20.2 ms   g16(prove   35.2 verify   5.3 725B)   plk(prove  585.9 verify   7.1 2096B)
+run 05/30:  wtns  20.2 ms   g16(prove   35.4 verify   5.1 725B)   plk(prove  582.1 verify   7.1 2101B)
+run 06/30:  wtns  19.6 ms   g16(prove   35.0 verify   5.0 723B)   plk(prove  580.0 verify   7.0 2098B)
+run 07/30:  wtns  20.2 ms   g16(prove   37.5 verify   5.2 721B)   plk(prove  577.6 verify   7.0 2097B)
+run 08/30:  wtns  20.1 ms   g16(prove   37.2 verify   5.1 719B)   plk(prove  597.8 verify   7.0 2103B)
+run 09/30:  wtns  21.6 ms   g16(prove   39.8 verify   5.0 724B)   plk(prove  574.7 verify   7.1 2096B)
+run 10/30:  wtns  20.5 ms   g16(prove   36.4 verify   5.7 722B)   plk(prove  581.2 verify   7.1 2098B)
+run 11/30:  wtns  20.1 ms   g16(prove   37.4 verify   4.8 724B)   plk(prove  579.2 verify   7.0 2097B)
+run 12/30:  wtns  19.8 ms   g16(prove   37.5 verify   6.0 724B)   plk(prove  580.6 verify   7.0 2101B)
+run 13/30:  wtns  20.6 ms   g16(prove   35.9 verify   5.1 722B)   plk(prove  579.7 verify   7.0 2101B)
+run 14/30:  wtns  20.3 ms   g16(prove   36.5 verify   5.1 725B)   plk(prove  576.8 verify   7.0 2101B)
+run 15/30:  wtns  20.1 ms   g16(prove   37.4 verify   5.1 723B)   plk(prove  589.6 verify   7.1 2099B)
+run 16/30:  wtns  21.3 ms   g16(prove   39.2 verify   4.9 725B)   plk(prove  579.9 verify   7.0 2102B)
+run 17/30:  wtns  20.0 ms   g16(prove   34.8 verify   5.1 721B)   plk(prove  564.1 verify   7.0 2102B)
+run 18/30:  wtns  20.4 ms   g16(prove   36.2 verify   5.4 722B)   plk(prove  590.6 verify   7.0 2099B)
+run 19/30:  wtns  20.1 ms   g16(prove   38.7 verify   4.9 720B)   plk(prove  579.8 verify   7.0 2099B)
+run 20/30:  wtns  20.0 ms   g16(prove   34.7 verify   5.1 725B)   plk(prove  577.0 verify   7.0 2097B)
+run 21/30:  wtns  20.0 ms   g16(prove   34.9 verify   5.0 721B)   plk(prove  569.7 verify   7.0 2098B)
+run 22/30:  wtns  21.3 ms   g16(prove   35.4 verify   5.1 723B)   plk(prove  588.3 verify   7.0 2102B)
+run 23/30:  wtns  19.9 ms   g16(prove   35.7 verify   5.1 723B)   plk(prove  598.5 verify   7.2 2101B)
+run 24/30:  wtns  19.8 ms   g16(prove   36.1 verify   4.9 723B)   plk(prove  569.7 verify   7.1 2100B)
+run 25/30:  wtns  20.0 ms   g16(prove   34.6 verify   5.2 723B)   plk(prove  586.0 verify   7.0 2098B)
+run 26/30:  wtns  19.8 ms   g16(prove   37.8 verify   5.0 722B)   plk(prove  596.1 verify   7.0 2100B)
+run 27/30:  wtns  19.5 ms   g16(prove   35.1 verify   5.1 722B)   plk(prove  580.2 verify   7.0 2100B)
+run 28/30:  wtns  20.0 ms   g16(prove   35.0 verify   5.2 723B)   plk(prove  607.0 verify   7.0 2101B)
+run 29/30:  wtns  20.5 ms   g16(prove   36.5 verify   5.1 722B)   plk(prove  590.9 verify   7.0 2098B)
+run 30/30:  wtns  20.3 ms   g16(prove   35.3 verify   5.1 723B)   plk(prove  581.7 verify   7.6 2097B)
+
+Wrote benchmarks/aave_health_results.json
+Summarise:  node scripts/summarize.js benchmarks/aave_health_results.json

@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{On-chain verifier call gas and one-time verifier deployment gas.}
+\label{tab:gas}
+\begin{tabular}{lllll}
+\toprule
+Circuit & Proof system & verifyProof gas & Deployment gas & Deploy / verify \\
+\midrule
+Uniswap V2 & Groth16 & 221,485 & 368,445 & 1.66x \\
+Uniswap V2 & PLONK & 296,547 & 1,341,685 & 4.52x \\
+Aave & Groth16 & 228,185 & 390,237 & 1.71x \\
+Aave & PLONK & 297,006 & 1,382,405 & 4.65x \\
+\bottomrule
+\end{tabular}
+\end{table}
