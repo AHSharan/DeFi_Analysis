@@ -12,11 +12,7 @@ pragma circom 2.0.0;
 //   primitive circuits (uniswap_v2, aave_health, curve_stableswap, ...) can
 //   stay focused on the financial math.
 //
-// Constraint cost cheat sheet (these numbers go into the paper):
-//   Num2Bits(n)         : n + 1 constraints
-//   LessThan(n)         : n + 3 constraints
-//   SafeDiv(n)          : ~2n + 5 constraints
-//   MulDiv(n)           : ~2n + 7 constraints
+// For real constraint counts run `snarkjs r1cs info` on the compiled circuit.
 //
 // All templates target BN254 (Circom's default field, ~254 bits).  Keep n
 // well under 252 to leave headroom for the 1<<n trick used inside LessThan.
@@ -78,17 +74,57 @@ template LessThan(n) {
 
 
 // ---------------------------------------------------------------------
+// SafeDivCheck(n)
+//
+// Holds ALL constraints for integer division with remainder.  The quotient
+// and remainder are inputs, so tests can feed forged values straight in.
+// Proves:
+//   numerator = quotient * denominator + remainder   (mod p)
+//   0 <= quotient  < 2^n
+//   0 <= remainder < 2^n
+//   remainder < denominator   (this also rejects denominator = 0)
+//
+// The range check on `remainder` is essential.  LessThan(n) is only sound
+// when its inputs are already known to fit in n bits: a "negative"
+// remainder (p - x) passes LessThan(n), which lets a prover claim a
+// quotient that is far too large.  See scripts/soundness_tests.js.
+//
+// CALLER'S DUTY: the first equation holds mod p, so it only means integer
+// division if neither side can wrap the field.  The caller must bound its
+// inputs so that numerator < p and
+//   (2^n - 1) * max(denominator) + (2^n - 1) < p,   p ~ 2^253.6 (BN254).
+// n = 128 is therefore NOT safe for an arbitrary 128-bit denominator.
+// ---------------------------------------------------------------------
+template SafeDivCheck(n) {
+    signal input numerator;
+    signal input denominator;
+    signal input quotient;
+    signal input remainder;
+
+    // numerator = quotient * denominator + remainder.
+    signal qd;
+    qd <== quotient * denominator;
+    numerator === qd + remainder;
+
+    // Range checks: both values are genuine non-negative n-bit integers.
+    component q_bits = Num2Bits(n);
+    q_bits.in <== quotient;
+    component r_bits = Num2Bits(n);
+    r_bits.in <== remainder;
+
+    // remainder < denominator.
+    component lt = LessThan(n);
+    lt.in[0] <== remainder;
+    lt.in[1] <== denominator;
+    lt.out === 1;
+}
+
+
+// ---------------------------------------------------------------------
 // SafeDiv(n)
 //
-// Integer division with remainder, range-checked.
-// Proves: numerator = quotient * denominator + remainder
-//   AND   0 <= remainder < denominator
-//   AND   quotient fits in n bits
-//
-// Without the range checks, a malicious prover could pick (q, r) pairs that
-// algebraically satisfy the first equation but don't represent real integer
-// division (e.g., q huge negative, r huge positive).
-// Cost: ~2n + 5 constraints.
+// Computes quotient and remainder as witness hints (<--, unconstrained)
+// and hands them to SafeDivCheck(n), which constrains them.
 // ---------------------------------------------------------------------
 template SafeDiv(n) {
     signal input numerator;
@@ -96,24 +132,14 @@ template SafeDiv(n) {
     signal output quotient;
     signal output remainder;
 
-    // Witness assignment (unconstrained): standard integer div / mod.
     quotient  <-- numerator \ denominator;
     remainder <-- numerator % denominator;
 
-    // Constraint: numerator = quotient * denominator + remainder.
-    signal qd;
-    qd <== quotient * denominator;
-    numerator === qd + remainder;
-
-    // Constraint: remainder < denominator.
-    component lt = LessThan(n);
-    lt.in[0] <== remainder;
-    lt.in[1] <== denominator;
-    lt.out === 1;
-
-    // Constraint: quotient fits in n bits (prevents field-wraparound abuse).
-    component q_bits = Num2Bits(n);
-    q_bits.in <== quotient;
+    component check = SafeDivCheck(n);
+    check.numerator   <== numerator;
+    check.denominator <== denominator;
+    check.quotient    <== quotient;
+    check.remainder   <== remainder;
 }
 
 
@@ -123,7 +149,7 @@ template SafeDiv(n) {
 // Computes out = (a * b) / c with safe division.  This is the workhorse
 // for AMM math, where almost every formula is a fraction with a product
 // in the numerator.
-// Cost: ~2n + 7 constraints (one mul + one SafeDiv).
+// Cost: one multiplication plus one SafeDiv(n).
 // ---------------------------------------------------------------------
 template MulDiv(n) {
     signal input a;

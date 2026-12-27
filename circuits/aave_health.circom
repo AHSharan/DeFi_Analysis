@@ -16,12 +16,6 @@ pragma circom 2.0.0;
 // Privacy story:
 //   Real balances stay private; only the boolean liquidation status
 //   (and the bps value) leak.
-//
-// Expected constraint cost (BIT_WIDTH=64):
-//   Poseidon(3) ~ 240
-//   MulDiv(64)  ~ 135
-//   LessThan(64) ~  67
-//   Total       ~ 445
 // =====================================================================
 
 include "util.circom";
@@ -47,6 +41,28 @@ template AaveHealthFactor(BIT_WIDTH) {
     hasher.inputs[1] <== totalDebtETH;
     hasher.inputs[2] <== liquidationThreshold;
     commitment === hasher.out;
+
+    // -----------------------------------------------------------------
+    // Range checks: 64-bit collateral and debt, threshold <= 10000 bps.
+    // Bounds that follow, all far below the BN254 field modulus
+    // p ~ 2^253.6, so no product can wrap:
+    //   numerator = collateral * threshold  < 2^64 * 10001 < 2^78
+    //   quotient * debt + remainder         < 2^64 * 2^64 + 2^64 < 2^129
+    // healthFactor equals the quotient, so it is already a 64-bit value
+    // when it reaches LessThan(64) below.
+    // -----------------------------------------------------------------
+    component collateralBits = Num2Bits(64);
+    collateralBits.in <== totalCollateralETH;
+    component debtBits = Num2Bits(64);
+    debtBits.in <== totalDebtETH;
+
+    // 14 bits first (2^14 = 16384), so that LessThan(14) is sound.
+    component thresholdBits = Num2Bits(14);
+    thresholdBits.in <== liquidationThreshold;
+    component thresholdLt = LessThan(14);
+    thresholdLt.in[0] <== liquidationThreshold;
+    thresholdLt.in[1] <== 10001;
+    thresholdLt.out === 1;
 
     // -----------------------------------------------------------------
     // healthFactor = (collateral * threshold) / debt

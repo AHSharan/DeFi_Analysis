@@ -37,9 +37,8 @@ const OUT_DIR = path.join(__dirname, "..", "inputs");
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 // ---------------------------------------------------------------------
-// Uniswap V2 regimes — circuit BIT_WIDTH=128, so the constraint
-//   reserveIn*1000 + amountIn*997  <  2^128 ≈ 3.4e38
-// must hold.  All five regimes respect this.
+// Uniswap V2 regimes — the circuit range-checks amountIn, reserveIn and
+// reserveOut to 112 bits, so every value must be below 2^112 ≈ 5.19e33.
 // ---------------------------------------------------------------------
 function v2Regimes() {
     const E15 = 10n ** 15n;
@@ -63,13 +62,12 @@ function v2Regimes() {
             reserveIn:  100_000n * E18,           // 100k ETH
             reserveOut: 1_000n * E18,             // 1k tokens
         },
-        // Boundary: push reserveIn*1000 + amountIn*997 toward 2^128.
-        // 2^128 ≈ 3.4e38, so let reserveIn ≈ 1e35.
-        // Then 1e35 * 1000 = 1e38 < 3.4e38. ✓
+        // Boundary: every private input at the 112-bit cap the circuit
+        // enforces (2^112 - 1, the uint112 maximum of Uniswap V2 reserves).
         boundary: {
-            amountIn:   10n ** 34n,
-            reserveIn:  10n ** 35n,
-            reserveOut: 10n ** 30n,
+            amountIn:   2n ** 112n - 1n,
+            reserveIn:  2n ** 112n - 1n,
+            reserveOut: 2n ** 112n - 1n,
         },
         // Worst-case: amountIn comparable to reserveIn (50% swap impact),
         // moderate magnitude so the bit decomposition has work to do.

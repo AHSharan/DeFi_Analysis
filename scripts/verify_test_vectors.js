@@ -23,13 +23,14 @@
 // circuit's Poseidon component.
 //
 // Output:
-//   benchmarks/test_vector_verification.json
+//   results/<date>/test_vector_verification.json
 // =====================================================================
 
 const fs   = require("fs");
 const path = require("path");
 
-const ROOT    = path.join(__dirname, "..");
+const { ROOT, writeResult } = require("./lib/results");
+
 const REGIMES = ["small", "medium", "large", "boundary", "worst_case"];
 
 // Uniswap V2 constant-product-with-fee — independently from
@@ -101,15 +102,13 @@ for (const regime of REGIMES) {
 console.log("");
 console.log(`=== Summary: ${matched} matched, ${mismatched} mismatched ===`);
 
-fs.mkdirSync(path.join(ROOT, "benchmarks"), { recursive: true });
-const reportPath = path.join(ROOT, "benchmarks", "test_vector_verification.json");
-fs.writeFileSync(reportPath, JSON.stringify({
+const reportPath = writeResult("test_vector_verification.json", {
     total: results.length,
     matched,
     mismatched,
     independent_recomputation_passed: mismatched === 0,
     results,
-}, null, 2));
+});
 console.log(`Report: ${reportPath}`);
 
 process.exit(mismatched > 0 ? 1 : 0);
