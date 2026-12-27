@@ -1,21 +1,24 @@
 # Progress
 
-Branch `paper-prep` (local, not pushed). Untouched copy of the old folder: `../DeFi_Analysis-main-backup-2026-12-27`.
+Paper question: what is the cheapest way to batch DeFi checks on Ethereum, in gas and in proving time?
+Branch `paper-prep`. Night run of 2026-12-28, log: `results/2026-12-28/NIGHT_LOG.md`.
 
-## Done (2026-12-27)
-1. Soundness: `SafeDivCheck` range-checks the remainder; private inputs are range-checked. Forged pairs are
-   accepted by the old constraints and rejected by the new ones (`scripts/soundness_tests.js`).
-2. Scripts: pinned tools and Node, ptau hash check, results in `results/<date>/` (never overwritten), real proof
-   bytes, median/IQR/mean/SD/n, gas read from files, Windows comparison dropped.
-3. Batching: OPEN and HASHED circuits for both protocols, resumable runner, on-chain digest contract, negative tests.
-4. Quick run N = 1 and 4: `results/2026-12-27/batch-quick/summary.json`, all 48 proofs verified on-chain.
+## Done
+- Phase 0: all GitHub branches compared; nothing needed from them.
+- Phase 1: HYBRID (Groth16) and FFLONK (OPEN) work. 8/8 tests: 3 proofs each at N = 1 and 4, forgeries rejected.
+- Quick run of 2026-12-27 (Groth16 and PLONK, N = 1 and 4): `results/2026-12-27/batch-quick/summary.json`.
 
-## Key decisions
-- Old data in `benchmarks/` comes from the unsound circuits. Do not cite it.
-- HASHED: `proof_only_gas` is not the full cost; `full_gas` includes recomputing the digest.
-- Gas is `gasUsed` of a real transaction, 21,000 base included, hardfork `osaka`.
+## Running now
+- Phase 2: one HASHED PLONK proof at N = 256 per circuit, to see if it fits in 16 GB.
 
 ## Next
-- Waiting for the authors' "go" for the full run, and a decision on OPEN + PLONK at N = 256, which does not fit
-  this machine (about 87 GB key and 69 GB RAM for V2, 65 GB and 52 GB for Aave).
-- Then step 6: tables and graphs from the raw files, README and dossier update.
+1. Phase 3: long run in the background with the committed runner (`scripts/batch/run.js full`), leaving out
+   OPEN PLONK at N = 256, and HASHED PLONK at N = 256 if the probe fails. Estimate 5.5 to 7 hours.
+   Must stop by 09:50.
+2. Phase 4: tables, graphs, SUMMARY.md, zip. Phase 5: tidy, push `paper-prep`, open a pull request (no merge).
+
+## Open
+- The new runner (blocks 1 to 6, time budget, 30-minute reference proof) was blocked by the session's permission
+  check. Without it there are no HYBRID or FFLONK timings beyond the quick test, and no N = 5, 6, 7 runs.
+- HYBRID follows the authors' reference code. The paper's PDF could not be downloaded, so the authors must
+  compare it with Construction 2 of ePrint 2025/1500 themselves.
