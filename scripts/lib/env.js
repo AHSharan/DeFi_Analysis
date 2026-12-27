@@ -14,6 +14,9 @@ const SOLC = { version: "0.8.20", optimizer: true, runs: 200, evmVersion: "paris
 const readJson = (...parts) => JSON.parse(fs.readFileSync(path.join(ROOT, ...parts), "utf8"));
 const installed = (pkg) => readJson("node_modules", pkg, "package.json").version;
 
+const hardwareModel = () => process.platform === "darwin"
+    ? execFileSync("sysctl", ["-n", "hw.model"], { encoding: "utf8" }).trim() : null;
+
 function environment() {
     const pinned = readJson("package.json");
     const circom = execFileSync("circom", ["--version"], { encoding: "utf8" }).trim().split(" ").pop();
@@ -29,7 +32,7 @@ function environment() {
         hardfork: HARDFORK,
         solc: SOLC,
         gas_includes_21000_base: true,
-        machine: { cpu: os.cpus()[0].model, cores: os.cpus().length,
+        machine: { model: hardwareModel(), cpu: os.cpus()[0].model, cores: os.cpus().length,
             ram_bytes: os.totalmem(), os: `${os.type()} ${os.release()} ${os.arch()}` },
     };
     const wrong = [

@@ -1,0 +1,27 @@
+{
+  "block": "uniswap_v2_open_1_plonk",
+  "contracts": {
+    "verifier": {
+      "deploy_gas": 1346446,
+      "bytecode_bytes": 5988,
+      "mainnet": "deployable"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "proof_only_gas": 294974,
+      "full_gas": 294974
+    },
+    {
+      "run": 2,
+      "proof_only_gas": 294142,
+      "full_gas": 294142
+    },
+    {
+      "run": 3,
+      "proof_only_gas": 295022,
+      "full_gas": 295022
+    }
+  ]
+}

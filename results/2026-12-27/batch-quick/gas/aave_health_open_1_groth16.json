@@ -1,0 +1,27 @@
+{
+  "block": "aave_health_open_1_groth16",
+  "contracts": {
+    "verifier": {
+      "deploy_gas": 390237,
+      "bytecode_bytes": 1560,
+      "mainnet": "deployable"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "proof_only_gas": 228137,
+      "full_gas": 228137
+    },
+    {
+      "run": 2,
+      "proof_only_gas": 228173,
+      "full_gas": 228173
+    },
+    {
+      "run": 3,
+      "proof_only_gas": 228173,
+      "full_gas": 228173
+    }
+  ]
+}

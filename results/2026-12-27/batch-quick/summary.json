@@ -1,0 +1,1599 @@
+{
+  "plan": "quick",
+  "seed": "20261227",
+  "environment": {
+    "recorded_at": "2026-12-27T18:54:20.668Z",
+    "node": "20.20.2",
+    "circom": "2.2.3",
+    "circom_flag": "--O1",
+    "snarkjs": "0.7.6",
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "hardhat": "2.28.6",
+    "hardfork": "osaka",
+    "solc": {
+      "version": "0.8.20",
+      "optimizer": true,
+      "runs": 200,
+      "evmVersion": "paris"
+    },
+    "gas_includes_21000_base": true,
+    "machine": {
+      "model": "Mac16,12",
+      "cpu": "Apple M4",
+      "cores": 10,
+      "ram_bytes": 17179869184,
+      "os": "Darwin 27.3.0 arm64"
+    }
+  },
+  "rows": [
+    {
+      "id": "uniswap_v2_open_1_groth16",
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 2,
+      "r1cs_constraints": 1340,
+      "plonk_constraints": 2221,
+      "setup": {
+        "setup_ms": 935.155125,
+        "of_which_contribution_ms": 156.41329099999996,
+        "peak_rss_bytes": 204652544,
+        "zkey_bytes": 679228
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 20.095375,
+        "iqr": 0.5346045000000004,
+        "q1": 19.8897915,
+        "q3": 20.424396,
+        "mean": 20.177666666666667,
+        "sd": 0.5393337651420795,
+        "min": 19.684208,
+        "max": 20.753417
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 65.901042,
+        "iqr": 1.0280829999999952,
+        "q1": 65.282021,
+        "q3": 66.310104,
+        "mean": 65.76106933333334,
+        "sd": 1.0352047698157785,
+        "min": 64.663,
+        "max": 66.719166
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 7.245542,
+        "iqr": 1.7261040000000012,
+        "q1": 6.8815005,
+        "q3": 8.6076045,
+        "mean": 7.9108893333333326,
+        "sd": 1.8197390813785181,
+        "min": 6.517459,
+        "max": 9.969667
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 256,
+        "iqr": 0,
+        "q1": 256,
+        "q3": 256,
+        "mean": 256,
+        "sd": 0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 366395392,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 221509,
+        "iqr": 6,
+        "q1": 221509,
+        "q3": 221515,
+        "mean": 221513,
+        "sd": 6.928203230275509,
+        "min": 221509,
+        "max": 221521
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 221509,
+        "iqr": 6,
+        "q1": 221509,
+        "q3": 221515,
+        "mean": 221513,
+        "sd": 6.928203230275509,
+        "min": 221509,
+        "max": 221521
+      },
+      "full_gas_per_operation": 221509,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 368865,
+          "bytecode_bytes": 1461,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "uniswap_v2_open_1_plonk",
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 2,
+      "r1cs_constraints": 1340,
+      "plonk_constraints": 2221,
+      "setup": {
+        "setup_ms": 434.522208,
+        "plonk_constraints": 2221,
+        "peak_rss_bytes": 534396928,
+        "zkey_bytes": 6907048
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 19.739709,
+        "iqr": 1.636103999999996,
+        "q1": 19.692854500000003,
+        "q3": 21.3289585,
+        "mean": 20.767972333333333,
+        "sd": 1.8627480803437515,
+        "min": 19.646,
+        "max": 22.918208
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 1373.852959,
+        "iqr": 21.504208500000004,
+        "q1": 1369.127,
+        "q3": 1390.6312085,
+        "mean": 1381.8878193333333,
+        "sd": 22.60199589955725,
+        "min": 1364.401041,
+        "max": 1407.409458
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 8.290375,
+        "iqr": 0.19466699999999904,
+        "q1": 8.1538955,
+        "q3": 8.3485625,
+        "mean": 8.238180333333334,
+        "sd": 0.19984607404283236,
+        "min": 8.017416,
+        "max": 8.40675
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 768,
+        "iqr": 0,
+        "q1": 768,
+        "q3": 768,
+        "mean": 768,
+        "sd": 0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 602882048,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 294974,
+        "iqr": 440,
+        "q1": 294558,
+        "q3": 294998,
+        "mean": 294712.6666666667,
+        "sd": 494.7942333266763,
+        "min": 294142,
+        "max": 295022
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 294974,
+        "iqr": 440,
+        "q1": 294558,
+        "q3": 294998,
+        "mean": 294712.6666666667,
+        "sd": 494.7942333266763,
+        "min": 294142,
+        "max": 295022
+      },
+      "full_gas_per_operation": 294974,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 1346446,
+          "bytecode_bytes": 5988,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "uniswap_v2_hashed_1_groth16",
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 1,
+      "r1cs_constraints": 1945,
+      "plonk_constraints": 2995,
+      "setup": {
+        "setup_ms": 1286.339792,
+        "of_which_contribution_ms": 187.88049999999998,
+        "peak_rss_bytes": 213073920,
+        "zkey_bytes": 896016
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 23.6485,
+        "iqr": 1.6434580000000025,
+        "q1": 22.5900835,
+        "q3": 24.2335415,
+        "mean": 23.332916666666666,
+        "sd": 1.6660278593025795,
+        "min": 21.531667,
+        "max": 24.818583
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 78.641333,
+        "iqr": 6.777499999999989,
+        "q1": 77.341875,
+        "q3": 84.11937499999999,
+        "mean": 81.42705566666667,
+        "sd": 7.194073556177005,
+        "min": 76.042417,
+        "max": 89.597417
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 7.447958,
+        "iqr": 3.2582709999999997,
+        "q1": 7.395708,
+        "q3": 10.653979,
+        "mean": 9.550472,
+        "sd": 3.7325264566494365,
+        "min": 7.343458,
+        "max": 13.86
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 256,
+        "iqr": 0,
+        "q1": 256,
+        "q3": 256,
+        "mean": 256,
+        "sd": 0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 404029440,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 214585,
+        "iqr": 18,
+        "q1": 214579,
+        "q3": 214597,
+        "mean": 214589,
+        "sd": 18.33030277982336,
+        "min": 214573,
+        "max": 214609
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 267568,
+        "iqr": 18,
+        "q1": 267562,
+        "q3": 267580,
+        "mean": 267572,
+        "sd": 18.33030277982336,
+        "min": 267556,
+        "max": 267592
+      },
+      "full_gas_per_operation": 267568,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 350072,
+          "bytecode_bytes": 1374,
+          "mainnet": "deployable"
+        },
+        "poseidon": {
+          "deploy_gas": 2745274,
+          "bytecode_bytes": 12463,
+          "mainnet": "deployable"
+        },
+        "wrapper": {
+          "deploy_gas": 421590,
+          "bytecode_bytes": 1690,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "uniswap_v2_hashed_1_plonk",
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 1,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 1,
+      "r1cs_constraints": 1945,
+      "plonk_constraints": 2995,
+      "setup": {
+        "setup_ms": 438.197125,
+        "plonk_constraints": 2995,
+        "peak_rss_bytes": 537116672,
+        "zkey_bytes": 6273216
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 21.353458,
+        "iqr": 3.2993960000000015,
+        "q1": 20.429229,
+        "q3": 23.728625,
+        "mean": 22.32075,
+        "sd": 3.4040790714617657,
+        "min": 19.505,
+        "max": 26.103792
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 1337.324667,
+        "iqr": 14.039416500000016,
+        "q1": 1333.7989795,
+        "q3": 1347.838396,
+        "mean": 1341.9833613333333,
+        "sd": 14.607627813202358,
+        "min": 1330.273292,
+        "max": 1358.352125
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 8.53825,
+        "iqr": 0.5299375000000008,
+        "q1": 8.199562499999999,
+        "q3": 8.7295,
+        "mean": 8.439958333333331,
+        "sd": 0.536730558761408,
+        "min": 7.860875,
+        "max": 8.92075
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 768,
+        "iqr": 0,
+        "q1": 768,
+        "q3": 768,
+        "mean": 768,
+        "sd": 0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 578207744,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 295232,
+        "iqr": 1095,
+        "q1": 294449,
+        "q3": 295544,
+        "mean": 294918,
+        "sd": 1128.260608192983,
+        "min": 293666,
+        "max": 295856
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 347829,
+        "iqr": 1095,
+        "q1": 347046,
+        "q3": 348141,
+        "mean": 347515,
+        "sd": 1128.260608192983,
+        "min": 346263,
+        "max": 348453
+      },
+      "full_gas_per_operation": 347829,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 1293528,
+          "bytecode_bytes": 5743,
+          "mainnet": "deployable"
+        },
+        "poseidon": {
+          "deploy_gas": 2745274,
+          "bytecode_bytes": 12463,
+          "mainnet": "deployable"
+        },
+        "wrapper": {
+          "deploy_gas": 421590,
+          "bytecode_bytes": 1690,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "uniswap_v2_open_4_groth16",
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 8,
+      "r1cs_constraints": 5360,
+      "plonk_constraints": 8884,
+      "setup": {
+        "setup_ms": 3091.941917,
+        "of_which_contribution_ms": 641.1101670000003,
+        "peak_rss_bytes": 271646720,
+        "zkey_bytes": 2711968
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 27.248709,
+        "iqr": 2.7179585000000017,
+        "q1": 25.6798335,
+        "q3": 28.397792000000003,
+        "mean": 26.968847333333333,
+        "sd": 2.7287433595108084,
+        "min": 24.110958,
+        "max": 29.546875
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 173.961916,
+        "iqr": 3.9241044999999986,
+        "q1": 171.0097705,
+        "q3": 174.933875,
+        "mean": 172.64179166666668,
+        "sd": 4.087253640100443,
+        "min": 168.057625,
+        "max": 175.905834
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 7.426583,
+        "iqr": 1.8572710000000008,
+        "q1": 7.030416499999999,
+        "q3": 8.8876875,
+        "mean": 8.136541666666666,
+        "sd": 1.9563963168852911,
+        "min": 6.63425,
+        "max": 10.348792
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 256,
+        "iqr": 0,
+        "q1": 256,
+        "q3": 256,
+        "mean": 256,
+        "sd": 0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 557711360,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 263589,
+        "iqr": 18,
+        "q1": 263577,
+        "q3": 263595,
+        "mean": 263585,
+        "sd": 18.33030277982336,
+        "min": 263565,
+        "max": 263601
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 263589,
+        "iqr": 18,
+        "q1": 263577,
+        "q3": 263595,
+        "mean": 263585,
+        "sd": 18.33030277982336,
+        "min": 263565,
+        "max": 263601
+      },
+      "full_gas_per_operation": 65897.25,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 490441,
+          "bytecode_bytes": 2024,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "uniswap_v2_open_4_plonk",
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 4,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 8,
+      "r1cs_constraints": 5360,
+      "plonk_constraints": 8884,
+      "setup": {
+        "setup_ms": 1247.71375,
+        "plonk_constraints": 8884,
+        "peak_rss_bytes": 658276352,
+        "zkey_bytes": 43352740
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 24.255042,
+        "iqr": 1.5005415000000006,
+        "q1": 23.537813,
+        "q3": 25.0383545,
+        "mean": 24.29909766666667,
+        "sd": 1.5010264719672122,
+        "min": 22.820584,
+        "max": 25.821667
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 5271.69825,
+        "iqr": 46.19929149999916,
+        "q1": 5236.732958500001,
+        "q3": 5282.93225,
+        "mean": 5255.877389,
+        "sd": 48.18816521914871,
+        "min": 5201.767667,
+        "max": 5294.16625
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 8.742959,
+        "iqr": 1.8947499999999984,
+        "q1": 8.468625500000002,
+        "q3": 10.3633755,
+        "mean": 9.640347666666667,
+        "sd": 2.0479397883717994,
+        "min": 8.194292,
+        "max": 11.983792
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 768,
+        "iqr": 0,
+        "q1": 768,
+        "q3": 768,
+        "mean": 768,
+        "sd": 0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 704692224,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 302329,
+        "iqr": 1597,
+        "q1": 302005,
+        "q3": 303602,
+        "mean": 302961.6666666667,
+        "sd": 1688.3747609264162,
+        "min": 301681,
+        "max": 304875
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 302329,
+        "iqr": 1597,
+        "q1": 302005,
+        "q3": 303602,
+        "mean": 302961.6666666667,
+        "sd": 1688.3747609264162,
+        "min": 301681,
+        "max": 304875
+      },
+      "full_gas_per_operation": 75582.25,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 1635728,
+          "bytecode_bytes": 7330,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "uniswap_v2_hashed_4_groth16",
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 1,
+      "r1cs_constraints": 7780,
+      "plonk_constraints": 11977,
+      "setup": {
+        "setup_ms": 4454.892625,
+        "of_which_contribution_ms": 766.6309580000002,
+        "peak_rss_bytes": 288342016,
+        "zkey_bytes": 3578988
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 31.819667,
+        "iqr": 0.37147850000000204,
+        "q1": 31.645438,
+        "q3": 32.0169165,
+        "mean": 31.835014,
+        "sd": 0.3717161871226472,
+        "min": 31.471209,
+        "max": 32.214166
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 213.844917,
+        "iqr": 3.0738120000000038,
+        "q1": 212.343188,
+        "q3": 215.417,
+        "mean": 213.8918196666667,
+        "sd": 3.074080367597659,
+        "min": 210.841459,
+        "max": 216.989083
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 6.711875,
+        "iqr": 2.7108545,
+        "q1": 6.631228999999999,
+        "q3": 9.3420835,
+        "mean": 8.411583333333333,
+        "sd": 3.0847185339950114,
+        "min": 6.550583,
+        "max": 11.972292
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 256,
+        "iqr": 0,
+        "q1": 256,
+        "q3": 256,
+        "mean": 256,
+        "sd": 0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 561152000,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 214597,
+        "iqr": 18,
+        "q1": 214585,
+        "q3": 214603,
+        "mean": 214593,
+        "sd": 18.33030277982336,
+        "min": 214573,
+        "max": 214609
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 406450,
+        "iqr": 18,
+        "q1": 406438,
+        "q3": 406456,
+        "mean": 406446,
+        "sd": 18.33030277982336,
+        "min": 406426,
+        "max": 406462
+      },
+      "full_gas_per_operation": 101612.5,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 350072,
+          "bytecode_bytes": 1374,
+          "mainnet": "deployable"
+        },
+        "poseidon": {
+          "deploy_gas": 2745274,
+          "bytecode_bytes": 12463,
+          "mainnet": "deployable"
+        },
+        "wrapper": {
+          "deploy_gas": 421590,
+          "bytecode_bytes": 1690,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "uniswap_v2_hashed_4_plonk",
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 4,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 1,
+      "r1cs_constraints": 7780,
+      "plonk_constraints": 11977,
+      "setup": {
+        "setup_ms": 1072.836209,
+        "plonk_constraints": 11977,
+        "peak_rss_bytes": 645300224,
+        "zkey_bytes": 25088736
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 25.81375,
+        "iqr": 0.4467704999999995,
+        "q1": 25.4927085,
+        "q3": 25.939479,
+        "mean": 25.683541666666667,
+        "sd": 0.460781441924838,
+        "min": 25.171667,
+        "max": 26.065208
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 5116.632291,
+        "iqr": 9.564708999999311,
+        "q1": 5113.8866035,
+        "q3": 5123.451312499999,
+        "mean": 5119.347847,
+        "sd": 9.849585856599706,
+        "min": 5111.140916,
+        "max": 5130.270334
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 8.730917,
+        "iqr": 0.23729150000000132,
+        "q1": 8.645021,
+        "q3": 8.882312500000001,
+        "mean": 8.774583333333334,
+        "sd": 0.24028590776891923,
+        "min": 8.559125,
+        "max": 9.033708
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 768,
+        "iqr": 0,
+        "q1": 768,
+        "q3": 768,
+        "mean": 768,
+        "sd": 0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 656506880,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 294156,
+        "iqr": 703,
+        "q1": 293630,
+        "q3": 294333,
+        "mean": 293923.3333333333,
+        "sd": 731.3065932516494,
+        "min": 293104,
+        "max": 294510
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 485623,
+        "iqr": 703,
+        "q1": 485097,
+        "q3": 485800,
+        "mean": 485390.3333333333,
+        "sd": 731.3065932516494,
+        "min": 484571,
+        "max": 485977
+      },
+      "full_gas_per_operation": 121405.75,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 1302188,
+          "bytecode_bytes": 5783,
+          "mainnet": "deployable"
+        },
+        "poseidon": {
+          "deploy_gas": 2745274,
+          "bytecode_bytes": 12463,
+          "mainnet": "deployable"
+        },
+        "wrapper": {
+          "deploy_gas": 421590,
+          "bytecode_bytes": 1690,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "aave_health_open_1_groth16",
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 3,
+      "r1cs_constraints": 1038,
+      "plonk_constraints": 1610,
+      "setup": {
+        "setup_ms": 825.199458,
+        "of_which_contribution_ms": 148.51766700000007,
+        "peak_rss_bytes": 201424896,
+        "zkey_bytes": 541280
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 19.831708,
+        "iqr": 1.3527500000000003,
+        "q1": 18.892708,
+        "q3": 20.245458,
+        "mean": 19.481541333333332,
+        "sd": 1.3863243066949862,
+        "min": 17.953708,
+        "max": 20.659208
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 56.250792,
+        "iqr": 7.299395500000003,
+        "q1": 55.521666999999994,
+        "q3": 62.8210625,
+        "mean": 60.144889,
+        "sd": 8.040781569566299,
+        "min": 54.792542,
+        "max": 69.391333
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 7.260292,
+        "iqr": 0.41420800000000035,
+        "q1": 6.986667,
+        "q3": 7.400875,
+        "mean": 7.171597333333334,
+        "sd": 0.4212698958925662,
+        "min": 6.713042,
+        "max": 7.541458
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 256,
+        "iqr": 0,
+        "q1": 256,
+        "q3": 256,
+        "mean": 256,
+        "sd": 0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 349519872,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 228173,
+        "iqr": 18,
+        "q1": 228155,
+        "q3": 228173,
+        "mean": 228161,
+        "sd": 20.784609690826528,
+        "min": 228137,
+        "max": 228173
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 228173,
+        "iqr": 18,
+        "q1": 228155,
+        "q3": 228173,
+        "mean": 228161,
+        "sd": 20.784609690826528,
+        "min": 228137,
+        "max": 228173
+      },
+      "full_gas_per_operation": 228173,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 390237,
+          "bytecode_bytes": 1560,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "aave_health_open_1_plonk",
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 3,
+      "r1cs_constraints": 1038,
+      "plonk_constraints": 1610,
+      "setup": {
+        "setup_ms": 342.857084,
+        "plonk_constraints": 1610,
+        "peak_rss_bytes": 398049280,
+        "zkey_bytes": 3797204
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 20.619959,
+        "iqr": 1.0130419999999987,
+        "q1": 20.058229500000003,
+        "q3": 21.0712715,
+        "mean": 20.546347666666666,
+        "sd": 1.0150458438220074,
+        "min": 19.4965,
+        "max": 21.522584
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 719.16725,
+        "iqr": 7.623291499999937,
+        "q1": 716.830521,
+        "q3": 724.4538124999999,
+        "mean": 721.1338056666667,
+        "sd": 7.811214962254352,
+        "min": 714.493792,
+        "max": 729.740375
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 8.78775,
+        "iqr": 0.1572704999999992,
+        "q1": 8.642375000000001,
+        "q3": 8.7996455,
+        "mean": 8.698763666666666,
+        "sd": 0.1751369059060181,
+        "min": 8.497,
+        "max": 8.811541
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 768,
+        "iqr": 0,
+        "q1": 768,
+        "q3": 768,
+        "mean": 768,
+        "sd": 0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 519356416,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 295672,
+        "iqr": 514,
+        "q1": 295556,
+        "q3": 296070,
+        "mean": 295860,
+        "sd": 539.1697320881431,
+        "min": 295440,
+        "max": 296468
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 295672,
+        "iqr": 514,
+        "q1": 295556,
+        "q3": 296070,
+        "mean": 295860,
+        "sd": 539.1697320881431,
+        "min": 295440,
+        "max": 296468
+      },
+      "full_gas_per_operation": 295672,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 1381985,
+          "bytecode_bytes": 6153,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "aave_health_hashed_1_groth16",
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 1,
+      "r1cs_constraints": 1774,
+      "plonk_constraints": 2632,
+      "setup": {
+        "setup_ms": 1239.39825,
+        "of_which_contribution_ms": 174.58116700000005,
+        "peak_rss_bytes": 208470016,
+        "zkey_bytes": 803112
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 28.851834,
+        "iqr": 0.4800000000000004,
+        "q1": 28.488042,
+        "q3": 28.968042,
+        "mean": 28.686778,
+        "sd": 0.5008319202606802,
+        "min": 28.12425,
+        "max": 29.08425
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 82.65425,
+        "iqr": 2.309584000000001,
+        "q1": 80.402208,
+        "q3": 82.711792,
+        "mean": 81.19125000000001,
+        "sd": 2.6342845334276275,
+        "min": 78.150166,
+        "max": 82.769334
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 6.871167,
+        "iqr": 0.5665420000000001,
+        "q1": 6.5488335,
+        "q3": 7.1153755,
+        "mean": 6.819083666666667,
+        "sd": 0.5683347103356732,
+        "min": 6.2265,
+        "max": 7.359584
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 256,
+        "iqr": 0,
+        "q1": 256,
+        "q3": 256,
+        "mean": 256,
+        "sd": 0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 393347072,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 214597,
+        "iqr": 6,
+        "q1": 214597,
+        "q3": 214603,
+        "mean": 214601,
+        "sd": 6.928203230275509,
+        "min": 214597,
+        "max": 214609
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 292650,
+        "iqr": 6,
+        "q1": 292650,
+        "q3": 292656,
+        "mean": 292654,
+        "sd": 6.928203230275509,
+        "min": 292650,
+        "max": 292662
+      },
+      "full_gas_per_operation": 292650,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 350072,
+          "bytecode_bytes": 1374,
+          "mainnet": "deployable"
+        },
+        "poseidon": {
+          "deploy_gas": 3569887,
+          "bytecode_bytes": 16276,
+          "mainnet": "deployable"
+        },
+        "wrapper": {
+          "deploy_gas": 421590,
+          "bytecode_bytes": 1690,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "aave_health_hashed_1_plonk",
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 1,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 1,
+      "r1cs_constraints": 1774,
+      "plonk_constraints": 2632,
+      "setup": {
+        "setup_ms": 434.308625,
+        "plonk_constraints": 2632,
+        "peak_rss_bytes": 523993088,
+        "zkey_bytes": 6255036
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 30.143208,
+        "iqr": 4.785999999999994,
+        "q1": 29.532895500000002,
+        "q3": 34.318895499999996,
+        "mean": 32.52012466666667,
+        "sd": 5.209903610452724,
+        "min": 28.922583,
+        "max": 38.494583
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 1399.913959,
+        "iqr": 36.44239599999992,
+        "q1": 1380.7747085,
+        "q3": 1417.2171045,
+        "mean": 1398.689889,
+        "sd": 36.45781105256449,
+        "min": 1361.635458,
+        "max": 1434.52025
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 12.3095,
+        "iqr": 1.8843959999999988,
+        "q1": 10.6849375,
+        "q3": 12.569333499999999,
+        "mean": 11.399680666666667,
+        "sd": 2.0424927660328036,
+        "min": 9.060375,
+        "max": 12.829167
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 768,
+        "iqr": 0,
+        "q1": 768,
+        "q3": 768,
+        "mean": 768,
+        "sd": 0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 550535168,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 294572,
+        "iqr": 1376,
+        "q1": 294468,
+        "q3": 295844,
+        "mean": 295350.6666666667,
+        "sd": 1532.3567904810332,
+        "min": 294364,
+        "max": 297116
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 372239,
+        "iqr": 1376,
+        "q1": 372135,
+        "q3": 373511,
+        "mean": 373017.6666666667,
+        "sd": 1532.3567904810332,
+        "min": 372031,
+        "max": 374783
+      },
+      "full_gas_per_operation": 372239,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 1293528,
+          "bytecode_bytes": 5743,
+          "mainnet": "deployable"
+        },
+        "poseidon": {
+          "deploy_gas": 3569887,
+          "bytecode_bytes": 16276,
+          "mainnet": "deployable"
+        },
+        "wrapper": {
+          "deploy_gas": 421590,
+          "bytecode_bytes": 1690,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "aave_health_open_4_groth16",
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 12,
+      "r1cs_constraints": 4152,
+      "plonk_constraints": 6440,
+      "setup": {
+        "setup_ms": 2604.036083,
+        "of_which_contribution_ms": 554.317708,
+        "peak_rss_bytes": 250003456,
+        "zkey_bytes": 2160176
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 23.831708,
+        "iqr": 1.7252915000000044,
+        "q1": 22.821937499999997,
+        "q3": 24.547229,
+        "mean": 23.635541666666665,
+        "sd": 1.7336353949785221,
+        "min": 21.812167,
+        "max": 25.26275
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 165.6605,
+        "iqr": 5.509208000000001,
+        "q1": 165.1155835,
+        "q3": 170.62479150000001,
+        "mean": 168.60675,
+        "sd": 6.071380780690578,
+        "min": 164.570667,
+        "max": 175.589083
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 7.339916,
+        "iqr": 2.5949165,
+        "q1": 6.915333,
+        "q3": 9.5102495,
+        "mean": 8.503749666666666,
+        "sd": 2.783787571766627,
+        "min": 6.49075,
+        "max": 11.680583
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 256,
+        "iqr": 0,
+        "q1": 256,
+        "q3": 256,
+        "mean": 256,
+        "sd": 0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 556777472,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 290357,
+        "iqr": 18,
+        "q1": 290345,
+        "q3": 290363,
+        "mean": 290353,
+        "sd": 18.33030277982336,
+        "min": 290333,
+        "max": 290369
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 290357,
+        "iqr": 18,
+        "q1": 290345,
+        "q3": 290363,
+        "mean": 290353,
+        "sd": 18.33030277982336,
+        "min": 290333,
+        "max": 290369
+      },
+      "full_gas_per_operation": 72589.25,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 572692,
+          "bytecode_bytes": 2405,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "aave_health_open_4_plonk",
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 4,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 12,
+      "r1cs_constraints": 4152,
+      "plonk_constraints": 6440,
+      "setup": {
+        "setup_ms": 874.080458,
+        "plonk_constraints": 6440,
+        "peak_rss_bytes": 605175808,
+        "zkey_bytes": 26981204
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 21.972208,
+        "iqr": 2.1768335000000008,
+        "q1": 21.785874999999997,
+        "q3": 23.962708499999998,
+        "mean": 23.174986333333333,
+        "sd": 2.4132158784647384,
+        "min": 21.599542,
+        "max": 25.953209
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 2776.10425,
+        "iqr": 26.181979500000125,
+        "q1": 2766.631708,
+        "q3": 2792.8136875,
+        "mean": 2780.9288469999997,
+        "sd": 26.51327219898997,
+        "min": 2757.159166,
+        "max": 2809.523125
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 8.831375,
+        "iqr": 0.08214599999999805,
+        "q1": 8.753229000000001,
+        "q3": 8.835374999999999,
+        "mean": 8.781944333333334,
+        "sd": 0.09263103379177658,
+        "min": 8.675083,
+        "max": 8.839375
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 768,
+        "iqr": 0,
+        "q1": 768,
+        "q3": 768,
+        "mean": 768,
+        "sd": 0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 648364032,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 308298,
+        "iqr": 1572,
+        "q1": 306958,
+        "q3": 308530,
+        "mean": 307559.3333333333,
+        "sd": 1697.175693124708,
+        "min": 305618,
+        "max": 308762
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 308298,
+        "iqr": 1572,
+        "q1": 306958,
+        "q3": 308530,
+        "mean": 307559.3333333333,
+        "sd": 1697.175693124708,
+        "min": 305618,
+        "max": 308762
+      },
+      "full_gas_per_operation": 77074.5,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 1814344,
+          "bytecode_bytes": 8158,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "aave_health_hashed_4_groth16",
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 1,
+      "r1cs_constraints": 7096,
+      "plonk_constraints": 10525,
+      "setup": {
+        "setup_ms": 4201.864791,
+        "of_which_contribution_ms": 673.9347079999998,
+        "peak_rss_bytes": 279232512,
+        "zkey_bytes": 3207372
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 34.938084,
+        "iqr": 1.8370419999999967,
+        "q1": 33.769562500000006,
+        "q3": 35.6066045,
+        "mean": 34.60475,
+        "sd": 1.8595851624572082,
+        "min": 32.601041,
+        "max": 36.275125
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 219.721375,
+        "iqr": 5.941062499999987,
+        "q1": 216.34104150000002,
+        "q3": 222.282104,
+        "mean": 219.17497200000003,
+        "sd": 5.959877583282479,
+        "min": 212.960708,
+        "max": 224.842833
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 6.008583,
+        "iqr": 2.395479,
+        "q1": 5.877646,
+        "q3": 8.273125,
+        "mean": 7.430986333333334,
+        "sd": 2.6936486540470224,
+        "min": 5.746709,
+        "max": 10.537667
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 256,
+        "iqr": 0,
+        "q1": 256,
+        "q3": 256,
+        "mean": 256,
+        "sd": 0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 553238528,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 214609,
+        "iqr": 0,
+        "q1": 214609,
+        "q3": 214609,
+        "mean": 214609,
+        "sd": 0,
+        "min": 214609,
+        "max": 214609
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 506694,
+        "iqr": 0,
+        "q1": 506694,
+        "q3": 506694,
+        "mean": 506694,
+        "sd": 0,
+        "min": 506694,
+        "max": 506694
+      },
+      "full_gas_per_operation": 126673.5,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 350084,
+          "bytecode_bytes": 1374,
+          "mainnet": "deployable"
+        },
+        "poseidon": {
+          "deploy_gas": 3569887,
+          "bytecode_bytes": 16276,
+          "mainnet": "deployable"
+        },
+        "wrapper": {
+          "deploy_gas": 421590,
+          "bytecode_bytes": 1690,
+          "mainnet": "deployable"
+        }
+      }
+    },
+    {
+      "id": "aave_health_hashed_4_plonk",
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 4,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 3,
+      "public_inputs": 1,
+      "r1cs_constraints": 7096,
+      "plonk_constraints": 10525,
+      "setup": {
+        "setup_ms": 1054.360333,
+        "plonk_constraints": 10525,
+        "peak_rss_bytes": 624476160,
+        "zkey_bytes": 25016016
+      },
+      "witness_ms": {
+        "n": 3,
+        "median": 33.604167,
+        "iqr": 3.3812710000000052,
+        "q1": 33.0141875,
+        "q3": 36.395458500000004,
+        "mean": 35.07170833333333,
+        "sd": 3.612236391658546,
+        "min": 32.424208,
+        "max": 39.18675
+      },
+      "prove_ms": {
+        "n": 3,
+        "median": 4957.559125,
+        "iqr": 42.58862550000049,
+        "q1": 4944.1053329999995,
+        "q3": 4986.6939585,
+        "mean": 4968.013152666666,
+        "sd": 43.540280692949516,
+        "min": 4930.651541,
+        "max": 5015.828792
+      },
+      "verify_ms": {
+        "n": 3,
+        "median": 8.743084,
+        "iqr": 0.7127705000000013,
+        "q1": 8.351688,
+        "q3": 9.0644585,
+        "mean": 8.696403,
+        "sd": 0.7139160472289441,
+        "min": 7.960292,
+        "max": 9.385833
+      },
+      "size_bytes": {
+        "n": 3,
+        "median": 768,
+        "iqr": 0,
+        "q1": 768,
+        "q3": 768,
+        "mean": 768,
+        "sd": 0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 724582400,
+      "proof_only_gas": {
+        "n": 3,
+        "median": 294168,
+        "iqr": 355,
+        "q1": 294070,
+        "q3": 294425,
+        "mean": 294274,
+        "sd": 366.67696955222044,
+        "min": 293972,
+        "max": 294682
+      },
+      "full_gas": {
+        "n": 3,
+        "median": 585867,
+        "iqr": 355,
+        "q1": 585769,
+        "q3": 586124,
+        "mean": 585973,
+        "sd": 366.67696955222044,
+        "min": 585671,
+        "max": 586381
+      },
+      "full_gas_per_operation": 146466.75,
+      "contracts": {
+        "verifier": {
+          "deploy_gas": 1302176,
+          "bytecode_bytes": 5783,
+          "mainnet": "deployable"
+        },
+        "poseidon": {
+          "deploy_gas": 3569887,
+          "bytecode_bytes": 16276,
+          "mainnet": "deployable"
+        },
+        "wrapper": {
+          "deploy_gas": 421590,
+          "bytecode_bytes": 1690,
+          "mainnet": "deployable"
+        }
+      }
+    }
+  ]
+}

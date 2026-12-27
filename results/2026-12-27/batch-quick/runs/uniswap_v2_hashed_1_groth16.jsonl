@@ -1,0 +1,3 @@
+{"block":"uniswap_v2_hashed_1_groth16","run":1,"witness_ms":24.818583,"prove_ms":89.597417,"verify_ms":7.447958,"size_bytes":256,"peak_rss_bytes":388677632,"finished_at":"2026-12-27T18:56:05.510Z"}
+{"block":"uniswap_v2_hashed_1_groth16","run":2,"witness_ms":23.6485,"prove_ms":76.042417,"verify_ms":13.86,"size_bytes":256,"peak_rss_bytes":398065664,"finished_at":"2026-12-27T18:56:05.630Z"}
+{"block":"uniswap_v2_hashed_1_groth16","run":3,"witness_ms":21.531667,"prove_ms":78.641333,"verify_ms":7.343458,"size_bytes":256,"peak_rss_bytes":404029440,"finished_at":"2026-12-27T18:56:05.742Z"}

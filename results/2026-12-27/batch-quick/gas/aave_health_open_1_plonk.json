@@ -1,0 +1,27 @@
+{
+  "block": "aave_health_open_1_plonk",
+  "contracts": {
+    "verifier": {
+      "deploy_gas": 1381985,
+      "bytecode_bytes": 6153,
+      "mainnet": "deployable"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "proof_only_gas": 295440,
+      "full_gas": 295440
+    },
+    {
+      "run": 2,
+      "proof_only_gas": 296468,
+      "full_gas": 296468
+    },
+    {
+      "run": 3,
+      "proof_only_gas": 295672,
+      "full_gas": 295672
+    }
+  ]
+}

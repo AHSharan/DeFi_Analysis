@@ -1,0 +1,3 @@
+{"block":"aave_health_hashed_4_groth16","run":1,"witness_ms":34.938084,"prove_ms":219.721375,"verify_ms":5.746709,"size_bytes":256,"peak_rss_bytes":546078720,"finished_at":"2026-12-27T18:54:51.680Z"}
+{"block":"aave_health_hashed_4_groth16","run":2,"witness_ms":36.275125,"prove_ms":212.960708,"verify_ms":10.537667,"size_bytes":256,"peak_rss_bytes":553172992,"finished_at":"2026-12-27T18:54:51.946Z"}
+{"block":"aave_health_hashed_4_groth16","run":3,"witness_ms":32.601041,"prove_ms":224.842833,"verify_ms":6.008583,"size_bytes":256,"peak_rss_bytes":553238528,"finished_at":"2026-12-27T18:54:52.215Z"}

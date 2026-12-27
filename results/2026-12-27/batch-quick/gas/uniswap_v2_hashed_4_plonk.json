@@ -1,0 +1,37 @@
+{
+  "block": "uniswap_v2_hashed_4_plonk",
+  "contracts": {
+    "verifier": {
+      "deploy_gas": 1302188,
+      "bytecode_bytes": 5783,
+      "mainnet": "deployable"
+    },
+    "poseidon": {
+      "deploy_gas": 2745274,
+      "bytecode_bytes": 12463,
+      "mainnet": "deployable"
+    },
+    "wrapper": {
+      "deploy_gas": 421590,
+      "bytecode_bytes": 1690,
+      "mainnet": "deployable"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "proof_only_gas": 293104,
+      "full_gas": 484571
+    },
+    {
+      "run": 2,
+      "proof_only_gas": 294510,
+      "full_gas": 485977
+    },
+    {
+      "run": 3,
+      "proof_only_gas": 294156,
+      "full_gas": 485623
+    }
+  ]
+}
