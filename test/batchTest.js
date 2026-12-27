@@ -6,14 +6,14 @@ const fs = require("fs");
 const path = require("path");
 const { solidityArgs } = require("../scripts/lib/proof");
 const { operations } = require("../scripts/batch/inputs");
-const { deployBlock, hashedArgs, METHOD } = require("../scripts/batch/onchain");
+const { deployBlock, wrapperArgs, method } = require("../scripts/batch/onchain");
 
 const R = 21888242871839275222246405745257275088548364400416034343698204186575808495617n;
 const out = process.env.BATCH_DIR;
 const plan = JSON.parse(fs.readFileSync(path.join(out, "plan.json"), "utf8"));
 
 describe("batch verifiers reject one wrong operation", function () {
-    for (const block of plan.order.filter((b) => b.n === 4)) {
+    for (const block of plan.order.filter((b) => b.n === 4 && b.mode !== "hybrid")) {
         it(block.id, async function () {
             const saved = JSON.parse(fs.readFileSync(path.join(out, "proofs", block.id, "1.json"), "utf8"));
             const contracts = await deployBlock(block);
@@ -31,9 +31,9 @@ describe("batch verifiers reject one wrong operation", function () {
             }
 
             const ops = await operations(block.circuit, block.n, block.input, plan.seed);
-            const args = await hashedArgs(block, saved, ops);
+            const args = await wrapperArgs(block, saved, ops);
             const values = args.pop();
-            const verify = (v) => contracts.wrapper.contract[METHOD[block.system]].staticCall(...args, v);
+            const verify = (v) => contracts.wrapper.contract[method(block)].staticCall(...args, v);
             await verify(values); // reverts if the proof is not accepted
             for (let i = 0; i < values.length; i++) {
                 const change = (delta) => values.map((v, j) => (j === i ? v + delta : v));

@@ -5,6 +5,7 @@ const path = require("path");
 const { buildPoseidon } = require("circomlibjs");
 const { ROOT } = require("../lib/results");
 const { PUBLIC_VALUES, random } = require("./config");
+const { compress } = require("./hybrid");
 
 const E15 = 10n ** 15n, E18 = 10n ** 18n;
 let poseidon;
@@ -52,6 +53,9 @@ async function operations(circuit, n, input, seed) {
     return ops;
 }
 
+// Every public value in one list, operation by operation.
+const publicValues = (circuit, ops) => ops.flatMap((op) => PUBLIC_VALUES[circuit].map((k) => op[k]));
+
 // The chained Poseidon digest of all public values.
 async function digest(circuit, ops) {
     let d = 0n;
@@ -59,12 +63,17 @@ async function digest(circuit, ops) {
     return d;
 }
 
-// Circuit input: one array per signal, plus the digest in hashed mode.
+// Circuit input: one array per signal, plus the compressed public inputs of
+// the hashed and hybrid modes.
 async function circuitInput(circuit, mode, ops) {
     const input = {};
     for (const key of Object.keys(ops[0])) input[key] = ops.map((op) => op[key].toString());
     if (mode === "hashed") input.digest = (await digest(circuit, ops)).toString();
+    if (mode === "hybrid") {
+        const c = await compress(publicValues(circuit, ops), hash);
+        for (const key of ["alpha", "beta", "gamma"]) input[key] = c[key].toString();
+    }
     return input;
 }
 
-module.exports = { operations, circuitInput, digest };
+module.exports = { operations, circuitInput, publicValues };

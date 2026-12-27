@@ -1,6 +1,6 @@
 // Runs one trusted setup in its own process, so that its time and peak memory
 // are not mixed with anything else.  Prints one JSON line on stdout.
-//   node scripts/lib/setup_worker.js <groth16|plonk> <r1cs> <ptau> <zkey>
+//   node scripts/lib/setup_worker.js <groth16|plonk|fflonk> <r1cs> <ptau> <zkey>
 const fs = require("fs");
 const snarkjs = require("snarkjs");
 
@@ -10,7 +10,7 @@ const ms = (start) => Number(process.hrtime.bigint() - start) / 1e6;
 async function main([system, r1cs, ptau, zkey]) {
     let plonkConstraints = null;
     const logger = { ...quiet, info(m) {
-        const found = /Plonk constraints: (\d+)/.exec(m);
+        const found = /(?:Plonk constraints:|^ +Constraints: +)\s*(\d+)/.exec(m);
         if (found) plonkConstraints = Number(found[1]);
     } };
 
@@ -26,14 +26,14 @@ async function main([system, r1cs, ptau, zkey]) {
         await snarkjs.zKey.contribute(initial, zkey, "benchmark contribution", "benchmark only", quiet);
         fs.rmSync(initial);
     } else {
-        const failed = await snarkjs.plonk.setup(r1cs, ptau, zkey, logger);
-        if (failed === -1) throw new Error("plonk setup failed");
+        const failed = await snarkjs[system].setup(r1cs, ptau, zkey, logger);
+        if (failed === -1) throw new Error(`${system} setup failed`);
     }
     const setupMs = ms(start);
     console.log(JSON.stringify({
         setup_ms: setupMs,
         ...(system === "groth16" && { of_which_contribution_ms: setupMs - phase1 }),
-        ...(system === "plonk" && { plonk_constraints: plonkConstraints }),
+        ...(system !== "groth16" && { plonk_constraints: plonkConstraints }),
         peak_rss_bytes: process.resourceUsage().maxRSS * 1024,
         zkey_bytes: fs.statSync(zkey).size,
     }));

@@ -14,6 +14,8 @@ const SOLC = { version: "0.8.20", optimizer: true, runs: 200, evmVersion: "paris
 const readJson = (...parts) => JSON.parse(fs.readFileSync(path.join(ROOT, ...parts), "utf8"));
 const installed = (pkg) => readJson("node_modules", pkg, "package.json").version;
 
+const run = (cmd, args) => execFileSync(cmd, args, { cwd: ROOT, encoding: "utf8" }).trim();
+
 const hardwareModel = () => process.platform === "darwin"
     ? execFileSync("sysctl", ["-n", "hw.model"], { encoding: "utf8" }).trim() : null;
 
@@ -22,6 +24,8 @@ function environment() {
     const circom = execFileSync("circom", ["--version"], { encoding: "utf8" }).trim().split(" ").pop();
     const env = {
         recorded_at: new Date().toISOString(),
+        git_commit: run("git", ["rev-parse", "HEAD"]),
+        macos: process.platform === "darwin" ? run("sw_vers", ["-productVersion"]) : null,
         node: process.versions.node,
         circom,
         circom_flag: CIRCOM_FLAG,

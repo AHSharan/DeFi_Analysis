@@ -14,7 +14,7 @@ const { ROOT, writeResult } = require("./lib/results");
 
 const BUILD = path.join(ROOT, "build");
 const CONTRACTS = path.join(ROOT, "contracts");
-const SYSTEM_LABEL = { groth16: "Groth16", plonk: "Plonk" };
+const SYSTEM_LABEL = { groth16: "Groth16", plonk: "Plonk", fflonk: "Fflonk" };
 
 const zkeyPath = (name, system) => path.join(BUILD, `${name}_${system}_final.zkey`);
 const vkeyPath = (name, system) => path.join(BUILD, `${name}_${system}_vkey.json`);
@@ -24,7 +24,7 @@ function compile(name, source) {
     fs.mkdirSync(BUILD, { recursive: true });
     const start = process.hrtime.bigint();
     const out = execFileSync("circom",
-        [source, "--r1cs", "--wasm", "--sym", CIRCOM_FLAG, "-o", BUILD, "-l", "node_modules", "-l", "circuits"],
+        [source, "--r1cs", "--wasm", "--sym", CIRCOM_FLAG, "-o", BUILD, "-l", "node_modules", "-l", "node_modules/circomlib/circuits"],
         { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
     const compileMs = Number(process.hrtime.bigint() - start) / 1e6;
     const number = (label) => Number(new RegExp(`^${label}: (\\d+)`, "m").exec(out)[1]);
@@ -52,7 +52,7 @@ async function exportVerifier(name, system) {
     const contract = verifierName(name, system);
     const source = (await snarkjs.zKey.exportSolidityVerifier(zkey, { [system]: template }))
         .replace(/pragma solidity[^;]+;/, "pragma solidity ^0.8.20;")
-        .replace(/contract (Groth16|Plonk)Verifier/, `contract ${contract}`);
+        .replace(/contract (Groth16|Plonk|Fflonk)Verifier/, `contract ${contract}`);
     fs.mkdirSync(CONTRACTS, { recursive: true });
     fs.writeFileSync(path.join(CONTRACTS, `${contract}.sol`), source);
 }
@@ -60,9 +60,9 @@ async function exportVerifier(name, system) {
 async function build(name, source = `circuits/${name}.circom`, systems = ["groth16", "plonk"]) {
     const env = environment();
     const constraints = compile(name, source);
-    // PLONK needs more rows than R1CS has constraints; 2^16 fits every small
-    // circuit, and the setup itself fails loudly if the file is too small.
-    const ptau = await ensurePtau(constraints.r1cs * 4 > 2 ** 16 ? 20 : 16);
+    // The same file for every circuit, so setup times are comparable.  The
+    // setup itself fails loudly if the file is too small.
+    const ptau = await ensurePtau(20);
     const result = { circuit: name, source, environment: env, constraints,
         ptau: { file: path.basename(ptau.file), blake2b: ptau.blake2b }, setup: {} };
     for (const system of systems) {

@@ -1,11 +1,16 @@
 // Solidity call arguments for a proof, and the proof's real size in bytes.
 const snarkjs = require("snarkjs");
 
-// Groth16: [pA, pB, pC, publicSignals].  PLONK: [proof, publicSignals].
+// Groth16: [pA, pB, pC, publicSignals].  PLONK and FFLONK: [proof, publicSignals].
 async function solidityArgs(system, proof, publicSignals) {
-    const raw = await snarkjs[system].exportSolidityCallData(proof, publicSignals);
-    // snarkjs prints the two PLONK arrays with no comma between them.
-    return JSON.parse(`[${raw.replace(/\]\s*\[/, "],[")}]`);
+    // snarkjs takes the arguments of the fflonk version in the other order.
+    const raw = system === "fflonk"
+        ? await snarkjs.fflonk.exportSolidityCallData(publicSignals, proof)
+        : await snarkjs[system].exportSolidityCallData(proof, publicSignals);
+    // snarkjs prints the two PLONK arrays with no comma between them, and the
+    // fflonk numbers without quotes.
+    const json = raw.replace(/\]\s*\[/, "],[").replace(/"?(0x[0-9a-fA-F]+)"?/g, '"$1"');
+    return JSON.parse(`[${json}]`);
 }
 
 // Every proof element is one 32-byte word on-chain; public signals (the last
