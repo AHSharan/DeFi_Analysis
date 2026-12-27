@@ -1,11 +1,12 @@
 // Batch benchmark: build, timed runs, on-chain gas, summary.
 //
-//   node scripts/batch/run.js <quick|full> <out-dir> [seed]
+//   node scripts/batch/run.js <quick|full> <out-dir> [seed] [excluded,configurations]
 //
 // Start it again with the same out-dir to resume after a crash: finished
 // builds, runs and gas measurements are kept.  Blocks run one at a time, in a
 // random order fixed by the seed.  plan.json records the seed and the order.
-// "exclude" in plan.json lists configurations that are not run, and why.
+// Excluded configurations (for example uniswap_v2_open_256_plonk) are not run
+// and are listed in plan.json.
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
@@ -18,7 +19,7 @@ const { readRows } = require("./store");
 const node = (args, env = {}) => execFileSync(process.execPath, args,
     { cwd: ROOT, stdio: "inherit", env: { ...process.env, ...env } });
 
-function loadPlan(planName, out, seedArg) {
+function loadPlan(planName, out, seedArg, excluded) {
     const file = path.join(out, "plan.json");
     if (fs.existsSync(file)) {
         const plan = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -26,19 +27,22 @@ function loadPlan(planName, out, seedArg) {
         return plan;
     }
     const seed = seedArg || String(Date.now());
-    const plan = { plan: planName, seed, environment: environment(), warmup_runs: 1,
-        order: blocks(planName, seed).map((b) => ({ id: blockName(b), ...b })) };
+    const known = blocks(planName, seed).map(blockName);
+    const unknown = excluded.filter((id) => !known.includes(id));
+    if (unknown.length) throw new Error(`cannot exclude unknown configurations: ${unknown.join(", ")}`);
+    const plan = { plan: planName, seed, environment: environment(), warmup_runs: 1, excluded,
+        order: blocks(planName, seed, excluded).map((b) => ({ id: blockName(b), ...b })) };
     fs.mkdirSync(out, { recursive: true });
     fs.writeFileSync(file, JSON.stringify(plan, null, 2), { flag: "wx" });
     return plan;
 }
 
-async function main([planName, outArg, seedArg]) {
+async function main([planName, outArg, seedArg, excludeArg]) {
     if (!["quick", "full"].includes(planName) || !outArg) {
-        throw new Error("usage: node scripts/batch/run.js <quick|full> <out-dir> [seed]");
+        throw new Error("usage: node scripts/batch/run.js <quick|full> <out-dir> [seed] [excluded,...]");
     }
     const out = path.resolve(ROOT, outArg);
-    const plan = loadPlan(planName, out, seedArg);
+    const plan = loadPlan(planName, out, seedArg, excludeArg ? excludeArg.split(",") : []);
     const step = (text) => console.log(`[${new Date().toTimeString().slice(0, 8)}] ${text}`);
 
     // 1. Builds.  A build is reused only if its result file and keys exist.

@@ -26,6 +26,17 @@ npm ci                          # exact tool versions, including Node 20.20.2
 python main.py                  # figures and tables from the newest results/<date>
 ```
 
+Batches (`circuits/batch/`, N = 1 to 256, OPEN and HASHED public inputs):
+
+```bash
+node scripts/batch/run.js quick results/<date>/batch-quick   # N = 1 and 4, 3 runs
+node scripts/batch/negative_tests.js                         # one wrong operation per batch
+BATCH_DIR="$PWD/results/<date>/batch-quick" npx hardhat test test/batchTest.js
+```
+
+Put `node_modules/.bin` first on `PATH` for these commands, so that the pinned Node is used.
+Running `run.js` again with the same folder resumes it.
+
 Everything is written to `results/<date>/`. Existing files are never overwritten: a repeated
 name gets `-2`, `-3`, and so on. Files in `benchmarks/` are the old runs, made **before** the
 `SafeDiv` soundness fix, and are kept only for reference.
