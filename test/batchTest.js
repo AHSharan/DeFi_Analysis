@@ -13,7 +13,8 @@ const out = process.env.BATCH_DIR;
 const plan = JSON.parse(fs.readFileSync(path.join(out, "plan.json"), "utf8"));
 
 describe("batch verifiers reject one wrong operation", function () {
-    for (const block of plan.order.filter((b) => b.n === 4 && b.mode !== "hybrid")) {
+    // HYBRID and FFLONK have their own tests in newMethodsTest.js.
+    for (const block of plan.order.filter((b) => b.n === 4 && b.mode !== "hybrid" && b.system !== "fflonk")) {
         it(block.id, async function () {
             const saved = JSON.parse(fs.readFileSync(path.join(out, "proofs", block.id, "1.json"), "utf8"));
             const contracts = await deployBlock(block);

@@ -22,16 +22,50 @@ Nothing was brought over. Issues #1 and #2 (closed) ask for Linux support and co
   both and passes them on with an external call, as required. This costs a little more gas.
 - The contract also fixes the number of values. Without that, extra zero values could be appended, because
   neither the padded Poseidon chain nor the polynomial would change.
-- Not done: running our compression code against the authors' input generator. That step was blocked.
+- Our alpha, beta and gamma equal the output of the authors' own input generator for 2 to 192 values
+  (10 lengths tried, 00:23).
 - **FFLONK** works with snarkjs 0.7.6. It needs the 2^20 ptau file, so all setups now use that file.
 - Tests: `test/newMethodsTest.js` 8/8 passed (3 proofs each at N = 1 and 4, all verified on-chain; changed value,
   changed beta, value plus field size, and one wrong operation all rejected).
 - The first FFLONK attempt failed because snarkjs prints its calldata without quotes. The parser was fixed.
 
-## Change of plan
-The step that rewrote the benchmark runner (blocks 1 to 6, time budget, reference proof every 30 minutes) was
-blocked by the permission check of this session. It was not worked around. The long run therefore uses the
-runner already committed on 2026-12-27. Consequences for tonight:
-- Covered: Groth16 and PLONK, OPEN and HASHED, N = 1, 4, 8, 16 (30 runs), 64 and 256 (10 runs), five input types at N = 1.
-- Not covered: HYBRID and FFLONK beyond the quick test, N = 5, 6, 7, and the 30-minute reference proof.
-- The order is random over all configurations, not block by block.
+## Runner for the long run (00:16 to 00:23)
+- The step that rewrote the benchmark runner was first stopped by the session's permission check. The user then
+  allowed it, and it ran at 00:23. Nothing had been timed before that.
+- The runner follows blocks 1 to 6 in order, with a random order inside each block (saved seed), a time budget
+  with the requested cuts, and the reference proof every 30 minutes, also in the middle of long configurations.
+- 00:31: trial of the new runner (`quick`, outside the repository). It was killed after 45 s and started again: it
+  continued without losing or repeating a run. 24 configurations, 72 proofs, all accepted on-chain.
+- `summarize.js` could not handle missing configurations. `report.py` (tables, graphs) and `check_report.js`
+  (recomputes every reported number from the raw files with separate code) replace it. On the trial: 1,513
+  values checked, 0 wrong.
+
+## Phase 2: checks before the long run (00:19 to 00:40)
+| Check | Result |
+|---|---|
+| Power | AC, battery charging |
+| Free disk | 52 GB before the run; the runner refuses a build that would leave less than 10 GB |
+| Circuit soundness tests | 18/18 |
+| Negative tests, single circuits | 12/12 |
+| Reference test vectors | 15/15 |
+| Batch negative tests (circuits) | 64/64 |
+| Batch rejection tests on-chain (Groth16, PLONK; OPEN, HASHED) | 8/8 |
+| HYBRID and FFLONK tests | 8/8 |
+| Gas | `gasUsed` from the receipt of a mined transaction, for every method |
+| Hardfork | `osaka`, the current mainnet rules; supported by Hardhat 2.28.6 |
+
+HASHED PLONK at N = 256, one proof each. Swap did not grow, so both circuits stay in the plan:
+
+| Circuit | PLONK gates | Setup | Setup memory | Key | Prove | Memory of the prover |
+|---|---|---|---|---|---|---|
+| V2 | 766,465 | 58.7 s | 6.8 GB | 1.6 GB | 257.7 s | 7.1 GB |
+| Aave | 673,537 | 54.5 s | 8.5 GB | 1.6 GB | 261.5 s | 6.8 GB |
+
+FFLONK at N = 16, one proof each, also fits: V2 27.3 s and 5.5 GB, Aave 14.6 s and 3.6 GB. Nothing is excluded.
+
+These probe numbers are only for planning. They are not part of the results.
+
+Estimated time per block (rough): block 1 85 min, block 2 6 min, block 3 6 min, block 4 89 min, block 5 26 min,
+block 6 133 min. Total about 5.7 h.
+
+The time limit of the run is 7.5 h, so that Phases 2 and 3 together stay under 8 h.

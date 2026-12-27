@@ -2,14 +2,27 @@
 const crypto = require("crypto");
 
 const CIRCUITS = ["uniswap_v2", "aave_health"];
-const MODES = ["open", "hashed"];
-const SYSTEMS = ["groth16", "plonk"];
-const INPUT_TYPES = ["small", "medium", "large", "boundary", "worst_case"];
+const OPEN = ["groth16", "plonk"].map((system) => ["open", system]);
+const HASHED = ["groth16", "plonk"].map((system) => ["hashed", system]);
+const HYBRID = [["hybrid", "groth16"]];
+const FFLONK = [["open", "fflonk"]];
 
-// "generated" inputs differ for every operation in the batch (see inputs.js).
+// A plan is a list of blocks.  Blocks run in this order; the configurations
+// inside a block run in a random order fixed by the seed.  "generated" inputs
+// differ for every operation in the batch (see inputs.js).
 const PLANS = {
-    quick: { sizes: [1, 4], runs: () => 3, inputTypes: [] },
-    full: { sizes: [1, 4, 8, 16, 64, 256], runs: (n) => (n <= 16 ? 30 : 10), inputTypes: INPUT_TYPES },
+    quick: [{ block: 1, sizes: [1, 4], methods: [...OPEN, ...HASHED, ...HYBRID, ...FFLONK], runs: 3 }],
+    new_methods: [{ block: 1, sizes: [1, 4], methods: [...HYBRID, ...FFLONK], runs: 3 }],
+    night: [
+        { block: 1, sizes: [1, 4, 8, 16], methods: [...OPEN, ...HASHED, ...HYBRID], runs: 30 },
+        { block: 2, sizes: [5, 6, 7], methods: OPEN, runs: 5 }, // for gas only
+        { block: 3, sizes: [1], methods: OPEN, runs: 10,
+            inputs: ["small", "medium", "large", "boundary", "worst_case"] },
+        { block: 4, sizes: [64], methods: [...OPEN, ...HASHED, ...HYBRID], runs: 10 },
+        { block: 5, sizes: [1, 4, 8, 16], methods: FFLONK, runs: 10 },
+        // OPEN PLONK at N = 256 needs about 87 GB of key and 69 GB of RAM (V2).
+        { block: 6, sizes: [256], methods: [["open", "groth16"], ...HASHED], runs: 10 },
+    ],
 };
 
 // Public values per operation, in the order the digest absorbs them.
@@ -19,7 +32,7 @@ const PUBLIC_VALUES = {
 };
 
 const buildName = (c) => `${c.circuit}_${c.mode}_${c.n}`;
-const blockName = (b) => `${buildName(b)}_${b.system}${b.input === "generated" ? "" : `_${b.input}`}`;
+const configName = (c) => `${buildName(c)}_${c.system}${c.input === "generated" ? "" : `_${c.input}`}`;
 
 // Deterministic random numbers: sha256(seed, counter).
 function random(seed) {
@@ -38,18 +51,19 @@ function shuffled(items, seed) {
     return out;
 }
 
-// One block = one configuration, measured in one process: warmup, then runs.
-function blocks(planName, seed, exclude = []) {
-    const plan = PLANS[planName];
-    const all = [];
-    for (const circuit of CIRCUITS) for (const mode of MODES) for (const n of plan.sizes) {
-        for (const system of SYSTEMS) {
-            for (const input of ["generated", ...(n === 1 ? plan.inputTypes : [])]) {
-                all.push({ circuit, mode, n, system, input, runs: plan.runs(n) });
+// Every configuration of a plan, in running order.  Each is measured in its
+// own process: a warmup, then the timed runs.
+function configurations(planName, seed, exclude = []) {
+    return PLANS[planName].flatMap(({ block, sizes, methods, runs, inputs = ["generated"] }) => {
+        const configs = [];
+        for (const circuit of CIRCUITS) for (const n of sizes) for (const [mode, system] of methods) {
+            for (const input of inputs) {
+                const config = { block, circuit, mode, n, system, input, runs };
+                configs.push({ id: configName(config), ...config });
             }
         }
-    }
-    return shuffled(all, seed).filter((b) => !exclude.includes(blockName(b)));
+        return shuffled(configs, `${seed}:${block}`);
+    }).filter((c) => !exclude.includes(c.id));
 }
 
-module.exports = { PLANS, PUBLIC_VALUES, buildName, blockName, blocks, random };
+module.exports = { PLANS, PUBLIC_VALUES, buildName, configName, configurations, random };

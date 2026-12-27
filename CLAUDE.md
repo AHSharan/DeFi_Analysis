@@ -15,7 +15,8 @@ Benchmarks for a preprint. Circuits: Uniswap V2 swap and Aave health factor, sin
 
 ## Commands
 - Single circuits: `./run_v2_benchmark.sh`, `./run_aave_benchmark.sh`, `./run_sweep_benchmark.sh`, `./run_validation.sh`
-- Batches: `node scripts/batch/run.js <quick|full> <out-dir> [seed] [excluded,...]`; the same folder resumes.
+- Batches: `node scripts/batch/run.js <quick|new_methods|night> <out-dir> [--seed S] [--exclude a,b] [--hours H]`;
+  the same folder resumes.
 - Tests: `scripts/soundness_tests.js`, `scripts/negative_tests.js`, `scripts/batch/negative_tests.js`,
   `hardhat test test/newMethodsTest.js`, `BATCH_DIR=<out-dir> hardhat test test/batchTest.js`
 
