@@ -1,92 +1,20 @@
 #!/usr/bin/env bash
-# =====================================================================
-# run_validation.sh  —  Tier 2 readiness validation
-# ---------------------------------------------------------------------
-# Runs the three soundness/sanity checks needed to push the project
-# from "MSc-defensible" to "journal-defensible":
-#
-#   1. negative_tests.js          — corrupt inputs MUST be rejected
-#   2. verify_test_vectors.js     — independent BigInt re-derivation
-#                                   matches stored expected outputs
-#   3. verify_gas_determinism.sh  — on-chain gas is bit-identical
-#                                   across 3 runs per circuit
-#
-# Outputs:
-#   benchmarks/negative_test_results.json
-#   benchmarks/test_vector_verification.json
-#   benchmarks/gas_determinism.json
-#   benchmarks/validation_summary.json
-#
-# Total runtime ~5 minutes (the gas determinism check is the slowest:
-# 6 npm run gas invocations × ~30s each).
-#
-# Usage:
-#   chmod +x run_validation.sh scripts/verify_gas_determinism.sh
-#   ./run_validation.sh
-# =====================================================================
-set +e   # capture exit codes; do NOT abort on the first failure
+# All correctness checks.  Needs built circuits and proofs in build/
+# (./run_v2_benchmark.sh and ./run_aave_benchmark.sh).
+#   1. forged divisions and out-of-range inputs are rejected
+#   2. corrupted inputs are rejected; a missing build file is a failure
+#   3. expected outputs match an independent BigInt computation
+#   4. proofs verify on-chain, and gas is recorded in gas.json
+# Reports go to results/<date>/.
+set -uo pipefail
+cd "$(dirname "$0")"
+export PATH="$PWD/node_modules/.bin:$PATH"
 
-ROOT="$(cd "$(dirname "$0")" && pwd)"
-cd "$ROOT"
+FAILED=0
+node scripts/soundness_tests.js      || FAILED=1
+node scripts/negative_tests.js       || FAILED=1
+node scripts/verify_test_vectors.js  || FAILED=1
+hardhat test test/gasTest.js         || FAILED=1
 
-mkdir -p benchmarks
-
-log() { printf "\n\033[1;34m[validate]\033[0m %s\n" "$*"; }
-
-NEG_RC=0
-VEC_RC=0
-GAS_RC=0
-
-log "============================================================"
-log "1/3  Negative tests (corrupted inputs must be rejected)"
-log "============================================================"
-node scripts/negative_tests.js
-NEG_RC=$?
-
-log "============================================================"
-log "2/3  Independent test-vector verification (BigInt recompute)"
-log "============================================================"
-node scripts/verify_test_vectors.js
-VEC_RC=$?
-
-log "============================================================"
-log "3/3  Gas determinism (3x per circuit, must be identical)"
-log "============================================================"
-bash scripts/verify_gas_determinism.sh
-GAS_RC=$?
-
-# Aggregate validation summary.
-NEG_PASS=$([[ $NEG_RC -eq 0 ]] && echo true || echo false)
-VEC_PASS=$([[ $VEC_RC -eq 0 ]] && echo true || echo false)
-GAS_PASS=$([[ $GAS_RC -eq 0 ]] && echo true || echo false)
-
-cat > benchmarks/validation_summary.json <<EOF
-{
-  "negative_tests": {
-    "passed": ${NEG_PASS},
-    "report": "benchmarks/negative_test_results.json"
-  },
-  "test_vector_verification": {
-    "passed": ${VEC_PASS},
-    "report": "benchmarks/test_vector_verification.json"
-  },
-  "gas_determinism": {
-    "passed": ${GAS_PASS},
-    "report": "benchmarks/gas_determinism.json"
-  },
-  "tier2_ready": $([[ $NEG_RC -eq 0 && $VEC_RC -eq 0 && $GAS_RC -eq 0 ]] && echo true || echo false)
-}
-EOF
-
-log "============================================================"
-log "Validation summary  →  benchmarks/validation_summary.json"
-log "============================================================"
-cat benchmarks/validation_summary.json
-
-if [[ $NEG_RC -eq 0 && $VEC_RC -eq 0 && $GAS_RC -eq 0 ]]; then
-    log "ALL THREE CHECKS PASSED — Tier 2 ready."
-    exit 0
-else
-    log "ONE OR MORE CHECKS FAILED — see individual reports."
-    exit 1
-fi
+[[ $FAILED -eq 0 ]] && echo "ALL CHECKS PASSED" || echo "ONE OR MORE CHECKS FAILED"
+exit $FAILED

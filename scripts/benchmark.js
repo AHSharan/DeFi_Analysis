@@ -1,171 +1,53 @@
-#!/usr/bin/env node
-// =====================================================================
-// scripts/benchmark.js  —  in-process timing benchmark
-// ---------------------------------------------------------------------
-// REPLACES the shell-loop benchmark.sh.  The .sh version called
-// `npx snarkjs ...` for every prove/verify, which paid 1.5–3 s of Node
-// + snarkjs cold-start per call — totally drowning the actual
-// cryptographic work for a small circuit like V2.  This script loads
-// snarkjs once, keeps verification keys in memory, and times only the
-// relevant calls with sub-millisecond precision via process.hrtime.
+// Off-chain benchmark of one circuit, both proof systems, in one process.
 //
-// Usage:
-//   node scripts/benchmark.js <circuit_name> [input_file] [num_runs=10]
+//   node scripts/benchmark.js <circuit> [input] [runs=30] [label]
 //
-// Examples:
-//   node scripts/benchmark.js uniswap_v2
-//   node scripts/benchmark.js aave_health inputs/aave_health_input.json 20
-//
-// Output:
-//   benchmarks/<circuit>_results.json      <- raw run-by-run numbers
-//   followed by:  node scripts/summarize.js benchmarks/<circuit>_results.json
-//
-// One warmup iteration is run BEFORE the timed runs and discarded.
-// snarkjs has measurable JIT/wasm-compile overhead on the first call;
-// throwing the first run away is standard practice in published bench-
-// marks.  See e.g. Liang et al. SoK on ZK proof systems (USENIX 2025).
-// =====================================================================
+// Writes results/<date>/<circuit>_results[_<label>].json and leaves the last
+// proof of each system in build/proof_<circuit>_<system>.json for the gas test.
+// One warmup run is made first and thrown away.
+const fs = require("fs");
+const path = require("path");
+const { environment } = require("./lib/env");
+const { measureWitness, measureProof } = require("./lib/measure");
+const { ROOT, writeResult } = require("./lib/results");
+const { stats } = require("./lib/stats");
 
-const snarkjs = require("snarkjs");
-const fs      = require("fs");
-const path    = require("path");
+const SYSTEMS = ["groth16", "plonk"];
+const [circuit, inputArg, runsArg = "30", label] = process.argv.slice(2);
 
-// ---- args ----------------------------------------------------------
-const CIRCUIT    = process.argv[2] || "uniswap_v2";
-const INPUT_FILE = process.argv[3] || `inputs/${CIRCUIT}_input.json`;
-const NUM_RUNS   = parseInt(process.argv[4] || "10", 10);
-const WARMUP     = 1;
-
-// ---- paths ---------------------------------------------------------
-const ROOT  = path.join(__dirname, "..");
-const BUILD = path.join(ROOT, "build");
-
-const WASM_FILE   = path.join(BUILD, `${CIRCUIT}_js`, `${CIRCUIT}.wasm`);
-const WTNS_FILE   = path.join(BUILD, "witness.wtns");
-const ZKEY_G_FILE = path.join(BUILD, `${CIRCUIT}_groth16_final.zkey`);
-const ZKEY_P_FILE = path.join(BUILD, `${CIRCUIT}_plonk_final.zkey`);
-const VKEY_G_FILE = path.join(BUILD, `${CIRCUIT}_groth16_vkey.json`);
-const VKEY_P_FILE = path.join(BUILD, `${CIRCUIT}_plonk_vkey.json`);
-
-// Sanity-check inputs early so we fail with a useful message instead of
-// a cryptic snarkjs stack trace.
-function requireFile(p, hint) {
-    if (!fs.existsSync(p)) {
-        console.error(`ERROR: missing file ${p}`);
-        console.error(`Hint:  ${hint}`);
-        process.exit(1);
+async function main() {
+    const runs = Number(runsArg);
+    if (!circuit || !Number.isInteger(runs) || runs < 1) {
+        throw new Error("usage: node scripts/benchmark.js <circuit> [input] [runs=30] [label]");
     }
-}
-requireFile(WASM_FILE,   `run ./scripts/build.sh ${CIRCUIT} first`);
-requireFile(ZKEY_G_FILE, `run ./scripts/build.sh ${CIRCUIT} first`);
-requireFile(ZKEY_P_FILE, `run ./scripts/build.sh ${CIRCUIT} first`);
-requireFile(VKEY_G_FILE, `run ./scripts/build.sh ${CIRCUIT} first`);
-requireFile(VKEY_P_FILE, `run ./scripts/build.sh ${CIRCUIT} first`);
-requireFile(path.join(ROOT, INPUT_FILE),
-    `run node scripts/compute_inputs.js ${CIRCUIT} first`);
+    const inputFile = inputArg || `inputs/${circuit}_input.json`;
+    const input = JSON.parse(fs.readFileSync(path.join(ROOT, inputFile), "utf8"));
+    const wtns = path.join(ROOT, "build", `${circuit}.wtns`);
+    const result = { circuit, input_file: inputFile, label: label || null,
+        warmup_runs: 1, num_runs: runs, environment: environment(), runs: [] };
 
-// Verification keys are small JSON; load once.
-const VKEY_G = JSON.parse(fs.readFileSync(VKEY_G_FILE));
-const VKEY_P = JSON.parse(fs.readFileSync(VKEY_P_FILE));
-const INPUT  = JSON.parse(fs.readFileSync(path.join(ROOT, INPUT_FILE)));
+    for (let i = 0; i <= runs; i++) {
+        const run = { run: i, witness_ms: await measureWitness(circuit, input, wtns) };
+        for (const system of SYSTEMS) {
+            const m = await measureProof(circuit, system, wtns);
+            run[system] = m.times;
+            fs.writeFileSync(path.join(ROOT, "build", `proof_${circuit}_${system}.json`),
+                JSON.stringify({ proof: m.proof, publicSignals: m.publicSignals }));
+        }
+        console.log(`${i === 0 ? "warmup" : `run ${i}/${runs}`}: witness ${run.witness_ms.toFixed(1)} ms, ` +
+            SYSTEMS.map((s) => `${s} prove ${run[s].prove_ms.toFixed(1)} verify ${run[s].verify_ms.toFixed(1)} ms ` +
+                `${run[s].size_bytes} B`).join(", "));
+        if (i > 0) result.runs.push(run);
+    }
 
-// ---- timing helpers -----------------------------------------------
-function nowNs()        { return process.hrtime.bigint(); }
-function msSince(start) { return Number(nowNs() - start) / 1e6; }
-
-// ---- main ---------------------------------------------------------
-(async () => {
-    console.log(`========================================`);
-    console.log(`Benchmarking ${CIRCUIT}`);
-    console.log(`  input:  ${INPUT_FILE}`);
-    console.log(`  runs:   ${NUM_RUNS}  (+${WARMUP} warmup, discarded)`);
-    console.log(`========================================`);
-
-    const results = {
-        circuit:    CIRCUIT,
-        input_file: INPUT_FILE,
-        num_runs:   NUM_RUNS,
-        runs:       [],
-    };
-
-    for (let i = 0; i < NUM_RUNS + WARMUP; i++) {
-        const isWarmup = i < WARMUP;
-        const label    = isWarmup
-            ? "warmup"
-            : `run ${String(i - WARMUP + 1).padStart(2, "0")}/${NUM_RUNS}`;
-
-        // 1. Witness generation (input + wasm -> .wtns file).
-        let t = nowNs();
-        await snarkjs.wtns.calculate(INPUT, WASM_FILE, WTNS_FILE);
-        const witness_ms = msSince(t);
-
-        // 2. Groth16 prove.
-        t = nowNs();
-        const { proof: gProof, publicSignals: gPubs } =
-            await snarkjs.groth16.prove(ZKEY_G_FILE, WTNS_FILE);
-        const gProve_ms = msSince(t);
-        const gSize     = Buffer.byteLength(JSON.stringify(gProof));
-
-        // 3. Groth16 verify.
-        t = nowNs();
-        const gOk = await snarkjs.groth16.verify(VKEY_G, gPubs, gProof);
-        const gVerify_ms = msSince(t);
-        if (!gOk) throw new Error(
-            "Groth16 verify FAILED — zkey/vkey/witness inconsistency"
-        );
-
-        // 4. PLONK prove.
-        t = nowNs();
-        const { proof: pProof, publicSignals: pPubs } =
-            await snarkjs.plonk.prove(ZKEY_P_FILE, WTNS_FILE);
-        const pProve_ms = msSince(t);
-        const pSize     = Buffer.byteLength(JSON.stringify(pProof));
-
-        // 5. PLONK verify.
-        t = nowNs();
-        const pOk = await snarkjs.plonk.verify(VKEY_P, pPubs, pProof);
-        const pVerify_ms = msSince(t);
-        if (!pOk) throw new Error(
-            "PLONK verify FAILED — zkey/vkey/witness inconsistency"
-        );
-
-        // Per-run summary line.
-        console.log(
-            `${label}:  ` +
-            `wtns ${witness_ms.toFixed(1).padStart(5)} ms   ` +
-            `g16(prove ${gProve_ms.toFixed(1).padStart(6)} verify ${gVerify_ms.toFixed(1).padStart(5)} ${gSize}B)   ` +
-            `plk(prove ${pProve_ms.toFixed(1).padStart(6)} verify ${pVerify_ms.toFixed(1).padStart(5)} ${pSize}B)`
-        );
-
-        if (!isWarmup) {
-            results.runs.push({
-                run: i - WARMUP + 1,
-                witness_ms: +witness_ms.toFixed(3),
-                groth16: {
-                    prove_ms:   +gProve_ms.toFixed(3),
-                    verify_ms:  +gVerify_ms.toFixed(3),
-                    size_bytes: gSize,
-                },
-                plonk: {
-                    prove_ms:   +pProve_ms.toFixed(3),
-                    verify_ms:  +pVerify_ms.toFixed(3),
-                    size_bytes: pSize,
-                },
-            });
+    result.summary = { witness_ms: stats(result.runs.map((r) => r.witness_ms)) };
+    for (const system of SYSTEMS) {
+        for (const metric of ["prove_ms", "verify_ms", "size_bytes"]) {
+            result.summary[`${system}_${metric}`] = stats(result.runs.map((r) => r[system][metric]));
         }
     }
+    const file = writeResult(`${circuit}_results${label ? `_${label}` : ""}.json`, result);
+    console.log(`wrote ${path.relative(ROOT, file)}`);
+}
 
-    // ---- write results ----
-    fs.mkdirSync(path.join(ROOT, "benchmarks"), { recursive: true });
-    const outPath = path.join(ROOT, "benchmarks", `${CIRCUIT}_results.json`);
-    fs.writeFileSync(outPath, JSON.stringify(results, null, 2));
-    console.log(`\nWrote ${outPath}`);
-    console.log(`Summarise:  node scripts/summarize.js benchmarks/${CIRCUIT}_results.json`);
-
-    // snarkjs spawns worker threads that don't auto-exit; force-exit
-    // so the user gets their prompt back.
-    setTimeout(() => process.exit(0), 100);
-})().catch((err) => {
-    console.error("Benchmark failed:", err);
-    process.exit(1);
-});
+main().then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });

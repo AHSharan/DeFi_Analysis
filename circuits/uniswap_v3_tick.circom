@@ -45,7 +45,7 @@ pragma circom 2.0.0;
 // Estimated final constraint count: 3,000–4,000 (single-limb) or
 // 5,000–8,000 (full multi-limb).  Confirm with `snarkjs r1cs info`.
 //
-// Until this is implemented, scripts/build.sh uniswap_v3_tick will fail
+// Until this is implemented, scripts/build.js uniswap_v3_tick will fail
 // at compile time with "main component required" — that's intentional.
 // =====================================================================
 

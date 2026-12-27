@@ -2,7 +2,7 @@
 // scripts/compute_inputs.js
 // ---------------------------------------------------------------------
 // Generates a valid input JSON for one of the circuits.  Run BEFORE
-// running scripts/build.sh + scripts/benchmark.sh, otherwise the witness
+// running scripts/build.js + scripts/benchmark.js, otherwise the witness
 // generator will fail with "constraint not satisfied" because the
 // commitment / expected output won't match.
 //

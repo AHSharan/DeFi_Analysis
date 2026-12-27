@@ -6,6 +6,11 @@
 **Dossier date:** 2026-04-30
 **Purpose of this document:** complete empirical record so every number that may appear in the paper can be traced back to a specific run, file, and line of code. Treat this as the single source of truth for provenance.
 
+> **Outdated numbers (2026-12-27).** Every measurement below was made before the `SafeDiv` soundness
+> fix, on circuits that accepted forged quotients. The circuits, constraint counts and timings have
+> changed. These numbers will be replaced after the full rerun; do not cite them. Proof sizes below are
+> JSON text lengths; the real sizes are 256 bytes (Groth16) and 768 bytes (PLONK).
+
 ---
 
 ## 1. Environment
@@ -50,7 +55,7 @@ A second platform run was performed for cross-architecture reproducibility:
 | Architecture | Apple Silicon (ARM64) | x86_64 |
 | Used for | All runs in this dossier | V2 cross-check only |
 
-Sizes and on-chain gas were identical between platforms (deterministic by spec); timings differed by 3–7× (Mac faster).
+Constraint counts were identical between platforms. On-chain gas was close but not identical (see section 8); timings differed by 3–7× (Mac faster).
 
 ---
 
@@ -77,11 +82,11 @@ The first run after process start is **always discarded** as a JIT/wasm-compile 
 
 ### 2.3 Trusted setup disclosure
 
-The Groth16 phase-2 contribution uses a fixed deterministic entropy string (`"benchmark contribution"`) for reproducibility. **This is not a production-secure ceremony.** It is sufficient for performance benchmarking but would be replaced by a multi-party ceremony in any deployed system. Documented at `scripts/build.sh:73-74`.
+The Groth16 phase-2 contribution passes a fixed entropy string, but snarkjs hashes it together with 64 random bytes, so every setup produces a different proving and verification key. It is not reproducible byte for byte. **It is also not a production-secure ceremony.** It is sufficient for performance benchmarking but would be replaced by a multi-party ceremony in any deployed system. See `scripts/lib/setup_worker.js`.
 
 ### 2.4 Timing primitive
 
-All off-chain timing uses `process.hrtime.bigint()` inside the same Node.js process (`scripts/benchmark.js`). Verification keys, proving keys, and the WASM are kept in memory; only the witness file is touched on disk per iteration. Each measurement window includes only the call being timed (e.g. `snarkjs.groth16.prove(...)`).
+All off-chain timing uses `process.hrtime.bigint()` inside the same Node.js process (`scripts/benchmark.js`). Verification keys are kept in memory. snarkjs reads the WASM, the witness file and the proving key from disk on each call, so those reads are part of the measured time. Each measurement window includes only the call being timed (e.g. `snarkjs.groth16.prove(...)`).
 
 ### 2.5 Verification correctness
 
@@ -311,7 +316,9 @@ For each metric, we compute `ratio = (stddev across regime means) / (pooled with
 | Groth16 verify gas | 221,485 | 221,449 | 1.000× |
 | PLONK verify gas | 296,547 | 295,775 | 1.003× |
 
-**Reproducibility evidence:** constraint counts, proof sizes, and on-chain gas are bit-identical across architectures (deterministic by spec). Timing differences reflect hardware only.
+**What is and is not reproducible:** constraint counts are identical across machines, and a proof always has the same byte size. On-chain gas is **not** bit-identical: it is fixed for one proof and one deployed verifier, but it shifts slightly between proofs and between setups. Proofs and setups are randomised, and calldata is charged by how many of its bytes are zero. The table above shows this (221,485 and 221,449 gas for Groth16).
+
+This comparison covers the old circuits only and will be dropped: there is no Windows run of the fixed circuits.
 
 ---
 
@@ -323,7 +330,7 @@ The three soundness/sanity checks from `run_validation.sh`:
 |---|---|---|
 | Negative tests | `scripts/negative_tests.js` | All 10 corrupted inputs (5 per circuit) rejected with constraint failure. |
 | Independent vector verification | `scripts/verify_test_vectors.js` | BigInt-recomputed `amountOut` / `healthFactor` / `isHealthy` matches stored values byte-for-byte across all 5 regimes per circuit. |
-| Gas determinism | `scripts/verify_gas_determinism.sh` | `npm run gas` produces identical verifyProof gas across 3 runs per circuit. |
+| Gas repeatability | `test/gasTest.js` | The same proof sent twice to the same verifier uses the same gas. |
 
 **Pre-validation status:** scripts written, awaiting execution.
 **Post-validation status:** to be filled in after `./run_validation.sh` completes.
@@ -373,7 +380,7 @@ For honest disclosure in any paper using this data:
 
 4. **Aave BIT_WIDTH=64** caps `totalDebtETH` at ≈ 18.4 ETH. Real-world Aave positions can exceed this. A 128-bit version is straightforward to derive but was not measured.
 
-5. **Trusted setup uses fixed deterministic entropy** for reproducibility. This is appropriate for benchmarking but not for any real deployment.
+5. **The trusted setup is a single local contribution** with public entropy text plus local randomness. This is appropriate for benchmarking but not for any real deployment.
 
 6. **No comparison to STARKs / Halo 2 / Bulletproofs**, despite the paper's literature review covering them. Adding these would substantially strengthen the work but is out of scope here.
 
@@ -482,4 +489,4 @@ Every numerical claim in this dossier traces to:
 4. On the specific hardware/software environment in Section 1,
 5. With each measurement independently verified for correctness at run time (snarkjs.verify + Solidity staticCall).
 
-If any number changes when you regenerate it, that's a bug worth investigating — sizes and gas should be bit-identical, and timings should fall within ~5 % of the values reported here on equivalent hardware.
+When you regenerate the numbers, constraint counts and proof sizes must match exactly. Gas may differ slightly, because proofs and setup keys are randomised. Timings depend on the machine and its load.

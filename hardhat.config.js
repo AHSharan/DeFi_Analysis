@@ -1,55 +1,27 @@
 require("@nomicfoundation/hardhat-toolbox");
-require("hardhat-gas-reporter");
+const { HARDFORK, SOLC } = require("./scripts/lib/env");
 
 /** @type import('hardhat/config').HardhatUserConfig */
 module.exports = {
   solidity: {
-    // snarkjs-generated verifiers historically use ^0.6.11; the export step in
-    // scripts/build.sh patches them to ^0.8.20 so they compile alongside the
-    // rest of the project. Keep both compilers available just in case you want
-    // to inspect a raw, un-patched verifier.
-    compilers: [
-      {
-        version: "0.8.20",
-        settings: {
-          optimizer: {
-            enabled: true,
-            runs: 200,
-          },
-        },
-      },
-      {
-        version: "0.6.11",
-        settings: {
-          optimizer: { enabled: true, runs: 200 },
-        },
-      },
-    ],
-  },
-  gasReporter: {
-    enabled: process.env.REPORT_GAS === "true" || true,
-    currency: "USD",
-    gasPrice: 30, // gwei — change to current mainnet conditions
-    L1: "ethereum",
-    showTimeSpent: true,
-    showMethodSig: true,
-    outputFile: "benchmarks/gas-report.txt",
-    noColors: true,
-  },
-  networks: {
-    hardhat: {
-      // Local in-memory EVM. Keep allowUnlimitedContractSize true because some
-      // PLONK verifiers approach the 24KB limit before optimizer passes.
-      allowUnlimitedContractSize: true,
+    version: SOLC.version,
+    settings: {
+      evmVersion: SOLC.evmVersion,
+      optimizer: { enabled: SOLC.optimizer, runs: SOLC.runs },
     },
   },
-  paths: {
-    sources: "./contracts",
-    tests: "./test",
-    cache: "./cache",
-    artifacts: "./artifacts",
+  // Gas is measured from transaction receipts and saved as JSON by the tests.
+  gasReporter: { enabled: false },
+  networks: {
+    hardhat: {
+      hardfork: HARDFORK,
+      // Local measurement only.  Mainnet rejects contracts above 24,576 bytes
+      // and transactions above 2^24 gas; the results mark such verifiers "not
+      // deployable on mainnet".  This block gas limit is the value for which
+      // Hardhat 2 switches the per-transaction cap off.
+      allowUnlimitedContractSize: true,
+      blockGasLimit: 0x1fffffffffffff,
+    },
   },
-  mocha: {
-    timeout: 600000, // 10 minutes — proof generation can be slow
-  },
+  mocha: { timeout: 600000 },
 };

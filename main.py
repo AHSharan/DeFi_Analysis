@@ -1,64 +1,22 @@
 #!/usr/bin/env python3
 """
-make_figures.py
-===============
+Figures and tables for the single-operation benchmarks (batch size 1).
 
-Regenerates the figures (Fig. 1 through Fig. 8) for the ZK-SNARK
-benchmarking paper.
+Reads everything from one results directory, results/<date>/:
 
-Inputs (paths relative to the repository root):
+    <circuit>_results.json           scripts/benchmark.js
+    <circuit>_results_<type>.json    run_sweep_benchmark.sh
+    <circuit>_build.json             scripts/build.js
+    gas.json                         test/gasTest.js
 
-    benchmarks/uniswap_v2_results.json
-    benchmarks/aave_health_results.json
-    benchmarks/uniswap_v2_results_<regime>.json     for each regime
-    benchmarks/aave_health_results_<regime>.json    for each regime
-    benchmarks/uniswap_v2_build.log
-    benchmarks/aave_health_build.log
+If a file was written more than once (name-2.json, name-3.json, ...), the
+newest one is used.  No measured number is typed into this script.
 
-Outputs (also relative to the repository root):
+Output goes to <data>/figures and <data>/tables.
 
-    figures/fig1_architecture.png
-    figures/architecture.png
-    figures/fig2_workflow.png
-    figures/workflow.png
-    figures/fig3_prove_time.png
-    figures/fig4_verify_time.png
-    figures/fig5_proof_size.png
-    figures/fig6_gas_verify_vs_deploy.png
-    figures/fig7a_sweep_prove.png
-    figures/fig7b_sweep_verify.png
-    figures/fig7c_sweep_size.png
-    figures/fig8_cross_arch.png
-
-Usage (from the repository root)::
-
-    python main.py
-    python main.py --only 6 8        # only regenerate 6 and 8
-    python main.py --root ~/Desktop/DeFi_Analysis
-
-Schema assumption
------------------
-
-Each ``*_results.json`` file is expected to have the structure documented
-in ``scripts/benchmark.sh`` lines 124--129::
-
-    {
-      "circuit": "...",
-      "input_file": "...",
-      "num_runs": 10,
-      "runs": [
-        {
-          "run": 1,
-          "witness_ms": <float>,
-          "groth16": {"prove_ms": <float>, "verify_ms": <float>, "size_bytes": <int>},
-          "plonk":   {"prove_ms": <float>, "verify_ms": <float>, "size_bytes": <int>}
-        },
-        ...
-      ]
-    }
-
-If ``scripts/benchmark.js`` writes a different shape, change the
-``_per_run_metrics`` function below; every figure flows through it.
+    python main.py                          # newest results/<date>
+    python main.py --data results/2026-12-27
+    python main.py --only 3 6
 
 Author: Hem Sharan Gupta Amarthaluri
 """
@@ -69,10 +27,9 @@ import argparse
 import csv
 import json
 import os
-import re
 import shutil
 from pathlib import Path
-from statistics import mean, stdev
+from statistics import mean, median, quantiles, stdev
 from typing import Iterable
 
 # Keep plot generation headless and sandbox-friendly by default. Callers can
@@ -99,49 +56,12 @@ REGIMES = ["small", "medium", "large", "boundary", "worst_case"]
 COLOR_GROTH16 = "#4682B4"  # steel blue
 COLOR_PLONK   = "#CC5500"  # burnt orange
 
-# On-chain measurements are deterministic single observations (validated by
-# scripts/verify_gas_determinism.sh — bit-identical across 3 repeated runs per
-# circuit, per dossier section 9). A single number is the right representation
-# here; reading these from JSON would imply variance that does not exist.
-# Source: EMPIRICAL_DATA_DOSSIER.md sections 5 and 6.
-GAS_DATA = {
-    "uniswap_v2": {
-        "groth16": {"verify":   221_485, "deploy":   368_445},
-        "plonk":   {"verify":   296_547, "deploy": 1_341_685},
-    },
-    "aave_health": {
-        "groth16": {"verify":   228_185, "deploy":   390_237},
-        "plonk":   {"verify":   297_006, "deploy": 1_382_405},
-    },
-}
-
-# Cross-architecture reference run, V2 circuit only.
-# Mac M4 numbers are medians from the primary 10-run baseline; Windows numbers
-# are the corresponding medians from the cross-arch reference run.
-# Source: EMPIRICAL_DATA_DOSSIER.md section 8.
-CROSS_ARCH_DATA = {
-    # metric label              (mac_ms, windows_ms)
-    "Witness gen":              (16.5,   52.0),
-    "Groth16 prove":            (37.4,  200.0),
-    "Groth16 verify":           ( 5.1,   16.0),
-    "PLONK prove":              (526.0, 1830.0),
-    "PLONK verify":             ( 6.6,   18.3),
-}
-
-BASELINE_FALLBACK_REGIME = "medium"
-
-
 # ---------------------------------------------------------------------------
 # Data loading
 # ---------------------------------------------------------------------------
 
 def _per_run_metrics(run: dict) -> dict:
-    """
-    Flatten one entry of results.json/runs[] into a metric dict.
-
-    Schema confirmed from scripts/benchmark.sh. If scripts/benchmark.js uses
-    different keys, this is the only function that needs to change.
-    """
+    """Flatten one entry of runs[] in a results file."""
     return {
         "witness_ms":     float(run["witness_ms"]),
         "groth16_prove":  float(run["groth16"]["prove_ms"]),
@@ -153,52 +73,35 @@ def _per_run_metrics(run: dict) -> dict:
     }
 
 
-def load_results(path: Path) -> list[dict]:
-    """Load one *_results.json file. Returns a list of per-run metric dicts."""
-    if not path.exists():
-        raise FileNotFoundError(
-            f"Required input not found: {path}\n"
-            f"Run the benchmark scripts first "
-            f"(./run_v2_benchmark.sh, ./run_aave_benchmark.sh, ./run_sweep_benchmark.sh)."
-        )
-    with path.open() as f:
-        data = json.load(f)
-    return [_per_run_metrics(r) for r in data["runs"]]
+def result_file(data: Path, name: str) -> Path:
+    """Newest version of a result file: name.json, name-2.json, ..."""
+    stem, ext = os.path.splitext(name)
+    found = None
+    version = 1
+    while True:
+        path = data / (name if version == 1 else f"{stem}-{version}{ext}")
+        if not path.exists():
+            break
+        found = path
+        version += 1
+    if found is None:
+        raise FileNotFoundError(f"Required input not found: {data / name}")
+    return found
 
 
-def resolve_results_path(root: Path, circuit: str, regime: str | None = None) -> Path:
-    """
-    Locate a benchmark results file.
+def load_json(data: Path, name: str) -> dict:
+    return json.loads(result_file(data, name).read_text())
 
-    Baseline results are normally benchmarks/<circuit>_results.json. This
-    archive contains medium-regime files instead, so baseline tables/figures
-    fall back to benchmarks/<circuit>_results_medium.json when needed.
-    """
-    benchmarks = root / "benchmarks"
-    if regime:
-        path = benchmarks / f"{circuit}_results_{regime}.json"
-        if path.exists():
-            return path
-        raise FileNotFoundError(f"Required input not found: {path}")
 
-    baseline = benchmarks / f"{circuit}_results.json"
-    if baseline.exists():
-        return baseline
+def load_results(data: Path, circuit: str, regime: str | None = None) -> list[dict]:
+    """Per-run metric dicts of one benchmark."""
+    suffix = f"_{regime}" if regime else ""
+    return [_per_run_metrics(r) for r in load_json(data, f"{circuit}_results{suffix}.json")["runs"]]
 
-    fallback = benchmarks / f"{circuit}_results_{BASELINE_FALLBACK_REGIME}.json"
-    if fallback.exists():
-        print(
-            f"  baseline {baseline.name} not found; "
-            f"using {fallback.name} instead."
-        )
-        return fallback
 
-    raise FileNotFoundError(
-        f"Required input not found: {baseline}\n"
-        f"Also tried fallback: {fallback}\n"
-        f"Run the benchmark scripts first "
-        f"(./run_v2_benchmark.sh, ./run_aave_benchmark.sh, ./run_sweep_benchmark.sh)."
-    )
+def load_gas(data: Path) -> dict:
+    """{circuit: {system: {verify_gas, deploy_gas, ...}}} from gas.json."""
+    return load_json(data, "gas.json")["gas"]
 
 
 def mean_std(xs: Iterable[float]) -> tuple[float, float]:
@@ -211,6 +114,26 @@ def mean_std(xs: Iterable[float]) -> tuple[float, float]:
     return mean(xs), stdev(xs)
 
 
+METRICS = {
+    "witness_ms": "Witness generation (ms)",
+    "groth16_prove": "Groth16 prove (ms)",
+    "groth16_verify": "Groth16 verify (ms)",
+    "groth16_size": "Groth16 proof size (bytes)",
+    "plonk_prove": "PLONK prove (ms)",
+    "plonk_verify": "PLONK verify (ms)",
+    "plonk_size": "PLONK proof size (bytes)",
+}
+STAT_HEADERS = ["n", "Median", "IQR", "Mean", "SD"]
+
+
+def stat_cells(xs: list[float]) -> list[str]:
+    """n, median, IQR, mean and sample SD, formatted for a table."""
+    if len(xs) < 2:
+        return [str(len(xs)), _fmt(median(xs)), "-", _fmt(mean(xs)), "-"]
+    q1, _, q3 = quantiles(xs, n=4, method="inclusive")
+    return [str(len(xs)), _fmt(median(xs)), _fmt(q3 - q1), _fmt(mean(xs)), _fmt(stdev(xs))]
+
+
 def baseline_stats(root: Path) -> dict:
     """
     For each circuit, load baseline runs and compute (mean, stddev) per metric.
@@ -219,7 +142,7 @@ def baseline_stats(root: Path) -> dict:
     """
     out = {}
     for c in CIRCUITS:
-        runs = load_results(resolve_results_path(root, c))
+        runs = load_results(root, c)
         out[c] = {
             m: mean_std([r[m] for r in runs])
             for m in (
@@ -235,7 +158,7 @@ def sweep_runs(root: Path, circuit: str) -> dict[str, list[dict]]:
     """{regime -> [per-run metric dicts]} for one circuit."""
     out = {}
     for regime in REGIMES:
-        out[regime] = load_results(resolve_results_path(root, circuit, regime))
+        out[regime] = load_results(root, circuit, regime)
     return out
 
 
@@ -268,33 +191,12 @@ def save(fig, path: Path) -> None:
 # Tables
 # ---------------------------------------------------------------------------
 
-def _strip_ansi(text: str) -> str:
-    return re.sub(r"\x1b\[[0-9;]*m", "", text)
-
-
 def constraint_stats(root: Path) -> dict:
-    """Read constraint statistics from benchmarks/*_build.log."""
+    """Constraint counts written by scripts/build.js."""
     out = {}
     for circuit in CIRCUITS:
-        path = root / "benchmarks" / f"{circuit}_build.log"
-        if not path.exists():
-            raise FileNotFoundError(f"Required input not found: {path}")
-        text = _strip_ansi(path.read_text(encoding="utf-8", errors="replace"))
-        patterns = {
-            "nonlinear": r"non-linear constraints:\s*([0-9,]+)",
-            "linear": r"^linear constraints:\s*([0-9,]+)",
-            "r1cs": r"# of Constraints:\s*([0-9,]+)",
-            "wires": r"wires:\s*([0-9,]+)",
-            "labels": r"labels:\s*([0-9,]+)",
-            "plonk": r"Plonk constraints:\s*([0-9,]+)",
-        }
-
-        out[circuit] = {}
-        for key, pattern in patterns.items():
-            match = re.search(pattern, text, flags=re.IGNORECASE | re.MULTILINE)
-            if not match:
-                raise ValueError(f"Could not parse {key} from {path}")
-            out[circuit][key] = int(match.group(1).replace(",", ""))
+        build = load_json(root, f"{circuit}_build.json")
+        out[circuit] = {**build["constraints"], "plonk": build["setup"]["plonk"]["plonk_constraints"]}
     return out
 
 
@@ -303,12 +205,6 @@ def _fmt(value: float, digits: int = 2) -> str:
     if abs(value - round(value)) < 1e-9:
         return f"{int(round(value)):,}"
     return f"{value:,.{digits}f}"
-
-
-def _mean_pm_sd(metric: tuple[float, float], unit: str = "") -> str:
-    mu, sd = metric
-    suffix = f" {unit}" if unit else ""
-    return f"{_fmt(mu)} +/- {_fmt(sd)}{suffix}"
 
 
 def _markdown_table(headers: list[str], rows: list[list[str]]) -> str:
@@ -416,36 +312,19 @@ def table1_constraints(root: Path) -> None:
     )
 
 
-def table2_offchain(root: Path, stats: dict) -> None:
+def table2_offchain(root: Path) -> None:
     """Baseline off-chain timings and proof sizes."""
-    headers = [
-        "Circuit",
-        "Witness",
-        "Groth16 prove",
-        "Groth16 verify",
-        "Groth16 size",
-        "PLONK prove",
-        "PLONK verify",
-        "PLONK size",
-    ]
     rows = []
     for c in CIRCUITS:
-        rows.append([
-            CIRCUIT_LABELS[c],
-            _mean_pm_sd(stats[c]["witness_ms"], "ms"),
-            _mean_pm_sd(stats[c]["groth16_prove"], "ms"),
-            _mean_pm_sd(stats[c]["groth16_verify"], "ms"),
-            _mean_pm_sd(stats[c]["groth16_size"], "B"),
-            _mean_pm_sd(stats[c]["plonk_prove"], "ms"),
-            _mean_pm_sd(stats[c]["plonk_verify"], "ms"),
-            _mean_pm_sd(stats[c]["plonk_size"], "B"),
-        ])
+        runs = load_results(root, c)
+        for key, label in METRICS.items():
+            rows.append([CIRCUIT_LABELS[c], label, *stat_cells([r[key] for r in runs])])
     _write_table_set(
         root,
         "table2_offchain",
-        headers,
+        ["Circuit", "Metric", *STAT_HEADERS],
         rows,
-        "Baseline off-chain benchmark metrics, mean +/- sample standard deviation.",
+        "Off-chain benchmark. SD is the sample standard deviation; IQR uses linear interpolation.",
         "tab:offchain",
     )
 
@@ -454,10 +333,11 @@ def table3_gas(root: Path) -> None:
     """On-chain verifier gas and deployment gas."""
     headers = ["Circuit", "Proof system", "verifyProof gas", "Deployment gas", "Deploy / verify"]
     rows = []
+    gas = load_gas(root)
     for c in CIRCUITS:
         for system in ("groth16", "plonk"):
-            verify = GAS_DATA[c][system]["verify"]
-            deploy = GAS_DATA[c][system]["deploy"]
+            verify = gas[c][system]["verify_gas"]
+            deploy = gas[c][system]["deploy_gas"]
             rows.append([
                 CIRCUIT_LABELS[c],
                 "Groth16" if system == "groth16" else "PLONK",
@@ -476,76 +356,29 @@ def table3_gas(root: Path) -> None:
 
 
 def table4_sweep(root: Path) -> None:
-    """Cross-regime means for the swept benchmark inputs."""
-    headers = [
-        "Circuit",
-        "Regime",
-        "Witness ms",
-        "Groth16 prove ms",
-        "Groth16 verify ms",
-        "Groth16 size B",
-        "PLONK prove ms",
-        "PLONK verify ms",
-        "PLONK size B",
-    ]
+    """The same metrics for each of the five input types."""
     rows = []
     for c in CIRCUITS:
-        runs_by_regime = sweep_runs(root, c)
-        for regime in REGIMES:
-            stats = {
-                metric: mean_std([r[metric] for r in runs_by_regime[regime]])
-                for metric in (
-                    "witness_ms",
-                    "groth16_prove", "groth16_verify", "groth16_size",
-                    "plonk_prove", "plonk_verify", "plonk_size",
-                )
-            }
-            rows.append([
-                CIRCUIT_LABELS[c],
-                regime.replace("_", " "),
-                _mean_pm_sd(stats["witness_ms"]),
-                _mean_pm_sd(stats["groth16_prove"]),
-                _mean_pm_sd(stats["groth16_verify"]),
-                _mean_pm_sd(stats["groth16_size"]),
-                _mean_pm_sd(stats["plonk_prove"]),
-                _mean_pm_sd(stats["plonk_verify"]),
-                _mean_pm_sd(stats["plonk_size"]),
-            ])
+        for regime, runs in sweep_runs(root, c).items():
+            for key, label in METRICS.items():
+                rows.append([CIRCUIT_LABELS[c], regime.replace("_", " "), label,
+                             *stat_cells([r[key] for r in runs])])
     _write_table_set(
         root,
         "table4_sweep",
-        headers,
+        ["Circuit", "Input type", "Metric", *STAT_HEADERS],
         rows,
-        "Input-regime sweep metrics, mean +/- sample standard deviation.",
+        "Input sweep. SD is the sample standard deviation; IQR uses linear interpolation.",
         "tab:sweep",
     )
 
 
-def table4_cross_arch(root: Path) -> None:
-    """Cross-architecture timing comparison."""
-    headers = ["Metric", "Mac M4 ms", "Windows x86_64 ms", "Windows / Mac"]
-    rows = []
-    for metric, (mac, win) in CROSS_ARCH_DATA.items():
-        rows.append([metric, _fmt(mac), _fmt(win), f"{win / mac:.2f}x"])
-    _write_table_set(
-        root,
-        "table4_cross_arch",
-        headers,
-        rows,
-        "Cross-architecture timing comparison for the Uniswap V2 circuit.",
-        "tab:cross-arch",
-    )
-
-
-def generate_tables(root: Path, stats: dict | None = None) -> None:
+def generate_tables(root: Path) -> None:
     """Generate all Markdown, CSV, and LaTeX tables."""
-    if stats is None:
-        stats = baseline_stats(root)
     table1_constraints(root)
-    table2_offchain(root, stats)
+    table2_offchain(root)
     table3_gas(root)
     table4_sweep(root)
-    table4_cross_arch(root)
 
 
 # ---------------------------------------------------------------------------
@@ -591,7 +424,7 @@ def fig1_architecture(root: Path) -> None:
 
     boxes = [
         (0.03, "Circuits", "circom\nV2, Aave"),
-        (0.235, "Build pipeline", "build.sh\nsnarkjs"),
+        (0.235, "Build pipeline", "build.js\nsnarkjs"),
         (0.44, "Keys", "zkey, vkey\nR1CS, WASM"),
         (0.645, "Off-chain harness", "Node.js\nproof JSON"),
         (0.85, "On-chain harness", "Hardhat\nSolidity verifier"),
@@ -715,8 +548,7 @@ def fig6_gas(root: Path) -> None:
     Fig. 6 — paired bars: per-call verifyProof gas vs one-time deployment gas,
     four (circuit, proof system) groups, log y-axis.
 
-    Anchors dossier finding #2: deployment dominates verify, and the literature's
-    ``3--4x more expensive'' claim refers to deployment, not per-call cost.
+    Separates the per-call cost from the one-time cost; both are read from gas.json.
     """
     groups = [
         ("V2\nGroth16",   "uniswap_v2",  "groth16"),
@@ -724,8 +556,9 @@ def fig6_gas(root: Path) -> None:
         ("Aave\nGroth16", "aave_health", "groth16"),
         ("Aave\nPLONK",   "aave_health", "plonk"),
     ]
-    verify_gas = [GAS_DATA[c][s]["verify"] for _, c, s in groups]
-    deploy_gas = [GAS_DATA[c][s]["deploy"] for _, c, s in groups]
+    gas = load_gas(root)
+    verify_gas = [gas[c][s]["verify_gas"] for _, c, s in groups]
+    deploy_gas = [gas[c][s]["deploy_gas"] for _, c, s in groups]
     # Bar colour reflects proof system (consistent with all other figures);
     # hatch distinguishes verify (no hatch) from deployment (diagonal hatch).
     colors = [COLOR_GROTH16 if s == "groth16" else COLOR_PLONK
@@ -860,9 +693,7 @@ def fig7_sweep(root: Path) -> None:
     Fig. 7 - input-independence across regimes, split into three readable
     sub-figures (prove time, verify time, proof size).  Each sub-figure is
     a 2x2 grid (rows = proof system, columns = circuit) at 11.5 inches
-    wide and ~8 inches tall with large fonts.  The flatness of the points
-    relative to the cross-regime mean is the input-independence story
-    (dossier section 7.4).
+    wide and ~8 inches tall with large fonts.
 
     Produces:
         figures/fig7a_sweep_prove.png
@@ -875,41 +706,6 @@ def fig7_sweep(root: Path) -> None:
     fig7c_sweep_size(root, sweep)
 
 
-def fig8_cross_arch(root: Path) -> None:
-    """
-    Fig. 8 — Mac M4 vs Windows x86_64, grouped bars across 5 timing metrics,
-    log y-axis. Sizes and gas are bit-identical and intentionally omitted.
-    """
-    metrics = list(CROSS_ARCH_DATA.keys())
-    mac = [CROSS_ARCH_DATA[m][0] for m in metrics]
-    win = [CROSS_ARCH_DATA[m][1] for m in metrics]
-
-    x = np.arange(len(metrics))
-    width = 0.4
-
-    fig, ax = plt.subplots(figsize=(6.8, 3.6))
-    ax.bar(x - width / 2, mac, width, color="#444444",
-           edgecolor="black", linewidth=0.5, label="Mac M4 (ARM64)")
-    ax.bar(x + width / 2, win, width, color="#BBBBBB",
-           edgecolor="black", linewidth=0.5, hatch="//",
-           label="Windows (x86_64)")
-    ax.set_yscale("log")
-    ax.set_xticks(x)
-    ax.set_xticklabels(metrics, rotation=15, ha="right")
-    ax.set_ylabel("Time (ms, log scale)")
-    ax.legend(loc="upper left")
-
-    # Annotate the Windows/Mac ratio above each Windows bar -- this is what
-    # the cross-architecture paragraph in section 9.5 actually claims.
-    for xpos, m_val, w_val in zip(x, mac, win):
-        ratio = w_val / m_val
-        ax.annotate(f"{ratio:.1f}x", (xpos + width / 2, w_val),
-                    ha="center", va="bottom", fontsize=7,
-                    xytext=(0, 2), textcoords="offset points")
-
-    save(fig, root / "figures" / "fig8_cross_arch.png")
-
-
 # ---------------------------------------------------------------------------
 # Entry point
 # ---------------------------------------------------------------------------
@@ -917,20 +713,21 @@ def fig8_cross_arch(root: Path) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--root", default=".",
-                   help="Repository root (default: current working directory).")
+    p.add_argument("--data", type=Path, default=None,
+                   help="Results directory (default: newest results/<date>).")
     p.add_argument("--only", nargs="*", default=None,
-                   choices=["1", "2", "3", "4", "5", "6", "7", "8"],
+                   choices=["1", "2", "3", "4", "5", "6", "7"],
                    help="Subset of figures to regenerate. Default: all.")
     p.add_argument("--no-tables", action="store_true",
                    help="Only regenerate figures; skip table outputs.")
     args = p.parse_args()
 
-    root = Path(args.root).resolve()
+    root = args.data or max(p for p in Path("results").glob("20*") if p.is_dir())
+    root = root.resolve()
     apply_paper_style()
-    selected = set(args.only) if args.only else {"1", "2", "3", "4", "5", "6", "7", "8"}
+    selected = set(args.only) if args.only else {"1", "2", "3", "4", "5", "6", "7"}
 
-    print(f"Repository root: {root}")
+    print(f"Results directory: {root}")
     print(f"Generating figures: {sorted(selected)}\n")
 
     stats = None
@@ -945,7 +742,7 @@ def main() -> None:
 
     # Figures 3-5 and the off-chain table share a single baseline_stats() call.
     if {"3", "4", "5"} & selected:
-        print("Loading baseline runs from benchmarks/*_results.json ...")
+        print("Loading baseline runs ...")
         stats = baseline_stats(root)
         if "3" in selected:
             fig3_prove_time(root, stats)
@@ -955,20 +752,16 @@ def main() -> None:
             fig5_proof_size(root, stats)
 
     if "6" in selected:
-        print("\nGenerating Fig. 6 from constants (dossier section 5, 6) ...")
+        print("\nGenerating Fig. 6 from gas.json ...")
         fig6_gas(root)
 
     if "7" in selected:
-        print("\nLoading sweep runs from benchmarks/*_results_<regime>.json ...")
+        print("\nLoading sweep runs ...")
         fig7_sweep(root)
-
-    if "8" in selected:
-        print("\nGenerating Fig. 8 from constants (dossier section 8) ...")
-        fig8_cross_arch(root)
 
     if not args.no_tables:
         print("\nGenerating tables ...")
-        generate_tables(root, stats)
+        generate_tables(root)
 
     print("\nDone.")
 
