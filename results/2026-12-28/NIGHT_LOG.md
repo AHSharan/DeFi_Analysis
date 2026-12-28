@@ -81,9 +81,12 @@ The time limit of the run is 7.5 h, so that Phases 2 and 3 together stay under 8
   system process, so it was not stopped.
 - 05:07: finished. 96/96 configurations, 1,700 proofs, all accepted on-chain, no failures, no cuts, 40 GB free.
 
-## Phase 4: results (05:08 to 05:20)
+## Phase 4: results (from 05:08)
 - Tables and graphs: `batch-night/report/`. `check_report.js`: 5,849 values compared with the raw files, 0 wrong.
 - `batchTest.js` on the proofs of this run: 8/8.
 - The photo analysis slowed block 1. Example: Aave Groth16 OPEN at N = 1 took 56.0 ms there and 45 to 46 ms in block 3.
   Splitting the runs inside a configuration does not show it well, because a disturbed configuration was usually
   disturbed from start to end. Block 1 was not repeated, because the plan did not ask for it.
+
+- Zip of everything except keys, ptau files and node_modules: `DeFi_batch_results_2026-12-28.zip`, next to the
+  repository folder.

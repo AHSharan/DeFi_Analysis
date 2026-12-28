@@ -5,7 +5,7 @@ Question: what is the cheapest way to batch DeFi checks (Uniswap V2 swap, Aave h
 proving time?
 
 ## Short answer
-- **From N = 16 on, Groth16 HYBRID is the best overall choice.** At N = 64 it costs 4,939 gas per swap and 5,275 gas per
+- **From N = 16 to 64 (the largest size measured for it), Groth16 HYBRID is the best overall choice.** At N = 64 it costs 4,939 gas per swap and 5,275 gas per
   health check, the lowest values measured, and proves in 27 to 28 ms per operation.
 - **FFLONK is the cheapest in gas at small N** (V2 up to N = 16, Aave up to N = 8), but the gain over HYBRID is only
   0.2 to 7.2 %, and proving takes 9 to 49 times longer.
