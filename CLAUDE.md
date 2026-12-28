@@ -18,6 +18,7 @@ Benchmarks for a preprint. Circuits: Uniswap V2 swap and Aave health factor, sin
 - Batches: `node scripts/batch/run.js <quick|new_methods|night> <out-dir> [--seed S] [--exclude a,b] [--hours H]`;
   the same folder resumes.
 - Report: `python3 scripts/batch/report.py <out-dir>`, then `node scripts/batch/check_report.js <out-dir>`
+- Repeated timings: `python3 scripts/batch/combine.py <main-run> <repeat-run> <new-dir>` (gas from the main run)
 - Tests: `./run_tests.sh [batch-dir]`; without a folder it makes a `quick` run first.
 
 ## Conventions

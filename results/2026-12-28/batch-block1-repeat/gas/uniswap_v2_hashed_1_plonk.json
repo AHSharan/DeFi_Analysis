@@ -1,0 +1,202 @@
+{
+  "config": "uniswap_v2_hashed_1_plonk",
+  "contracts": {
+    "verifier": {
+      "deploy_gas": 1293528,
+      "bytecode_bytes": 5743,
+      "mainnet": "deployable"
+    },
+    "poseidon": {
+      "deploy_gas": 2745274,
+      "bytecode_bytes": 12463,
+      "mainnet": "deployable"
+    },
+    "wrapper": {
+      "deploy_gas": 421590,
+      "bytecode_bytes": 1690,
+      "mainnet": "deployable"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "onchain_result": "accepted",
+      "proof_only_gas": 293140,
+      "full_gas": 345737
+    },
+    {
+      "run": 2,
+      "onchain_result": "accepted",
+      "proof_only_gas": 294046,
+      "full_gas": 346643
+    },
+    {
+      "run": 3,
+      "onchain_result": "accepted",
+      "proof_only_gas": 292932,
+      "full_gas": 345529
+    },
+    {
+      "run": 4,
+      "onchain_result": "accepted",
+      "proof_only_gas": 294046,
+      "full_gas": 346643
+    },
+    {
+      "run": 5,
+      "onchain_result": "accepted",
+      "proof_only_gas": 293470,
+      "full_gas": 346067
+    },
+    {
+      "run": 6,
+      "onchain_result": "accepted",
+      "proof_only_gas": 293458,
+      "full_gas": 346055
+    },
+    {
+      "run": 7,
+      "onchain_result": "accepted",
+      "proof_only_gas": 293776,
+      "full_gas": 346373
+    },
+    {
+      "run": 8,
+      "onchain_result": "accepted",
+      "proof_only_gas": 294094,
+      "full_gas": 346691
+    },
+    {
+      "run": 9,
+      "onchain_result": "accepted",
+      "proof_only_gas": 294462,
+      "full_gas": 347059
+    },
+    {
+      "run": 10,
+      "onchain_result": "accepted",
+      "proof_only_gas": 295416,
+      "full_gas": 348013
+    },
+    {
+      "run": 11,
+      "onchain_result": "accepted",
+      "proof_only_gas": 293776,
+      "full_gas": 346373
+    },
+    {
+      "run": 12,
+      "onchain_result": "accepted",
+      "proof_only_gas": 295612,
+      "full_gas": 348209
+    },
+    {
+      "run": 13,
+      "onchain_result": "accepted",
+      "proof_only_gas": 293556,
+      "full_gas": 346153
+    },
+    {
+      "run": 14,
+      "onchain_result": "accepted",
+      "proof_only_gas": 296652,
+      "full_gas": 349249
+    },
+    {
+      "run": 15,
+      "onchain_result": "accepted",
+      "proof_only_gas": 293838,
+      "full_gas": 346435
+    },
+    {
+      "run": 16,
+      "onchain_result": "accepted",
+      "proof_only_gas": 296506,
+      "full_gas": 349103
+    },
+    {
+      "run": 17,
+      "onchain_result": "accepted",
+      "proof_only_gas": 294780,
+      "full_gas": 347377
+    },
+    {
+      "run": 18,
+      "onchain_result": "accepted",
+      "proof_only_gas": 293422,
+      "full_gas": 346019
+    },
+    {
+      "run": 19,
+      "onchain_result": "accepted",
+      "proof_only_gas": 295746,
+      "full_gas": 348343
+    },
+    {
+      "run": 20,
+      "onchain_result": "accepted",
+      "proof_only_gas": 293152,
+      "full_gas": 345749
+    },
+    {
+      "run": 21,
+      "onchain_result": "accepted",
+      "proof_only_gas": 295110,
+      "full_gas": 347707
+    },
+    {
+      "run": 22,
+      "onchain_result": "accepted",
+      "proof_only_gas": 295196,
+      "full_gas": 347793
+    },
+    {
+      "run": 23,
+      "onchain_result": "accepted",
+      "proof_only_gas": 294694,
+      "full_gas": 347291
+    },
+    {
+      "run": 24,
+      "onchain_result": "accepted",
+      "proof_only_gas": 294816,
+      "full_gas": 347413
+    },
+    {
+      "run": 25,
+      "onchain_result": "accepted",
+      "proof_only_gas": 295844,
+      "full_gas": 348441
+    },
+    {
+      "run": 26,
+      "onchain_result": "accepted",
+      "proof_only_gas": 295232,
+      "full_gas": 347829
+    },
+    {
+      "run": 27,
+      "onchain_result": "accepted",
+      "proof_only_gas": 295012,
+      "full_gas": 347609
+    },
+    {
+      "run": 28,
+      "onchain_result": "accepted",
+      "proof_only_gas": 295746,
+      "full_gas": 348343
+    },
+    {
+      "run": 29,
+      "onchain_result": "accepted",
+      "proof_only_gas": 292308,
+      "full_gas": 344905
+    },
+    {
+      "run": 30,
+      "onchain_result": "accepted",
+      "proof_only_gas": 294902,
+      "full_gas": 347499
+    }
+  ]
+}

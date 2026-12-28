@@ -99,3 +99,12 @@ The time limit of the run is 7.5 h, so that Phases 2 and 3 together stay under 8
   64/64, HYBRID and FFLONK 8/8, batch rejection 8/8). The first try failed because the script was not executable; fixed.
 - The work stood still from about 05:10 to 07:09, probably at a permission prompt. The benchmark was already finished.
 - Six untracked console logs in `benchmarks/` were not created by this work. They were neither moved nor committed.
+
+## Repeat of block 1 (07:29 to 08:35, asked for by an author)
+- Same plan, seed and code (commit abd0314) in a separate copy, so the night's results and keys were not touched.
+  Output: `batch-block1-repeat/`. 40 configurations, 1,200 proofs, all accepted on-chain, no failures.
+- `check_report.js`: 2,521 values compared with the raw files, 0 wrong.
+- Reference proof: 47.0, 48.5 and 48.5 ms. A few one-minute samples still show photo analysis or Spotlight.
+- 36 of 40 configurations proved faster than in the night. The night values were up to 28 % higher, more than the 20 %
+  first estimated.
+- `scripts/batch/combine.py` made `combined/`: gas from the night run, block 1 timings from the repeat.
