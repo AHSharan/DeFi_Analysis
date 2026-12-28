@@ -11,6 +11,7 @@ check_report.js recomputes the numbers independently.
 import csv
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import matplotlib
@@ -132,6 +133,39 @@ def cheapest(rows, circuit, key):
     return result
 
 
+def disturbance(out, plan, busy_percent=30):
+    """How much other programs slowed proving.
+
+    system_load.log holds the busiest processes once a minute, in local time.  A
+    run counts as disturbed if a process other than the benchmark used at least
+    `busy_percent` of a core in one of the minutes the run touched.  Compared
+    are the median proving times inside the same configuration.
+    """
+    log = out / "system_load.log"
+    if not log.exists():
+        return None
+    ours = {"node", "THI"}  # "THI": the path of our node, cut at the first space
+    minutes, busy = [], []
+    for line in log.read_text().splitlines():
+        stamp, processes = line.split("|", 1)
+        minutes.append(datetime.fromisoformat(stamp.split()[0]).timestamp())
+        pairs = [p.split() for p in processes.split(";") if p.strip()]
+        busy.append(any(float(p[0]) >= busy_percent and p[1] not in ours for p in pairs))
+    configs = []
+    for config in plan["order"]:
+        groups = {True: [], False: []}
+        for r in read_rows(out / "runs" / f"{config['id']}.jsonl"):
+            start = datetime.fromisoformat(r["started_at"].replace("Z", "+00:00")).timestamp()
+            end = start + (r["witness_ms"] + r["prove_ms"] + r["verify_ms"]) / 1e3
+            touched = [b for m, b in zip(minutes, busy) if start - 60 <= m <= end + 60]
+            groups[any(touched)].append(r["prove_ms"])
+        configs.append({"id": config["id"], "block": config["block"], "disturbed_runs": len(groups[True]),
+                        "quiet_runs": len(groups[False]),
+                        "slowdown": stats(groups[True])["median"] / stats(groups[False])["median"] - 1
+                        if min(len(groups[True]), len(groups[False])) >= 3 else None})
+    return {"busy_percent": busy_percent, "minutes": len(minutes), "busy_minutes": sum(busy), "configurations": configs}
+
+
 def label(row):
     return METHODS[(row["mode"], row["system"])][0]
 
@@ -156,7 +190,9 @@ def write_tables(report, rows, summary):
              "Made by `scripts/batch/report.py` from the raw files. Values are medians, with the interquartile "
              "range in brackets. Gas is `gasUsed` of a mined transaction, with the 21,000 base cost. For HASHED "
              "and HYBRID it includes all on-chain hashing. `*`: a contract is above 24,576 bytes or a transaction "
-             "is above 2^24 gas, so it cannot be used on mainnet as it is.", ""]
+             "is above 2^24 gas, so it cannot be used on mainnet as it is. \"Cheapest\" and \"fastest\" are among the "
+             "methods measured at that N: FFLONK was planned up to N = 16, HYBRID up to N = 64, PLONK OPEN is not "
+             "feasible at N = 256. N = 5, 6 and 7 were measured for gas only (5 proofs).", ""]
     for circuit, title in CIRCUITS.items():
         body = [[r["n"], label(r) + ("*" if r["over_code_limit"] or r["over_tx_gas_cap"] else ""), r["runs"],
                  with_iqr(r["full_gas"]), number(r["full_gas_per_op"]), with_iqr(r["prove_ms"]),
@@ -214,6 +250,24 @@ def write_tables(report, rows, summary):
     (report / "tables.md").write_text("\n".join(parts))
 
 
+def write_main_table(report, rows):
+    """Gas and proving time per operation, for the README and the summary."""
+    sizes = sorted({r["n"] for r in rows if r["block"] not in (2, 3)})
+    found = {(r["circuit"], r["mode"], r["system"], r["n"]): r for r in rows if r["input"] == "generated"}
+    parts = []
+    for circuit, title in CIRCUITS.items():
+        body = []
+        for (mode, system), (text, _, _) in METHODS.items():
+            cells = []
+            for n in sizes:
+                r = found.get((circuit, mode, system, n))
+                star = "*" if r and (r["over_code_limit"] or r["over_tx_gas_cap"]) else ""
+                cells.append(f"{number(r['full_gas_per_op'])}{star} / {number(r['prove_ms_per_op'])}" if r else "-")
+            body.append([text, *cells])
+        parts += [f"**{title}**", "", table(["Method", *(f"N = {n}" for n in sizes)], body)]
+    (report / "main_table.md").write_text("\n".join(parts))
+
+
 def style(ax, title, ylabel):
     ax.set_title(title, loc="left", color=INK, fontsize=11)
     ax.set_xlabel("Operations per proof, N", color=INK_2)
@@ -239,9 +293,11 @@ def save(fig, report, name):
 
 def line_figure(report, rows, name, value, spread, ylabel, sizes):
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.6), sharey=True)
-    for ax, (circuit, title) in zip(axes, CIRCUITS.items()):
+    axes[0].set_yscale("log")
+    for ax in axes:
         ax.set_xscale("log", base=2)
-        ax.set_yscale("log")
+    lows, highs = [], []
+    for ax, (circuit, title) in zip(axes, CIRCUITS.items()):
         for (mode, system), (text, colour, marker) in METHODS.items():
             points = sorted((r for r in rows if r["circuit"] == circuit and r["mode"] == mode and r["system"] == system
                              and r["input"] == "generated" and r["n"] in sizes), key=lambda r: r["n"])
@@ -252,10 +308,13 @@ def line_figure(report, rows, name, value, spread, ylabel, sizes):
             ax.errorbar([r["n"] for r in points], y, yerr=error, label=text, color=colour, marker=marker,
                         linewidth=2, markersize=7, markeredgecolor="white", markeredgewidth=1, capsize=2)
         ax.set_xticks(sizes)
+        lows.append(min(line.get_ydata().min() for line in ax.get_lines()))
+        highs.append(max(line.get_ydata().max() for line in ax.get_lines()))
         style(ax, title, ylabel if ax is axes[0] else "")
         plain_ticks(ax.xaxis)
         plain_ticks(ax.yaxis)
         ax.yaxis.set_tick_params(labelleft=True)
+    axes[0].set_ylim(min(lows) / 1.4, max(highs) * 1.4)
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=6, frameon=False, bbox_to_anchor=(0.5, 1.04),
                labelcolor=INK, fontsize=9)
@@ -275,6 +334,7 @@ def cheapest_figure(report, rows, summary):
             ax.annotate(number(r["full_gas_per_op"]), (x, r["full_gas_per_op"]), xytext=(0, 4),
                         textcoords="offset points", ha="center", color=INK, fontsize=9)
         ax.set_xticks(range(len(best)), [f"{r['n']}\n{label(r).replace(' ', chr(10))}" for r in best])
+        ax.margins(y=0.1)
         style(ax, title, "Gas per operation" if ax is axes[0] else "")
         ax.grid(False, axis="x")
         ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
@@ -290,7 +350,7 @@ def reference_figure(report, reference):
     hours = [(matplotlib.dates.datestr2num(r["at"]) - start) * 24 for r in reference]
     ax.plot(hours, [r["median_ms"] for r in reference], color="#257de0", linewidth=2, marker="o", markersize=7,
             markeredgecolor="white")
-    ax.set_ylim(bottom=0)
+    ax.set_ylim(0, 1.15 * max(r["median_ms"] for r in reference))
     style(ax, "Reference proof during the run (V2, Groth16, OPEN, N = 1)", "Median prove time, ms")
     ax.set_xlabel("Hours since the first check", color=INK_2)
     save(fig, report, "reference_proof")
@@ -330,6 +390,7 @@ def main():
         "crossover_open": {c: crossover(rows, c) for c in CIRCUITS},
         "cheapest": {key: {c: cheapest(rows, c, key) for c in CIRCUITS} for key in ("full_gas", "prove_ms")},
         "reference": read_rows(out / "reference.jsonl"),
+        "disturbance": disturbance(out, plan),
         "cuts": read_rows(out / "cuts.jsonl"), "failures": read_rows(out / "failures.jsonl"),
         "missing": missing, "rows": rows,
     }
@@ -342,6 +403,7 @@ def main():
         writer.writerows(flattened)
 
     write_tables(report, rows, summary)
+    write_main_table(report, rows)
     sizes = sorted({r["n"] for r in rows if r["block"] != 2})
     line_figure(report, rows, "gas_per_operation", lambda r: r["full_gas_per_op"],
                 lambda r: (r["full_gas"]["q1"] / r["n"], r["full_gas"]["q3"] / r["n"]), "Gas per operation", sizes)

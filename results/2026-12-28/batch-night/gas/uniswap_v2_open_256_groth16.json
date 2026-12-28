@@ -1,0 +1,72 @@
+{
+  "config": "uniswap_v2_open_256_groth16",
+  "contracts": {
+    "verifier": {
+      "deploy_gas": 10830990,
+      "bytecode_bytes": 49889,
+      "mainnet": "not deployable on mainnet"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "onchain_result": "accepted",
+      "proof_only_gas": 3801225,
+      "full_gas": 3801225
+    },
+    {
+      "run": 2,
+      "onchain_result": "accepted",
+      "proof_only_gas": 3801225,
+      "full_gas": 3801225
+    },
+    {
+      "run": 3,
+      "onchain_result": "accepted",
+      "proof_only_gas": 3801237,
+      "full_gas": 3801237
+    },
+    {
+      "run": 4,
+      "onchain_result": "accepted",
+      "proof_only_gas": 3801225,
+      "full_gas": 3801225
+    },
+    {
+      "run": 5,
+      "onchain_result": "accepted",
+      "proof_only_gas": 3801225,
+      "full_gas": 3801225
+    },
+    {
+      "run": 6,
+      "onchain_result": "accepted",
+      "proof_only_gas": 3801213,
+      "full_gas": 3801213
+    },
+    {
+      "run": 7,
+      "onchain_result": "accepted",
+      "proof_only_gas": 3801225,
+      "full_gas": 3801225
+    },
+    {
+      "run": 8,
+      "onchain_result": "accepted",
+      "proof_only_gas": 3801225,
+      "full_gas": 3801225
+    },
+    {
+      "run": 9,
+      "onchain_result": "accepted",
+      "proof_only_gas": 3801237,
+      "full_gas": 3801237
+    },
+    {
+      "run": 10,
+      "onchain_result": "accepted",
+      "proof_only_gas": 3801225,
+      "full_gas": 3801225
+    }
+  ]
+}

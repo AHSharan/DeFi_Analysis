@@ -1,0 +1,42 @@
+{
+  "config": "aave_health_open_7_groth16",
+  "contracts": {
+    "verifier": {
+      "deploy_gas": 756893,
+      "bytecode_bytes": 3258,
+      "mainnet": "deployable"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "onchain_result": "accepted",
+      "proof_only_gas": 352553,
+      "full_gas": 352553
+    },
+    {
+      "run": 2,
+      "onchain_result": "accepted",
+      "proof_only_gas": 352577,
+      "full_gas": 352577
+    },
+    {
+      "run": 3,
+      "onchain_result": "accepted",
+      "proof_only_gas": 352601,
+      "full_gas": 352601
+    },
+    {
+      "run": 4,
+      "onchain_result": "accepted",
+      "proof_only_gas": 352589,
+      "full_gas": 352589
+    },
+    {
+      "run": 5,
+      "onchain_result": "accepted",
+      "proof_only_gas": 352601,
+      "full_gas": 352601
+    }
+  ]
+}

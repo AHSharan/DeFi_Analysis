@@ -41,6 +41,7 @@ __pycache__/
 
 # Logs
 *.log
+!results/**/*.log
 !benchmarks/*.log
 
 # Env / secrets

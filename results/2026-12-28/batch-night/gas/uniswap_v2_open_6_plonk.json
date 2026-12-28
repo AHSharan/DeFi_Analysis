@@ -1,0 +1,42 @@
+{
+  "config": "uniswap_v2_open_6_plonk",
+  "contracts": {
+    "verifier": {
+      "deploy_gas": 1818277,
+      "bytecode_bytes": 8176,
+      "mainnet": "deployable"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "onchain_result": "accepted",
+      "proof_only_gas": 309439,
+      "full_gas": 309439
+    },
+    {
+      "run": 2,
+      "onchain_result": "accepted",
+      "proof_only_gas": 308303,
+      "full_gas": 308303
+    },
+    {
+      "run": 3,
+      "onchain_result": "accepted",
+      "proof_only_gas": 308669,
+      "full_gas": 308669
+    },
+    {
+      "run": 4,
+      "onchain_result": "accepted",
+      "proof_only_gas": 308975,
+      "full_gas": 308975
+    },
+    {
+      "run": 5,
+      "onchain_result": "accepted",
+      "proof_only_gas": 308253,
+      "full_gas": 308253
+    }
+  ]
+}

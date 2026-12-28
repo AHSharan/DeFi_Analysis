@@ -69,3 +69,21 @@ Estimated time per block (rough): block 1 85 min, block 2 6 min, block 3 6 min, 
 block 6 133 min. Total about 5.7 h.
 
 The time limit of the run is 7.5 h, so that Phases 2 and 3 together stay under 8 h.
+
+## Phase 3: long run (started 00:40)
+- 96 configurations, seed `night-2026-12-28`, commit 1bf7263, time limit 08:10. Output: `batch-night/`.
+- At 00:35 macOS was indexing files (Spotlight) and then ran photo analysis and malware scans. The start waited
+  until the Mac was more than 95 % idle. Such jobs can come back during the night and were not stopped, because
+  they belong to the system. `batch-night/system_load.log` notes the busiest processes once a minute.
+- 01:41 check: block 1, 29 of 40 configurations, no failures, AC power, 51 GB free. Since 00:47 macOS photo
+  analysis (`mediaanalysisd`) has used about one of the ten CPU cores most of the time. The reference proof went
+  from 48.1 ms (00:40) to 53.5 ms (01:10) and 52.9 ms (01:40). Gas is not affected; proving times may be. It is a
+  system process, so it was not stopped.
+- 05:07: finished. 96/96 configurations, 1,700 proofs, all accepted on-chain, no failures, no cuts, 40 GB free.
+
+## Phase 4: results (05:08 to 05:20)
+- Tables and graphs: `batch-night/report/`. `check_report.js`: 5,849 values compared with the raw files, 0 wrong.
+- `batchTest.js` on the proofs of this run: 8/8.
+- The photo analysis slowed block 1. Example: Aave Groth16 OPEN at N = 1 took 56.0 ms there and 45 to 46 ms in block 3.
+  Splitting the runs inside a configuration does not show it well, because a disturbed configuration was usually
+  disturbed from start to end. Block 1 was not repeated, because the plan did not ask for it.

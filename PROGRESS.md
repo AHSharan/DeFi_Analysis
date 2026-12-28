@@ -5,22 +5,21 @@ Branch `paper-prep`. Night run of 2026-12-28, log: `results/2026-12-28/NIGHT_LOG
 
 ## Done
 - Phase 0: all GitHub branches compared; nothing needed from them.
-- Phase 1: HYBRID (Groth16) and FFLONK (OPEN) work. 8/8 tests: 3 proofs each at N = 1 and 4, forgeries rejected.
-- Quick run of 2026-12-27 (Groth16 and PLONK, N = 1 and 4): `results/2026-12-27/batch-quick/summary.json`.
-
-- HYBRID values (alpha, beta, gamma) equal the output of the authors' own generator at 10 lengths.
-- New runner written (blocks 1 to 6, time budget, reference proof every 30 minutes). Syntax-checked only so far.
+- Phase 1: HYBRID (Groth16) and FFLONK (OPEN) work; forgeries rejected.
+- Phase 2: all tests pass. HASHED PLONK at N = 256 and FFLONK at N = 16 fit in 16 GB. Nothing excluded.
 
 ## Running now
-- Phase 2: one HASHED PLONK proof at N = 256 per circuit, to see if it fits in 16 GB.
+- Phase 3, since 00:40, time limit 08:10: `results/2026-12-28/batch-night/` (`run.log`, `system_load.log`).
+  Started under caffeinate, separate from the chat. If it stopped, start the same command again to resume:
+  `node scripts/batch/run.js night results/2026-12-28/batch-night`
+- Do no other work on the Mac until `finished.json` exists.
 
 ## Next
-1. Check that the FFLONK setup and proof fit in memory at N = 16; if not, leave that size out.
-2. Short trial of the new runner (`quick`), re-run all tests, commit.
-3. Phase 3: `scripts/batch/run.js night` in the background under caffeinate. Must stop by 09:50.
-   Leave out HASHED PLONK at N = 256 if the probe fails.
-4. Phase 4: tables, graphs, SUMMARY.md, zip. `summarize.js` must be adapted to the new runner first.
-5. Phase 5: tidy, push `paper-prep`, open a pull request (no merge).
+1. Phase 4: `python3 scripts/batch/report.py <dir>`, then `node scripts/batch/check_report.js <dir>`.
+   Fix first: the gas axis in `report.py` starts far too low (log scale on shared axes).
+   Then SUMMARY.md and the zip (no keys, ptau files or node_modules).
+2. Phase 5: old results to `old_results_do_not_use/`, tidy (R1CS and bytecode must stay identical), README,
+   checks before the push, push `paper-prep`, open a pull request to `main` (no merge).
 
 ## Open
 - HYBRID follows the authors' reference code. The paper's PDF could not be downloaded, so the authors must

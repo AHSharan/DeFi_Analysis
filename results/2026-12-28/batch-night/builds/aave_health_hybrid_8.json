@@ -1,0 +1,52 @@
+{
+  "circuit": "aave_health_hybrid_8",
+  "source": "circuits/batch/aave_health_hybrid_8.circom",
+  "environment": {
+    "recorded_at": "2026-12-27T22:38:10.787Z",
+    "git_commit": "1bf726395640e9b2b015b9b4ac200788e529cd6c",
+    "macos": "27.3",
+    "node": "20.20.2",
+    "circom": "2.2.3",
+    "circom_flag": "--O1",
+    "snarkjs": "0.7.6",
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "hardhat": "2.28.6",
+    "hardfork": "osaka",
+    "solc": {
+      "version": "0.8.20",
+      "optimizer": true,
+      "runs": 200,
+      "evmVersion": "paris"
+    },
+    "gas_includes_21000_base": true,
+    "machine": {
+      "model": "Mac16,12",
+      "cpu": "Apple M4",
+      "cores": 10,
+      "ram_bytes": 17179869184,
+      "os": "Darwin 27.3.0 arm64"
+    }
+  },
+  "constraints": {
+    "compile_ms": 1017.295334,
+    "nonlinear": 6695,
+    "linear": 5817,
+    "r1cs": 12512,
+    "wires": 12466,
+    "labels": 18679,
+    "public_inputs": 3
+  },
+  "ptau": {
+    "file": "powersOfTau28_hez_final_20.ptau",
+    "blake2b": "89a66eb5590a1c94e3f1ee0e72acf49b1669e050bb5f93c73b066b564dca4e0c7556a52b323178269d64af325d8fdddb33da3a27c34409b821de82aa2bf1a27b"
+  },
+  "setup": {
+    "groth16": {
+      "setup_ms": 5842.023584,
+      "of_which_contribution_ms": 1065.7414589999998,
+      "peak_rss_bytes": 327614464,
+      "zkey_bytes": 5774396
+    }
+  }
+}
