@@ -5,7 +5,8 @@ Benchmarks for a preprint. Circuits: Uniswap V2 swap and Aave health factor, sin
 ## Rules
 - Never invent a number. Every number comes from a raw file made by a script here.
 - Never overwrite or delete old results. New ones go to `results/<date>/`.
-- `benchmarks/` holds old results from circuits with a soundness bug. Do not cite them.
+- `old_results_do_not_use/` holds results from circuits with a soundness bug. Do not cite them.
+- `archive/` holds unused files. Nothing may depend on it.
 - Work on `paper-prep`. Never change or merge into `main`, never force-push.
 
 ## Tools
@@ -14,11 +15,10 @@ Benchmarks for a preprint. Circuits: Uniswap V2 swap and Aave health factor, sin
 - Powers of Tau: BN254 `powersOfTau28_hez_final_XX.ptau`, downloaded and hash-checked by `scripts/lib/ptau.js`.
 
 ## Commands
-- Single circuits: `./run_v2_benchmark.sh`, `./run_aave_benchmark.sh`, `./run_sweep_benchmark.sh`, `./run_validation.sh`
 - Batches: `node scripts/batch/run.js <quick|new_methods|night> <out-dir> [--seed S] [--exclude a,b] [--hours H]`;
   the same folder resumes.
-- Tests: `scripts/soundness_tests.js`, `scripts/negative_tests.js`, `scripts/batch/negative_tests.js`,
-  `hardhat test test/newMethodsTest.js`, `BATCH_DIR=<out-dir> hardhat test test/batchTest.js`
+- Report: `python3 scripts/batch/report.py <out-dir>`, then `node scripts/batch/check_report.js <out-dir>`
+- Tests: `./run_tests.sh [batch-dir]`; without a folder it makes a `quick` run first.
 
 ## Conventions
 - Public-input modes: OPEN (all public), HASHED (one Poseidon digest), HYBRID (alpha, beta, gamma; Groth16 only).

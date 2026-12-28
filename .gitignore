@@ -25,8 +25,8 @@ witness.wtns
 # Auto-generated Solidity verifiers (regenerate from zkey)
 contracts/*Verifier.sol
 
-# Benchmark output (benchmarks/*.json, *.csv, *.log) is committed:
-# it is the source data for the paper's tables and figures.
+# Results are committed, including their logs: they are the source of every
+# number in the paper.
 
 # Editor / OS
 .DS_Store
@@ -42,7 +42,7 @@ __pycache__/
 # Logs
 *.log
 !results/**/*.log
-!benchmarks/*.log
+!old_results_do_not_use/**/*.log
 
 # Env / secrets
 .env

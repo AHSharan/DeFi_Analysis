@@ -1,156 +1,125 @@
-# DeFi_Analysis — ZKP Benchmarking for DeFi Primitives
+# Cheapest way to batch DeFi checks with zero-knowledge proofs
 
-Benchmark Groth16 vs PLONK across four DeFi primitives:
+> **Preliminary results, under review by the authors.**
 
-| # | Primitive               | Status      | File                               |
-|---|-------------------------|-------------|------------------------------------|
-| 1 | Uniswap V2 swap         | implemented | `circuits/uniswap_v2.circom`       |
-| 2 | Aave health factor      | implemented | `circuits/aave_health.circom`      |
-| 3 | Curve StableSwap (1 it) | implemented | `circuits/curve_stableswap.circom` |
-| 4 | Uniswap V3 tick math    | **stub**    | `circuits/uniswap_v3_tick.circom`  |
+**Question:** what is the cheapest way to batch DeFi checks on Ethereum, in gas and in proving time?
 
-The pipeline is fully wired for **Uniswap V2 end-to-end**: compile → trusted setup (Groth16 + PLONK) → witness → prove → verify off-chain → verify on-chain via Hardhat with gas measurement.
+One proof covers N operations. Two checks are measured:
 
-The other three circuits are written/stubbed and will work the moment you run their `compute_inputs` + `build` + `benchmark` commands (V3 will still need its body filled in — see the comment block at the top of that file).
+- **Uniswap V2 swap:** the output amount follows from the private input amount and pool reserves, with the 0.3 % fee.
+- **Aave health factor:** the health factor follows from private collateral, debt and liquidation threshold.
 
----
+## Methods
 
-## Quick start
+| Method | Public inputs of the proof | What the contract does |
+|---|---|---|
+| Groth16, PLONK, FFLONK **OPEN** | every output value | verifies the proof |
+| Groth16, PLONK **HASHED** | one Poseidon digest of all values | recomputes the digest from calldata, then verifies |
+| Groth16 **HYBRID** | alpha, beta, gamma | computes alpha (SHA-256) and gamma (a polynomial) from calldata, then verifies |
+
+HYBRID follows the reference code of Khovratovich, Vladimirov and Wagner, *ePrint 2025/1500*
+([two-worlds-ref](https://github.com/khovratovich/two-worlds-ref), commit 8bb7317, MIT). **It has not yet been compared with
+Construction 2 in the paper itself.**
+
+In every mode the contract ends up with the same public values, so the gas figures are comparable.
+
+## Main results
+
+Gas per operation / proving time per operation in ms. Medians of 30 runs (N = 1 to 16) or 10 runs (FFLONK, N = 64, N = 256).
+Gas is `gasUsed` of a mined transaction, with the 21,000 base cost and all on-chain hashing.
+`*` = cannot be used on mainnet as it is (contract above 24,576 bytes, or transaction above 2^24 gas). `-` = not measured.
+
+**Uniswap V2 swap**
+
+| Method | N = 1 | N = 4 | N = 8 | N = 16 | N = 64 | N = 256 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Groth16 OPEN | 221,509 / 46 | 65,897 / 33 | 39,969 / 31 | 27,003 / 29 | 17,278 / 25 | 14,849* / 23 |
+| PLONK OPEN | 295,488 / 1,242 | 75,738 / 1,124 | 39,183 / 1,190 | 20,822 / 1,325 | 7,076* / 2,067 | - |
+| Groth16 HASHED | 267,580 / 58 | 101,612 / 49 | 73,952 / 40 | 60,119 / 46 | 49,744 / 33 | 47,153 / 30 |
+| PLONK HASHED | 347,450 / 1,217 | 121,528 / 1,088 | 83,963 / 1,128 | 65,091 / 1,086 | 50,990 / 1,010 | 47,465 / 1,010 |
+| FFLONK OPEN | 218,535 / 1,651 | 56,381 / 1,578 | 29,350 / 1,604 | 15,825 / 1,710 | - | - |
+| Groth16 HYBRID | 234,168 / 88 | 59,512 / 41 | 30,408 / 34 | 15,853 / 35 | 4,939 / 27 | - |
+
+**Aave health factor**
+
+| Method | N = 1 | N = 4 | N = 8 | N = 16 | N = 64 | N = 256 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Groth16 OPEN | 228,173 / 56 | 72,592 / 32 | 46,667 / 35 | 33,704 / 27 | 23,981 / 25 | 21,550* / 22 |
+| PLONK OPEN | 296,835 / 604 | 76,644 / 590 | 40,030 / 620 | 21,750 / 707 | 8,004* / 1,254 | - |
+| Groth16 HASHED | 292,650 / 59 | 126,674 / 42 | 99,016 / 40 | 85,186 / 39 | 74,814 / 30 | 72,220* / 28 |
+| PLONK HASHED | 372,404 / 1,208 | 146,552 / 1,141 | 108,941 / 1,119 | 90,188 / 1,082 | 76,063 / 1,005 | 72,532* / 1,007 |
+| FFLONK OPEN | 219,306 / 869 | 57,199 / 816 | 30,178 / 843 | 16,652* / 915 | - | - |
+| Groth16 HYBRID | 234,501 / 96 | 59,840 / 40 | 30,738 / 38 | 16,187 / 40 | 5,275 / 28 | - |
+
+- **Large batches:** Groth16 HYBRID is the cheapest in gas at N = 64, and almost as fast to prove as Groth16 OPEN.
+- **Small batches:** FFLONK OPEN is the cheapest in gas for V2 up to N = 16 and for Aave up to N = 8. HYBRID costs only 0.2 to
+  7.2 % more there and proves 9 to 49 times faster.
+- **PLONK against Groth16, OPEN:** PLONK becomes cheaper in gas at **N = 8 for V2** and **N = 5 for Aave**. At N = 5 the ranges
+  of the Aave runs overlap; from N = 6 the difference is clear.
+
+![Gas per operation](results/2026-12-28/batch-night/report/gas_per_operation.png)
+![Proving time per operation](results/2026-12-28/batch-night/report/prove_time_per_operation.png)
+
+More: [summary](results/2026-12-28/SUMMARY.md), [all tables with IQR and run counts](results/2026-12-28/batch-night/report/tables.md),
+[log of the run](results/2026-12-28/NIGHT_LOG.md).
+
+## The bug and its fix
+
+Up to December 2026 the circuits had a soundness bug. The integer division (`SafeDiv` in `circuits/util.circom`) did not
+limit the range of the remainder. A "negative" remainder passed the check, so a prover could prove a quotient that is far
+too large, for example a wrong swap output.
+
+The fix range-checks the remainder and all private inputs. `scripts/soundness_tests.js` shows that the old constraints
+accept a forged quotient and the new ones reject it.
+
+**All older numbers come from the faulty circuits.** They are in `old_results_do_not_use/` and must not be cited.
+
+## Reproduce
+
+Needs npm, bash, Rust and Python with matplotlib, about 30 GB of free disk space and 16 GB of RAM.
 
 ```bash
-npm ci                          # exact tool versions, including Node 20.20.2
-./run_v2_benchmark.sh           # inputs, build, 30 timed runs + 1 warmup
-./run_aave_benchmark.sh
-./run_sweep_benchmark.sh        # five input types per circuit
-./run_validation.sh             # soundness, negative, test-vector and on-chain checks
-python main.py                  # figures and tables from the newest results/<date>
-```
-
-Batches (`circuits/batch/`, N = 1 to 256, OPEN and HASHED public inputs):
-
-```bash
-node scripts/batch/run.js quick results/<date>/batch-quick   # N = 1 and 4, 3 runs
-node scripts/batch/negative_tests.js                         # one wrong operation per batch
-BATCH_DIR="$PWD/results/<date>/batch-quick" npx hardhat test test/batchTest.js
-```
-
-Put `node_modules/.bin` first on `PATH` for these commands, so that the pinned Node is used.
-Running `run.js` again with the same folder resumes it.
-
-Everything is written to `results/<date>/`. Existing files are never overwritten: a repeated
-name gets `-2`, `-3`, and so on. Files in `benchmarks/` are the old runs, made **before** the
-`SafeDiv` soundness fix, and are kept only for reference.
-
-Every result file records the tool versions, the circom optimisation flag (`--O1`), the
-Hardhat hardfork (`osaka`), and whether gas includes the 21,000 base cost (it does: gas is
-`gasUsed` from a real transaction receipt). Proof sizes are the bytes sent on-chain
-(Groth16 256, PLONK 768), not the length of the JSON file.
-
----
-
-## One-time install
-
-You need:
-
-- **npm** (Node 20.20.2 itself is installed into `node_modules` by `npm ci`)
-- **Rust + cargo** (to build the circom compiler from source)
-- **Git Bash** or **WSL** (the `.sh` scripts use bash; PowerShell/cmd won't run them)
-
-### Install circom
-
-```bash
-# Anywhere outside the project:
+# circom 2.2.3, once, outside this repository
 git clone --branch v2.2.3 https://github.com/iden3/circom.git
-cd circom
-cargo build --release
-cargo install --path circom
-circom --version          # must print: circom compiler 2.2.3
+cargo install --path circom/circom
+
+# in this repository
+npm ci                                       # exact versions, including Node 20.20.2
+export PATH="$PWD/node_modules/.bin:$PATH"   # use the pinned Node
+./run_tests.sh                               # all tests, a few minutes
 ```
 
-### Install Node dependencies
-
-From inside this repo:
+The full benchmark took 4.5 hours on a MacBook Air M4:
 
 ```bash
-npm ci
+OUT=results/<date>/batch-night
+node scripts/batch/run.js night $OUT         # run it again with the same folder to resume
+python3 scripts/batch/report.py $OUT         # tables and graphs
+node scripts/batch/check_report.js $OUT      # compares every number with the raw files
 ```
 
-This installs the exact versions in `package-lock.json`.
+`run.js quick` does N = 1 and 4 with 3 runs. The Powers of Tau file (1.2 GB) is downloaded and hash-checked automatically.
+Results are never overwritten. Setups and proofs are randomised, so gas differs slightly from run to run.
 
-### Powers of Tau
+Versions: circom 2.2.3 (`--O1`), snarkjs 0.7.6, BN254, solc 0.8.20 (optimiser on, 200 runs), Hardhat 2.28.6 (`osaka` rules).
 
-Nothing to do: `scripts/build.js` downloads the file it needs from `circom.info` into
-`build/ptau/` and checks its blake2b hash on every use.
+## Folders
 
-The files must be the BN254 ones (`bn128` in snarkjs), named
-`powersOfTau28_hez_final_XX.ptau`. The snarkjs README now lists BLS12-381 files
-(`pot28_bls12381_...`) first; those are for a different curve and do not work here.
+| Folder | Content |
+|---|---|
+| `circuits/` | the two circuits; `batch/` has the batched versions, `test/` the old faulty division for the tests |
+| `contracts/` | the HASHED and HYBRID contracts (the verifiers are generated) |
+| `scripts/`, `test/` | build, benchmark, report and tests |
+| `inputs/` | the five input types: small, medium, large, boundary, worst case |
+| `results/<date>/` | raw results, tables and graphs |
+| `archive/` | unused files, kept for reference |
+| `old_results_do_not_use/` | results from the faulty circuits |
 
----
+## Limits
 
-## Project layout
-
-```
-DeFi_Analysis/
-├── circuits/                        # .circom source files
-│   ├── util.circom                  # Num2Bits, LessThan, SafeDiv, MulDiv
-│   ├── uniswap_v2.circom            # ✅ implemented
-│   ├── aave_health.circom           # ✅ implemented
-│   ├── curve_stableswap.circom      # ✅ implemented (single Newton step)
-│   └── uniswap_v3_tick.circom       # 🚧 stub — see file header
-├── scripts/
-│   ├── build.js                     # compile, both setups, Solidity verifiers
-│   ├── benchmark.js                 # timed runs of one circuit, both proof systems
-│   ├── compute_inputs*.js           # inputs, commitments and expected outputs
-│   ├── soundness_tests.js           # forged divisions, out-of-range inputs
-│   ├── negative_tests.js            # corrupted inputs
-│   ├── verify_test_vectors.js       # independent check of expected outputs
-│   └── lib/                         # versions, statistics, ptau, result files
-├── inputs/                          # Generated by compute_inputs*.js
-├── build/                           # Compiled outputs (gitignored)
-├── contracts/                       # Auto-generated Solidity verifiers (gitignored)
-├── test/gasTest.js                  # On-chain verification and gas (Hardhat)
-├── results/<date>/                  # New results
-├── benchmarks/                      # Old results, before the soundness fix
-├── hardhat.config.js
-├── package.json
-└── README.md
-```
-
----
-
-## What numbers go into the paper
-
-Run `python main.py`. It builds every table and figure from `results/<date>/`:
-
-| Metric                              | Source file                                     |
-|-------------------------------------|-------------------------------------------------|
-| Constraints, setup time and memory  | `<circuit>_build.json`                          |
-| Witness, prove, verify, proof size  | `<circuit>_results.json` (n, median, IQR, mean, SD) |
-| Verify gas, deploy gas, code size   | `gas.json`                                      |
-
-Constraint counts and proof sizes are the same on every machine. Gas is not: it is fixed for one
-proof on one deployed verifier, but shifts slightly between proofs and setups, because both are
-randomised and calldata is priced by its zero bytes.
-
----
-
-## Troubleshooting
-
-**"Non quadratic constraints are not allowed!"**
-You wrote `out <== a * b * c;`. Split into two: `signal t; t <== a*b; out <== t*c;`.
-
-**"Constraint is not satisfied" during witness generation**
-Your input JSON's `commitment` or `amountOut` doesn't match. Re-run `node scripts/compute_inputs.js <circuit>`.
-
-**"Scalar size does not match" during setup**
-The ptau is too small for the circuit. `scripts/lib/ptau.js` lists the available sizes.
-
-**snarkjs PLONK is 10–16× slower than Groth16**
-That's a known JS/WASM toolchain artifact, not a property of PLONK itself. If time permits, also benchmark with [gnark](https://github.com/Consensys/gnark) (Go, native) — the toolchain comparison is itself a paper finding.
-
----
-
-## License
-
-MIT
+- One machine (Apple M4, 16 GB) and one prover (snarkjs). Other provers would give other proving times.
+- macOS photo analysis ran during part of the N = 1 to 16 measurements. Proving times there may be up to about 20 % too high.
+  Gas is not affected.
+- PLONK OPEN at N = 256 is not feasible with snarkjs on 16 GB. HYBRID was measured up to N = 64, FFLONK up to N = 16.
+- The trusted setups are for benchmarking only. Neither the circuits nor the contracts have been audited. Do not use them in
+  production.

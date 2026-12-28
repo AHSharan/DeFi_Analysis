@@ -2,16 +2,13 @@
   "name": "defi-analysis",
   "version": "0.1.0",
   "private": true,
-  "description": "ZKP DeFi Benchmarking \u2014 Groth16 vs PLONK across Uniswap V2, Uniswap V3 tick math, Curve StableSwap, and Aave health factor.",
+  "description": "Groth16, PLONK and FFLONK for batched DeFi checks (Uniswap V2 swap, Aave health factor) on Ethereum.",
   "author": "AHSharan",
   "license": "MIT",
   "scripts": {
-    "build:v2": "node scripts/build.js uniswap_v2",
-    "build:aave": "node scripts/build.js aave_health",
-    "bench:v2": "node scripts/benchmark.js uniswap_v2",
-    "bench:aave": "node scripts/benchmark.js aave_health",
-    "gas": "hardhat test test/gasTest.js",
-    "test:soundness": "node scripts/soundness_tests.js && node scripts/negative_tests.js"
+    "test": "./run_tests.sh",
+    "bench:quick": "node scripts/batch/run.js quick",
+    "bench:night": "node scripts/batch/run.js night"
   },
   "dependencies": {
     "circomlib": "2.0.5",
