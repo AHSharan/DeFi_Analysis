@@ -1,26 +1,22 @@
 # Progress
 
 Paper question: what is the cheapest way to batch DeFi checks on Ethereum, in gas and in proving time?
-Branch `paper-prep`. Night run of 2026-12-28, log: `results/2026-12-28/NIGHT_LOG.md`.
+Branch `paper-prep`. Status: preliminary, under review by the authors.
 
-## Done
-- Phase 0: all GitHub branches compared; nothing needed from them.
-- Phase 1: HYBRID (Groth16) and FFLONK (OPEN) work; forgeries rejected.
-- Phase 2: all tests pass. HASHED PLONK at N = 256 and FFLONK at N = 16 fit in 16 GB. Nothing excluded.
+## Done (night of 2026-12-28)
+- Methods: Groth16, PLONK, FFLONK (OPEN), Groth16 and PLONK (HASHED), Groth16 (HYBRID).
+- Full benchmark: 96 configurations, 1,700 proofs, all accepted on-chain. Results: `results/2026-12-28/SUMMARY.md`.
+- Repository tidied: circuits and bytecode unchanged, all tests pass in a fresh clone.
+- `paper-prep` is pushed and a pull request to `main` is open (not merged; the authors decide).
 
-## Running now
-- Phase 3, since 00:40, time limit 08:10: `results/2026-12-28/batch-night/` (`run.log`, `system_load.log`).
-  Started under caffeinate, separate from the chat. If it stopped, start the same command again to resume:
-  `node scripts/batch/run.js night results/2026-12-28/batch-night`
-- Do no other work on the Mac until `finished.json` exists.
+## Main findings
+- HYBRID is the cheapest in gas at N = 64 (4,939 gas per swap, 5,275 per health check).
+- FFLONK is the cheapest at small N, but proves 9 to 49 times slower than HYBRID.
+- OPEN mode: PLONK is cheaper than Groth16 from N = 8 (V2) and N = 5 (Aave, close; clear from N = 6).
 
-## Next
-1. Phase 4: `python3 scripts/batch/report.py <dir>`, then `node scripts/batch/check_report.js <dir>`.
-   Fix first: the gas axis in `report.py` starts far too low (log scale on shared axes).
-   Then SUMMARY.md and the zip (no keys, ptau files or node_modules).
-2. Phase 5: old results to `old_results_do_not_use/`, tidy (R1CS and bytecode must stay identical), README,
-   checks before the push, push `paper-prep`, open a pull request to `main` (no merge).
-
-## Open
-- HYBRID follows the authors' reference code. The paper's PDF could not be downloaded, so the authors must
-  compare it with Construction 2 of ePrint 2025/1500 themselves.
+## Next, for the authors
+1. Compare the HYBRID circuits and contract with Construction 2 of ePrint 2025/1500. Only the reference code was
+   used, because the PDF could not be downloaded automatically.
+2. Review the pull request.
+3. Optional: repeat block 1 on a quiet Mac. Photo analysis slowed proving times at N = 1 to 16 by up to about 20 %.
+4. Decide which old branches to remove (`v2-benchmarking`, `windows-benchmarks-v2`).

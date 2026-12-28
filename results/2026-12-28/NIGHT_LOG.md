@@ -90,3 +90,12 @@ The time limit of the run is 7.5 h, so that Phases 2 and 3 together stay under 8
 
 - Zip of everything except keys, ptau files and node_modules: `DeFi_batch_results_2026-12-28.zip`, next to the
   repository folder.
+
+## Phase 5: repository (from 05:09)
+- `main` had not changed (eb034bc), so there was nothing to merge.
+- Old results, tables and figures moved to `old_results_do_not_use/`, unused files to `archive/`. Nothing was deleted.
+- After tidying: 46 R1CS files identical, bytecode of 82 contracts identical apart from metadata.
+- `run_tests.sh` in a fresh clone: all tests passed (soundness 18/18, negative 12/12, vectors 15/15, batch negative
+  64/64, HYBRID and FFLONK 8/8, batch rejection 8/8). The first try failed because the script was not executable; fixed.
+- The work stood still from about 05:10 to 07:09, probably at a permission prompt. The benchmark was already finished.
+- Six untracked console logs in `benchmarks/` were not created by this work. They were neither moved nor committed.
