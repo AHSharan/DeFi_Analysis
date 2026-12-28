@@ -16,6 +16,10 @@ const BUILD = path.join(ROOT, "build");
 const CONTRACTS = path.join(ROOT, "contracts");
 const SYSTEM_LABEL = { groth16: "Groth16", plonk: "Plonk", fflonk: "Fflonk" };
 
+// The FFLONK setup needs 9 curve points per row of its domain.  These two have
+// a domain of 2^18, for which the 2^20 file is too small.
+const PTAU_POWER = { uniswap_v2_hybrid_64_fflonk: 21, aave_health_hybrid_64_fflonk: 21 };
+
 const zkeyPath = (name, system) => path.join(BUILD, `${name}_${system}_final.zkey`);
 const vkeyPath = (name, system) => path.join(BUILD, `${name}_${system}_vkey.json`);
 const verifierName = (name, system) => `${name}_${SYSTEM_LABEL[system]}Verifier`;
@@ -60,13 +64,15 @@ async function exportVerifier(name, system) {
 async function build(name, source = `circuits/${name}.circom`, systems = ["groth16", "plonk"]) {
     const env = environment();
     const constraints = compile(name, source);
-    // The same file for every circuit, so setup times are comparable.  The
-    // setup itself fails loudly if the file is too small.
+    // The same file for every circuit, so setup times are comparable (except
+    // PTAU_POWER).  The setup itself fails loudly if the file is too small.
     const ptau = await ensurePtau(20);
     const result = { circuit: name, source, environment: env, constraints,
         ptau: { file: path.basename(ptau.file), blake2b: ptau.blake2b }, setup: {} };
     for (const system of systems) {
-        result.setup[system] = setup(name, system, ptau.file);
+        const power = PTAU_POWER[`${name}_${system}`];
+        const file = power ? (await ensurePtau(power)).file : ptau.file;
+        result.setup[system] = { ...setup(name, system, file), ...(power && { ptau_file: path.basename(file) }) };
         await exportVerifier(name, system);
     }
     return result;

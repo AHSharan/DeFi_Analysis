@@ -15,14 +15,18 @@ Benchmarks for a preprint. Circuits: Uniswap V2 swap and Aave health factor, sin
 - Powers of Tau: BN254 `powersOfTau28_hez_final_XX.ptau`, downloaded and hash-checked by `scripts/lib/ptau.js`.
 
 ## Commands
-- Batches: `node scripts/batch/run.js <quick|new_methods|night> <out-dir> [--seed S] [--exclude a,b] [--hours H]`;
+- Batches: `node scripts/batch/run.js <quick|new_methods|night|final> <out-dir> [--seed S] [--exclude a,b] [--hours H]`;
   the same folder resumes.
 - Report: `python3 scripts/batch/report.py <out-dir>`, then `node scripts/batch/check_report.js <out-dir>`
-- Repeated timings: `python3 scripts/batch/combine.py <main-run> <repeat-run> <new-dir>` (gas from the main run)
+- Several runs: `python3 scripts/batch/combine.py <run> <later-run>... <new-dir>` (gas from the first run that has a
+  configuration, times from the last), then `node scripts/batch/check_combined.js` with the same arguments
 - Tests: `./run_tests.sh [batch-dir]`; without a folder it makes a `quick` run first.
 
 ## Conventions
-- Public-input modes: OPEN (all public), HASHED (one Poseidon digest), HYBRID (alpha, beta, gamma; Groth16 only).
+- Public-input modes: OPEN (all public), HASHED (one Poseidon digest), HYBRID (alpha, beta, gamma; Groth16 and FFLONK).
+- `HybridBatchFflonk.sol` repeats the logic of `HybridBatch.sol`, so that the Groth16 bytecode and gas stay the same.
+  Change both together.
 - For HASHED and HYBRID, report `full_gas`. `proof_only_gas` is not the full cost.
 - Gas is `gasUsed` of a mined transaction, 21,000 base included. Proof size is bytes on-chain.
 - Never run anything else on the machine during timed runs.
+- 2026-12-28 results: gas from `batch-night`; proving times at N = 1, 4, 8, 16 (except FFLONK) from `batch-block1-repeat`.

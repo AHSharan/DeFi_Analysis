@@ -8,14 +8,14 @@ const { PUBLIC_VALUES, buildName } = require("./config");
 const { publicValues } = require("./inputs");
 
 // Deploys the verifier and the contract that handles compressed public inputs:
-// HashedBatch (with a Poseidon contract) or HybridBatch.
+// HashedBatch (with a Poseidon contract), HybridBatch or HybridBatchFflonk.
 async function deployBlock(block) {
     const verifier = await deploy(verifierName(buildName(block), block.system));
     if (block.mode === "open") return { verifier };
 
     const k = PUBLIC_VALUES[block.circuit].length;
     if (block.mode === "hybrid") {
-        const hybrid = await ethers.getContractFactory("HybridBatch");
+        const hybrid = await ethers.getContractFactory(block.system === "fflonk" ? "HybridBatchFflonk" : "HybridBatch");
         return { verifier, wrapper: await finishDeploy(
             await hybrid.deploy(await verifier.contract.getAddress(), k * block.n, TX)) };
     }
@@ -32,7 +32,7 @@ async function deployBlock(block) {
 const method = (block) => (block.mode === "hybrid" ? "verify"
     : { groth16: "verifyGroth16", plonk: "verifyPlonk" }[block.system]);
 
-// Arguments of HashedBatch and HybridBatch: the proof (and beta), then every
+// Arguments of HashedBatch and the hybrid contracts: the proof (and beta), then every
 // public value in the clear.
 async function wrapperArgs(block, saved, ops) {
     const args = await solidityArgs(block.system, saved.proof, saved.publicSignals);

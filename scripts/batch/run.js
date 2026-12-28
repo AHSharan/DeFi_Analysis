@@ -1,6 +1,6 @@
 // Batch benchmark: build, timed runs, on-chain gas, block by block.
 //
-//   node scripts/batch/run.js <quick|new_methods|night> <out-dir> [options]
+//   node scripts/batch/run.js <quick|new_methods|night|final> <out-dir> [options]
 //     --seed S          seed for inputs and running order
 //     --exclude a,b     configurations to leave out
 //     --hours H         time budget, counted from the first start
@@ -107,7 +107,7 @@ async function main() {
     const { values: options, positionals: [planName, outArg] } = parseArgs({ allowPositionals: true,
         options: { seed: { type: "string" }, exclude: { type: "string" }, hours: { type: "string" } } });
     if (!PLANS[planName] || !outArg) {
-        throw new Error("usage: node scripts/batch/run.js <quick|new_methods|night> <out-dir> [--seed S] [--exclude a,b] [--hours H]");
+        throw new Error("usage: node scripts/batch/run.js <quick|new_methods|night|final> <out-dir> [--seed S] [--exclude a,b] [--hours H]");
     }
     const out = path.resolve(ROOT, outArg);
     const plan = loadPlan(planName, out, options);

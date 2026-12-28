@@ -2,8 +2,8 @@
 // They come from single trial proofs on a MacBook Air M4 (N = 4 to 64) and are
 // never reported as results.
 const ROWS = { // PLONK gates per operation
-    uniswap_v2: { open: 2221, hashed: 2994 },
-    aave_health: { open: 1610, hashed: 2632 },
+    uniswap_v2: { open: 2221, hashed: 2994, hybrid: 3452 },
+    aave_health: { open: 1610, hashed: 2632, hybrid: 2842 },
 };
 const R1CS = {
     uniswap_v2: { open: 1340, hashed: 1945, hybrid: 1870 },

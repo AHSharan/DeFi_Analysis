@@ -1,8 +1,8 @@
-// HYBRID (Groth16) and FFLONK (OPEN): three proofs at N = 1 and N = 4, all
+// HYBRID (Groth16 and FFLONK) and FFLONK (OPEN): three proofs at N = 1 and N = 4, all
 // verified on-chain, and the inputs that must be rejected.
 //
 // Build first, for <circuit> in uniswap_v2, aave_health and <n> in 1, 4:
-//   node scripts/build.js <circuit>_hybrid_<n> circuits/batch/<circuit>_hybrid_<n>.circom groth16
+//   node scripts/build.js <circuit>_hybrid_<n> circuits/batch/<circuit>_hybrid_<n>.circom groth16,fflonk
 //   node scripts/build.js <circuit>_open_<n>   circuits/batch/<circuit>_open_<n>.circom   fflonk
 // Then:  hardhat test test/newMethodsTest.js
 const { expect } = require("chai");
@@ -25,7 +25,7 @@ describe("new methods", function () {
     const results = [];
 
     for (const circuit of ["uniswap_v2", "aave_health"]) for (const n of [1, 4]) {
-        for (const [mode, system] of [["hybrid", "groth16"], ["open", "fflonk"]]) {
+        for (const [mode, system] of [["hybrid", "groth16"], ["hybrid", "fflonk"], ["open", "fflonk"]]) {
             const block = { circuit, mode, n, system, input: "generated" };
             const name = buildName(block);
 

@@ -15,11 +15,11 @@ One proof covers N operations. Two checks are measured:
 |---|---|---|
 | Groth16, PLONK, FFLONK **OPEN** | every output value | verifies the proof |
 | Groth16, PLONK **HASHED** | one Poseidon digest of all values | recomputes the digest from calldata, then verifies |
-| Groth16 **HYBRID** | alpha, beta, gamma | computes alpha (SHA-256) and gamma (a polynomial) from calldata, then verifies |
+| Groth16, FFLONK **HYBRID** | alpha, beta, gamma | computes alpha (SHA-256) and gamma (a polynomial) from calldata, then verifies |
 
 HYBRID follows the reference code of Khovratovich, Vladimirov and Wagner, *ePrint 2025/1500*
-([two-worlds-ref](https://github.com/khovratovich/two-worlds-ref), commit 8bb7317, MIT). **It has not yet been compared with
-Construction 2 in the paper itself.**
+([two-worlds-ref](https://github.com/khovratovich/two-worlds-ref), commit 8bb7317, MIT). The authors of this
+repository have compared it with Construction 2 of that paper, and it matches.
 
 In every mode the contract ends up with the same public values, so the gas figures are comparable.
 
@@ -100,7 +100,8 @@ python3 scripts/batch/report.py $OUT         # tables and graphs
 node scripts/batch/check_report.js $OUT      # compares every number with the raw files
 ```
 
-`combine.py <main-run> <repeat-run> <new-dir>` makes the main table when some timings were repeated.
+`run.js final` measures FFLONK HYBRID and the methods it is compared with. `combine.py <run> <later-run>... <new-dir>`
+makes the main table from several runs, and `check_combined.js` checks it against the raw files.
 `run.js quick` does N = 1 and 4 with 3 runs. The Powers of Tau file (1.2 GB) is downloaded and hash-checked automatically.
 Results are never overwritten. Setups and proofs are randomised, so gas differs slightly from run to run.
 
@@ -124,6 +125,9 @@ Versions: circom 2.2.3 (`--O1`), snarkjs 0.7.6, BN254, solc 0.8.20 (optimiser on
 - macOS photo analysis slowed part of the night run: proving times at N = 1, 4, 8 and 16 were up to 28 % higher than in a
   repeat the next morning. The table uses the repeat for these times. Both runs are kept. FFLONK, N = 64 and N = 256 were
   not repeated. The repeat also had a few short disturbances. Gas is not affected.
+- OPEN calls the verifier directly, while HYBRID and HASHED go through an extra contract. So their gas includes one more
+  contract call than OPEN.
+- Aave collateral and debt are limited to 64 bits, about 18.4 ETH in wei. Larger positions need a wider circuit.
 - PLONK OPEN at N = 256 is not feasible with snarkjs on 16 GB. HYBRID was measured up to N = 64, FFLONK up to N = 16.
 - The trusted setups are for benchmarking only. Neither the circuits nor the contracts have been audited. Do not use them in
   production.

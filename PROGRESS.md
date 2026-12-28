@@ -9,7 +9,8 @@ Branch `paper-prep`. Status: preliminary, under review by the authors.
 - Block 1 repeated on a quieter Mac (1,200 proofs). The main table uses its proving times; gas is from the night run.
   Both runs are kept, see `results/2026-12-28/combined/`.
 - Repository tidied: circuits and bytecode unchanged, all tests pass in a fresh clone.
-- `paper-prep` is pushed and a pull request to `main` is open (not merged; the authors decide).
+- `paper-prep` is pushed and pull request #4 to `main` is open (not merged; the authors decide).
+- No benchmark is running or planned. The results zip next to the repository is older than the repeat.
 
 ## Main findings
 - HYBRID is the cheapest in gas at N = 64 (4,939 gas per swap, 5,275 per health check).

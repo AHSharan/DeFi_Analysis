@@ -32,6 +32,7 @@ METHODS = {
     ("hashed", "plonk"): ("PLONK HASHED", "#f2a600", "D"),
     ("open", "fflonk"): ("FFLONK OPEN", "#ee7fac", "v"),
     ("hybrid", "groth16"): ("Groth16 HYBRID", "#008a17", "P"),
+    ("hybrid", "fflonk"): ("FFLONK HYBRID", "#4a3aa7", "X"),
 }
 INK, INK_2, GRID = "#0b0b0b", "#5c5c5c", "#e7e7e7"
 
@@ -190,9 +191,9 @@ def write_tables(report, rows, summary):
              "Made by `scripts/batch/report.py` from the raw files. Values are medians, with the interquartile "
              "range in brackets. Gas is `gasUsed` of a mined transaction, with the 21,000 base cost. For HASHED "
              "and HYBRID it includes all on-chain hashing. `*`: a contract is above 24,576 bytes or a transaction "
-             "is above 2^24 gas, so it cannot be used on mainnet as it is. \"Cheapest\" and \"fastest\" are among the "
-             "methods measured at that N: FFLONK was planned up to N = 16, HYBRID up to N = 64, PLONK OPEN is not "
-             "feasible at N = 256. N = 5, 6 and 7 were measured for gas only (5 proofs).", ""]
+             "is above 2^24 gas, so it cannot be used on mainnet as it is. \"Cheapest\" and \"fastest\" are only among the "
+             "methods measured at that N in this run. Sizes 5, 6 and 7, if present, were measured for gas only (5 proofs).",
+             ""]
     for circuit, title in CIRCUITS.items():
         body = [[r["n"], label(r) + ("*" if r["over_code_limit"] or r["over_tx_gas_cap"] else ""), r["runs"],
                  with_iqr(r["full_gas"]), number(r["full_gas_per_op"]), with_iqr(r["prove_ms"]),
