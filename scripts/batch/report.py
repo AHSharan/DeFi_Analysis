@@ -287,7 +287,8 @@ def plain_ticks(axis):
 
 def save(fig, report, name):
     for ext in ("png", "pdf"):
-        fig.savefig(report / f"{name}.{ext}", dpi=200, bbox_inches="tight", facecolor="white")
+        fig.savefig(report / f"{name}.{ext}", dpi=200, bbox_inches="tight", facecolor="white",
+                    metadata={"CreationDate": None} if ext == "pdf" else None)
     plt.close(fig)
 
 
