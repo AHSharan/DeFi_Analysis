@@ -1,0 +1,37 @@
+{
+  "block": "aave_health_hashed_1_plonk",
+  "contracts": {
+    "verifier": {
+      "deploy_gas": 1293528,
+      "bytecode_bytes": 5743,
+      "mainnet": "deployable"
+    },
+    "poseidon": {
+      "deploy_gas": 3569887,
+      "bytecode_bytes": 16276,
+      "mainnet": "deployable"
+    },
+    "wrapper": {
+      "deploy_gas": 421590,
+      "bytecode_bytes": 1690,
+      "mainnet": "deployable"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "proof_only_gas": 294572,
+      "full_gas": 372239
+    },
+    {
+      "run": 2,
+      "proof_only_gas": 297116,
+      "full_gas": 374783
+    },
+    {
+      "run": 3,
+      "proof_only_gas": 294364,
+      "full_gas": 372031
+    }
+  ]
+}

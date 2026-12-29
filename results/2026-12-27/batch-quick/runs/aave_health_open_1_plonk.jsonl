@@ -1,0 +1,3 @@
+{"block":"aave_health_open_1_plonk","run":1,"witness_ms":19.4965,"prove_ms":719.16725,"verify_ms":8.811541,"size_bytes":768,"peak_rss_bytes":453492736,"finished_at":"2026-12-27T18:55:57.160Z"}
+{"block":"aave_health_open_1_plonk","run":2,"witness_ms":21.522584,"prove_ms":729.740375,"verify_ms":8.497,"size_bytes":768,"peak_rss_bytes":503562240,"finished_at":"2026-12-27T18:55:57.926Z"}
+{"block":"aave_health_open_1_plonk","run":3,"witness_ms":20.619959,"prove_ms":714.493792,"verify_ms":8.78775,"size_bytes":768,"peak_rss_bytes":519356416,"finished_at":"2026-12-27T18:55:58.674Z"}

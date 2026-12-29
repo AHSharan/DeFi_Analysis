@@ -1,0 +1,72 @@
+{
+  "config": "aave_health_open_8_fflonk",
+  "contracts": {
+    "verifier": {
+      "deploy_gas": 4666579,
+      "bytecode_bytes": 21377,
+      "mainnet": "deployable"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "onchain_result": "accepted",
+      "proof_only_gas": 241412,
+      "full_gas": 241412
+    },
+    {
+      "run": 2,
+      "onchain_result": "accepted",
+      "proof_only_gas": 241436,
+      "full_gas": 241436
+    },
+    {
+      "run": 3,
+      "onchain_result": "accepted",
+      "proof_only_gas": 241448,
+      "full_gas": 241448
+    },
+    {
+      "run": 4,
+      "onchain_result": "accepted",
+      "proof_only_gas": 241424,
+      "full_gas": 241424
+    },
+    {
+      "run": 5,
+      "onchain_result": "accepted",
+      "proof_only_gas": 241436,
+      "full_gas": 241436
+    },
+    {
+      "run": 6,
+      "onchain_result": "accepted",
+      "proof_only_gas": 241412,
+      "full_gas": 241412
+    },
+    {
+      "run": 7,
+      "onchain_result": "accepted",
+      "proof_only_gas": 241388,
+      "full_gas": 241388
+    },
+    {
+      "run": 8,
+      "onchain_result": "accepted",
+      "proof_only_gas": 241424,
+      "full_gas": 241424
+    },
+    {
+      "run": 9,
+      "onchain_result": "accepted",
+      "proof_only_gas": 241436,
+      "full_gas": 241436
+    },
+    {
+      "run": 10,
+      "onchain_result": "accepted",
+      "proof_only_gas": 241436,
+      "full_gas": 241436
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "config": "aave_health_open_1_plonk",
+  "contracts": {
+    "verifier": {
+      "deploy_gas": 1381985,
+      "bytecode_bytes": 6153,
+      "mainnet": "deployable"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "onchain_result": "accepted",
+      "proof_only_gas": 295012,
+      "full_gas": 295012
+    },
+    {
+      "run": 2,
+      "onchain_result": "accepted",
+      "proof_only_gas": 297924,
+      "full_gas": 297924
+    },
+    {
+      "run": 3,
+      "onchain_result": "accepted",
+      "proof_only_gas": 297018,
+      "full_gas": 297018
+    },
+    {
+      "run": 4,
+      "onchain_result": "accepted",
+      "proof_only_gas": 294706,
+      "full_gas": 294706
+    },
+    {
+      "run": 5,
+      "onchain_result": "accepted",
+      "proof_only_gas": 296468,
+      "full_gas": 296468
+    },
+    {
+      "run": 6,
+      "onchain_result": "accepted",
+      "proof_only_gas": 297606,
+      "full_gas": 297606
+    },
+    {
+      "run": 7,
+      "onchain_result": "accepted",
+      "proof_only_gas": 295110,
+      "full_gas": 295110
+    },
+    {
+      "run": 8,
+      "onchain_result": "accepted",
+      "proof_only_gas": 297422,
+      "full_gas": 297422
+    },
+    {
+      "run": 9,
+      "onchain_result": "accepted",
+      "proof_only_gas": 297324,
+      "full_gas": 297324
+    },
+    {
+      "run": 10,
+      "onchain_result": "accepted",
+      "proof_only_gas": 296248,
+      "full_gas": 296248
+    },
+    {
+      "run": 11,
+      "onchain_result": "accepted",
+      "proof_only_gas": 296100,
+      "full_gas": 296100
+    },
+    {
+      "run": 12,
+      "onchain_result": "accepted",
+      "proof_only_gas": 295600,
+      "full_gas": 295600
+    },
+    {
+      "run": 13,
+      "onchain_result": "accepted",
+      "proof_only_gas": 297532,
+      "full_gas": 297532
+    },
+    {
+      "run": 14,
+      "onchain_result": "accepted",
+      "proof_only_gas": 298046,
+      "full_gas": 298046
+    },
+    {
+      "run": 15,
+      "onchain_result": "accepted",
+      "proof_only_gas": 297728,
+      "full_gas": 297728
+    },
+    {
+      "run": 16,
+      "onchain_result": "accepted",
+      "proof_only_gas": 296712,
+      "full_gas": 296712
+    },
+    {
+      "run": 17,
+      "onchain_result": "accepted",
+      "proof_only_gas": 296578,
+      "full_gas": 296578
+    },
+    {
+      "run": 18,
+      "onchain_result": "accepted",
+      "proof_only_gas": 298536,
+      "full_gas": 298536
+    },
+    {
+      "run": 19,
+      "onchain_result": "accepted",
+      "proof_only_gas": 296774,
+      "full_gas": 296774
+    },
+    {
+      "run": 20,
+      "onchain_result": "accepted",
+      "proof_only_gas": 298034,
+      "full_gas": 298034
+    },
+    {
+      "run": 21,
+      "onchain_result": "accepted",
+      "proof_only_gas": 297508,
+      "full_gas": 297508
+    },
+    {
+      "run": 22,
+      "onchain_result": "accepted",
+      "proof_only_gas": 296896,
+      "full_gas": 296896
+    },
+    {
+      "run": 23,
+      "onchain_result": "accepted",
+      "proof_only_gas": 296002,
+      "full_gas": 296002
+    },
+    {
+      "run": 24,
+      "onchain_result": "accepted",
+      "proof_only_gas": 296444,
+      "full_gas": 296444
+    },
+    {
+      "run": 25,
+      "onchain_result": "accepted",
+      "proof_only_gas": 298022,
+      "full_gas": 298022
+    },
+    {
+      "run": 26,
+      "onchain_result": "accepted",
+      "proof_only_gas": 296284,
+      "full_gas": 296284
+    },
+    {
+      "run": 27,
+      "onchain_result": "accepted",
+      "proof_only_gas": 295562,
+      "full_gas": 295562
+    },
+    {
+      "run": 28,
+      "onchain_result": "accepted",
+      "proof_only_gas": 295294,
+      "full_gas": 295294
+    },
+    {
+      "run": 29,
+      "onchain_result": "accepted",
+      "proof_only_gas": 297092,
+      "full_gas": 297092
+    },
+    {
+      "run": 30,
+      "onchain_result": "accepted",
+      "proof_only_gas": 297092,
+      "full_gas": 297092
+    }
+  ]
+}

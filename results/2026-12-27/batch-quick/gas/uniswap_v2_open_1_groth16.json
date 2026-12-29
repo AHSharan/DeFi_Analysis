@@ -1,0 +1,27 @@
+{
+  "block": "uniswap_v2_open_1_groth16",
+  "contracts": {
+    "verifier": {
+      "deploy_gas": 368865,
+      "bytecode_bytes": 1461,
+      "mainnet": "deployable"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "proof_only_gas": 221509,
+      "full_gas": 221509
+    },
+    {
+      "run": 2,
+      "proof_only_gas": 221521,
+      "full_gas": 221521
+    },
+    {
+      "run": 3,
+      "proof_only_gas": 221509,
+      "full_gas": 221509
+    }
+  ]
+}

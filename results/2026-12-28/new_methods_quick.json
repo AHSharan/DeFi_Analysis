@@ -1,0 +1,191 @@
+{
+  "environment": {
+    "recorded_at": "2026-12-27T21:17:13.691Z",
+    "node": "20.20.2",
+    "circom": "2.2.3",
+    "circom_flag": "--O1",
+    "snarkjs": "0.7.6",
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "hardhat": "2.28.6",
+    "hardfork": "osaka",
+    "solc": {
+      "version": "0.8.20",
+      "optimizer": true,
+      "runs": 200,
+      "evmVersion": "paris"
+    },
+    "gas_includes_21000_base": true,
+    "machine": {
+      "model": "Mac16,12",
+      "cpu": "Apple M4",
+      "cores": 10,
+      "ram_bytes": 17179869184,
+      "os": "Darwin 27.3.0 arm64"
+    }
+  },
+  "failed": [
+    "uniswap_v2_open_1 fflonk: 3 proofs accepted, forgeries rejected",
+    "uniswap_v2_open_4 fflonk: 3 proofs accepted, forgeries rejected",
+    "aave_health_open_1 fflonk: 3 proofs accepted, forgeries rejected",
+    "aave_health_open_4 fflonk: 3 proofs accepted, forgeries rejected"
+  ],
+  "results": [
+    {
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "run": 1,
+      "prove_ms": 185.842,
+      "verify_ms": 6.478334,
+      "size_bytes": 256,
+      "proof_only_gas": 228917,
+      "full_gas": 234180
+    },
+    {
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "run": 2,
+      "prove_ms": 97.594166,
+      "verify_ms": 5.647208,
+      "size_bytes": 256,
+      "proof_only_gas": 228917,
+      "full_gas": 234180
+    },
+    {
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "run": 3,
+      "prove_ms": 95.214958,
+      "verify_ms": 7.478916,
+      "size_bytes": 256,
+      "proof_only_gas": 228881,
+      "full_gas": 234144
+    },
+    {
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "run": 1,
+      "prove_ms": 162.614375,
+      "verify_ms": 9.712791,
+      "size_bytes": 256,
+      "proof_only_gas": 228917,
+      "full_gas": 238062
+    },
+    {
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "run": 2,
+      "prove_ms": 159.588542,
+      "verify_ms": 9.528375,
+      "size_bytes": 256,
+      "proof_only_gas": 228917,
+      "full_gas": 238062
+    },
+    {
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "run": 3,
+      "prove_ms": 158.608416,
+      "verify_ms": 9.049791,
+      "size_bytes": 256,
+      "proof_only_gas": 228929,
+      "full_gas": 238074
+    },
+    {
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "run": 1,
+      "prove_ms": 92.53725,
+      "verify_ms": 5.456166,
+      "size_bytes": 256,
+      "proof_only_gas": 228893,
+      "full_gas": 234477
+    },
+    {
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "run": 2,
+      "prove_ms": 91.39,
+      "verify_ms": 5.98525,
+      "size_bytes": 256,
+      "proof_only_gas": 228905,
+      "full_gas": 234489
+    },
+    {
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "run": 3,
+      "prove_ms": 91.238667,
+      "verify_ms": 5.337625,
+      "size_bytes": 256,
+      "proof_only_gas": 228917,
+      "full_gas": 234501
+    },
+    {
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "run": 1,
+      "prove_ms": 155.09525,
+      "verify_ms": 9.565542,
+      "size_bytes": 256,
+      "proof_only_gas": 228905,
+      "full_gas": 239370
+    },
+    {
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "run": 2,
+      "prove_ms": 157.019,
+      "verify_ms": 5.275,
+      "size_bytes": 256,
+      "proof_only_gas": 228905,
+      "full_gas": 239370
+    },
+    {
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "run": 3,
+      "prove_ms": 154.380417,
+      "verify_ms": 9.462834,
+      "size_bytes": 256,
+      "proof_only_gas": 228893,
+      "full_gas": 239358
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"block":"uniswap_v2_open_1_groth16","run":1,"witness_ms":20.095375,"prove_ms":65.901042,"verify_ms":6.517459,"size_bytes":256,"peak_rss_bytes":352452608,"finished_at":"2026-12-27T18:55:55.018Z"}
+{"block":"uniswap_v2_open_1_groth16","run":2,"witness_ms":20.753417,"prove_ms":66.719166,"verify_ms":7.245542,"size_bytes":256,"peak_rss_bytes":360644608,"finished_at":"2026-12-27T18:55:55.117Z"}
+{"block":"uniswap_v2_open_1_groth16","run":3,"witness_ms":19.684208,"prove_ms":64.663,"verify_ms":9.969667,"size_bytes":256,"peak_rss_bytes":366395392,"finished_at":"2026-12-27T18:55:55.216Z"}

@@ -1,0 +1,454 @@
+{
+  "total": 64,
+  "failed": 0,
+  "results": [
+    {
+      "test": "uniswap_v2: N = 1 OPEN has the original public inputs (2)",
+      "expected": "286546940595817433,732825203754525967964378044427650676414506690522755554522727642230301758751",
+      "actual": "286546940595817433,732825203754525967964378044427650676414506690522755554522727642230301758751",
+      "reason": "",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_open_4: valid batch",
+      "expected": "accepted",
+      "actual": "accepted",
+      "reason": "all constraints satisfied",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_open_4: amountOut_plus_one in operation 1 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 90 Error in template UniswapV2BatchOpen_77 line: 39 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_open_4: amountOut_plus_one in operation 2 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 90 Error in template UniswapV2BatchOpen_77 line: 39 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_open_4: amountOut_plus_one in operation 3 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 90 Error in template UniswapV2BatchOpen_77 line: 39 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_open_4: amountOut_plus_one in operation 4 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 90 Error in template UniswapV2BatchOpen_77 line: 39 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_open_4: wrong_commitment in operation 1 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_open_4: wrong_commitment in operation 2 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_open_4: wrong_commitment in operation 3 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_open_4: wrong_commitment in operation 4 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_open_4: wrong_private_amountIn in operation 1 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_open_4: wrong_private_amountIn in operation 2 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_open_4: wrong_private_amountIn in operation 3 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_open_4: wrong_private_amountIn in operation 4 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_hashed_4: valid batch",
+      "expected": "accepted",
+      "actual": "accepted",
+      "reason": "all constraints satisfied",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_hashed_4: amountOut_plus_one in operation 1 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 90 Error in template UniswapV2BatchOpen_77 line: 39 Error in template UniswapV2BatchHashed_78 lin",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_hashed_4: amountOut_plus_one in operation 2 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 90 Error in template UniswapV2BatchOpen_77 line: 39 Error in template UniswapV2BatchHashed_78 lin",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_hashed_4: amountOut_plus_one in operation 3 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 90 Error in template UniswapV2BatchOpen_77 line: 39 Error in template UniswapV2BatchHashed_78 lin",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_hashed_4: amountOut_plus_one in operation 4 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 90 Error in template UniswapV2BatchOpen_77 line: 39 Error in template UniswapV2BatchHashed_78 lin",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_hashed_4: wrong_commitment in operation 1 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 Error in template UniswapV2BatchHashed_78 lin",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_hashed_4: wrong_commitment in operation 2 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 Error in template UniswapV2BatchHashed_78 lin",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_hashed_4: wrong_commitment in operation 3 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 Error in template UniswapV2BatchHashed_78 lin",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_hashed_4: wrong_commitment in operation 4 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 Error in template UniswapV2BatchHashed_78 lin",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_hashed_4: wrong_private_amountIn in operation 1 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 Error in template UniswapV2BatchHashed_78 lin",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_hashed_4: wrong_private_amountIn in operation 2 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 Error in template UniswapV2BatchHashed_78 lin",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_hashed_4: wrong_private_amountIn in operation 3 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 Error in template UniswapV2BatchHashed_78 lin",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_hashed_4: wrong_private_amountIn in operation 4 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 Error in template UniswapV2BatchOpen_77 line: 39 Error in template UniswapV2BatchHashed_78 lin",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2_hashed_4: wrong digest",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2BatchHashed_78 line: 69 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health: N = 1 OPEN has the original public inputs (3)",
+      "expected": "10566,1,18609813238041725919102567813718178011345794596152101256562737871179078254658",
+      "actual": "10566,1,18609813238041725919102567813718178011345794596152101256562737871179078254658",
+      "reason": "",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: valid batch",
+      "expected": "accepted",
+      "actual": "accepted",
+      "reason": "all constraints satisfied",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: healthFactor_plus_one in operation 1 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 74 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: healthFactor_plus_one in operation 2 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 74 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: healthFactor_plus_one in operation 3 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 74 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: healthFactor_plus_one in operation 4 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 74 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: flipped_isHealthy in operation 1 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 82 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: flipped_isHealthy in operation 2 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 82 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: flipped_isHealthy in operation 3 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 82 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: flipped_isHealthy in operation 4 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 82 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: wrong_commitment in operation 1 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: wrong_commitment in operation 2 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: wrong_commitment in operation 3 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: wrong_commitment in operation 4 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: wrong_private_debt in operation 1 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: wrong_private_debt in operation 2 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: wrong_private_debt in operation 3 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_open_4: wrong_private_debt in operation 4 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: valid batch",
+      "expected": "accepted",
+      "actual": "accepted",
+      "reason": "all constraints satisfied",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: healthFactor_plus_one in operation 1 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 74 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: healthFactor_plus_one in operation 2 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 74 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: healthFactor_plus_one in operation 3 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 74 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: healthFactor_plus_one in operation 4 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 74 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: flipped_isHealthy in operation 1 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 82 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: flipped_isHealthy in operation 2 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 82 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: flipped_isHealthy in operation 3 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 82 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: flipped_isHealthy in operation 4 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 82 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: wrong_commitment in operation 1 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: wrong_commitment in operation 2 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: wrong_commitment in operation 3 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: wrong_commitment in operation 4 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: wrong_private_debt in operation 1 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: wrong_private_debt in operation 2 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: wrong_private_debt in operation 3 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: wrong_private_debt in operation 4 only",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 Error in template AaveHealthBatchOpen_80 line: 41 Error in template AaveHealthBatchHashed_1",
+      "passed": true
+    },
+    {
+      "test": "aave_health_hashed_4: wrong digest",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthBatchHashed_154 line: 74 ",
+      "passed": true
+    }
+  ]
+}

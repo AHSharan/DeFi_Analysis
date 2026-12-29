@@ -1,0 +1,56 @@
+{
+  "circuit": "uniswap_v2_hashed_4",
+  "source": "circuits/batch/uniswap_v2_hashed_4.circom",
+  "environment": {
+    "recorded_at": "2026-12-27T18:54:40.384Z",
+    "node": "20.20.2",
+    "circom": "2.2.3",
+    "circom_flag": "--O1",
+    "snarkjs": "0.7.6",
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "hardhat": "2.28.6",
+    "hardfork": "osaka",
+    "solc": {
+      "version": "0.8.20",
+      "optimizer": true,
+      "runs": 200,
+      "evmVersion": "paris"
+    },
+    "gas_includes_21000_base": true,
+    "machine": {
+      "model": "Mac16,12",
+      "cpu": "Apple M4",
+      "cores": 10,
+      "ram_bytes": 17179869184,
+      "os": "Darwin 27.3.0 arm64"
+    }
+  },
+  "constraints": {
+    "compile_ms": 441.130917,
+    "nonlinear": 5004,
+    "linear": 2776,
+    "r1cs": 7780,
+    "wires": 7769,
+    "labels": 10506,
+    "public_inputs": 1
+  },
+  "ptau": {
+    "file": "powersOfTau28_hez_final_16.ptau",
+    "blake2b": "6a6277a2f74e1073601b4f9fed6e1e55226917efb0f0db8a07d98ab01df1ccf43eb0e8c3159432acd4960e2f29fe84a4198501fa54c8dad9e43297453efec125"
+  },
+  "setup": {
+    "groth16": {
+      "setup_ms": 4454.892625,
+      "of_which_contribution_ms": 766.6309580000002,
+      "peak_rss_bytes": 288342016,
+      "zkey_bytes": 3578988
+    },
+    "plonk": {
+      "setup_ms": 1072.836209,
+      "plonk_constraints": 11977,
+      "peak_rss_bytes": 645300224,
+      "zkey_bytes": 25088736
+    }
+  }
+}

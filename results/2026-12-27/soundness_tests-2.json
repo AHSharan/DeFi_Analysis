@@ -1,0 +1,132 @@
+{
+  "total": 18,
+  "failed": 0,
+  "results": [
+    {
+      "test": "uniswap_v2 division: old constraints, true quotient",
+      "expected": "accepted",
+      "actual": "accepted",
+      "reason": "all constraints satisfied",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2 division: old constraints, forged quotient",
+      "expected": "accepted",
+      "actual": "accepted",
+      "reason": "all constraints satisfied",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2 division: new constraints, true quotient",
+      "expected": "accepted",
+      "actual": "accepted",
+      "reason": "all constraints satisfied",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2 division: new constraints, forged quotient",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template Num2Bits_0 line: 49 Error in template SafeDivCheck_3 line: 113 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2 division: new constraints, quotient one too small",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template SafeDivCheck_3 line: 119 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health division: old constraints, true quotient",
+      "expected": "accepted",
+      "actual": "accepted",
+      "reason": "all constraints satisfied",
+      "passed": true
+    },
+    {
+      "test": "aave_health division: old constraints, forged quotient",
+      "expected": "accepted",
+      "actual": "accepted",
+      "reason": "all constraints satisfied",
+      "passed": true
+    },
+    {
+      "test": "aave_health division: new constraints, true quotient",
+      "expected": "accepted",
+      "actual": "accepted",
+      "reason": "all constraints satisfied",
+      "passed": true
+    },
+    {
+      "test": "aave_health division: new constraints, forged quotient",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template Num2Bits_0 line: 49 Error in template SafeDivCheck_3 line: 113 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health division: new constraints, quotient one too small",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template SafeDivCheck_3 line: 119 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2: all inputs at 2^112 - 1",
+      "expected": "accepted",
+      "actual": "accepted",
+      "reason": "all constraints satisfied",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2: amountIn = 2^112",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template Num2Bits_70 line: 49 Error in template UniswapV2Swap_76 line: 56 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2: reserveIn = 2^112",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template Num2Bits_70 line: 49 Error in template UniswapV2Swap_76 line: 58 ",
+      "passed": true
+    },
+    {
+      "test": "uniswap_v2: reserveOut = 2^112",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template Num2Bits_70 line: 49 Error in template UniswapV2Swap_76 line: 60 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health: collateral and debt at 2^64 - 1, threshold 10000",
+      "expected": "accepted",
+      "actual": "accepted",
+      "reason": "all constraints satisfied",
+      "passed": true
+    },
+    {
+      "test": "aave_health: collateral = 2^64",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template Num2Bits_70 line: 49 Error in template AaveHealthFactor_79 line: 55 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health: debt = 2^64",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template Num2Bits_70 line: 49 Error in template AaveHealthFactor_79 line: 57 ",
+      "passed": true
+    },
+    {
+      "test": "aave_health: threshold = 10001",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 65 ",
+      "passed": true
+    }
+  ]
+}

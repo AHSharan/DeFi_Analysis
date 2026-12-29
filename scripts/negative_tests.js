@@ -17,16 +17,20 @@
 // All 10 cases MUST fail.  Any pass = soundness bug = the paper claim
 // is invalid.
 //
+// The uncorrupted input is checked first and must be accepted.  A missing
+// build file, or an error that is not a failed circuit assertion, makes the
+// whole run fail: it is never skipped and never counted as a rejection.
+//
 // Output:
-//   benchmarks/negative_test_results.json
-//   exit 0 if all rejected (good); exit 1 if any passed (bad).
+//   results/<date>/negative_test_results.json
+//   exit 0 if all rejected; 1 if a verdict is wrong; 2 if it could not run.
 // =====================================================================
 
 const fs      = require("fs");
 const path    = require("path");
-const snarkjs = require("snarkjs");
+const { ROOT, writeResult } = require("./lib/results");
+const { tryWitness } = require("./lib/witness");
 
-const ROOT  = path.join(__dirname, "..");
 const BUILD = path.join(ROOT, "build");
 
 const cases = [
@@ -66,79 +70,44 @@ const cases = [
 
 (async () => {
     const results = [];
-    let rejected = 0;
-    let acceptedInvalid = 0;
+    const check = async (circuit, build, name, input, wantAccepted) => {
+        const got = await tryWitness(build, input);
+        const passed = got.accepted === wantAccepted;
+        results.push({
+            circuit,
+            case: name,
+            expected: wantAccepted ? "accepted" : "rejected",
+            actual: got.accepted ? "accepted" : "rejected",
+            reason: got.reason,
+            passed,
+        });
+        console.log(`[${passed ? "OK" : "!!"}] ${circuit} / ${name}: ` +
+            `${got.accepted ? "accepted" : "rejected"} (${got.reason.slice(0, 80)})`);
+    };
 
     for (const tc of cases) {
-        const wasm = path.join(BUILD, `${tc.circuit}_js`, `${tc.circuit}.wasm`);
-        if (!fs.existsSync(wasm)) {
-            console.error(
-                `[skip] ${tc.circuit}: wasm not found at ${wasm} — ` +
-                `run ./run_${tc.circuit.split("_")[0]}_benchmark.sh first.`
-            );
-            continue;
-        }
-        const validRaw  = fs.readFileSync(path.join(ROOT, tc.valid_input), "utf8");
-        const validJson = JSON.parse(validRaw);
-
+        const build = {
+            wasm: path.join(BUILD, `${tc.circuit}_js`, `${tc.circuit}.wasm`),
+            r1cs: path.join(BUILD, `${tc.circuit}.r1cs`),
+        };
+        const valid = JSON.parse(fs.readFileSync(path.join(ROOT, tc.valid_input), "utf8"));
+        await check(tc.circuit, build, "valid_input", valid, true);
         for (const c of tc.corruptions) {
-            const corruptedInput = c.mutate(validJson);
-            const wtnsPath = path.join(BUILD, "witness_neg.wtns");
-            let didFail = false;
-            let errMsg  = "";
-
-            try {
-                await snarkjs.wtns.calculate(corruptedInput, wasm, wtnsPath);
-            } catch (e) {
-                didFail = true;
-                errMsg = (e.message || "").split("\n")[0].slice(0, 100);
-            }
-
-            const passed = didFail;
-            results.push({
-                circuit: tc.circuit,
-                corruption: c.name,
-                expected: "rejected",
-                actual: didFail ? "rejected" : "ACCEPTED-INVALID",
-                error_excerpt: errMsg,
-                passed,
-            });
-
-            if (passed) {
-                rejected++;
-                console.log(
-                    `[32m[OK][0m  ${tc.circuit} / ${c.name}: ` +
-                    `rejected (${errMsg.slice(0, 70)})`
-                );
-            } else {
-                acceptedInvalid++;
-                console.error(
-                    `[31m[!!][0m  ${tc.circuit} / ${c.name}: ` +
-                    `ACCEPTED INVALID INPUT — soundness bug!`
-                );
-            }
+            await check(tc.circuit, build, c.name, c.mutate(valid), false);
         }
     }
 
-    console.log("");
-    console.log(
-        `=== Summary: ${rejected} rejected as expected, ` +
-        `${acceptedInvalid} ACCEPTED INVALID ===`
-    );
-
-    fs.mkdirSync(path.join(ROOT, "benchmarks"), { recursive: true });
-    const reportPath = path.join(ROOT, "benchmarks", "negative_test_results.json");
-    fs.writeFileSync(reportPath, JSON.stringify({
+    const failed = results.filter((r) => !r.passed).length;
+    const file = writeResult("negative_test_results.json", {
         total: results.length,
-        rejected,
-        accepted_invalid: acceptedInvalid,
-        soundness_check_passed: acceptedInvalid === 0,
+        failed,
+        soundness_check_passed: failed === 0,
         results,
-    }, null, 2));
-    console.log(`Report: ${reportPath}`);
-
-    setTimeout(() => process.exit(acceptedInvalid > 0 ? 1 : 0), 100);
+    });
+    console.log(`\n${results.length - failed}/${results.length} as expected. ` +
+        `Report: ${path.relative(ROOT, file)}`);
+    process.exit(failed ? 1 : 0);
 })().catch((err) => {
-    console.error("negative_tests crashed:", err);
+    console.error("negative tests could not run:", err);
     process.exit(2);
 });

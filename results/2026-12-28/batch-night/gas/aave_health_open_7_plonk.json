@@ -1,0 +1,42 @@
+{
+  "config": "aave_health_open_7_plonk",
+  "contracts": {
+    "verifier": {
+      "deploy_gas": 2229740,
+      "bytecode_bytes": 10084,
+      "mainnet": "deployable"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "onchain_result": "accepted",
+      "proof_only_gas": 319160,
+      "full_gas": 319160
+    },
+    {
+      "run": 2,
+      "onchain_result": "accepted",
+      "proof_only_gas": 316946,
+      "full_gas": 316946
+    },
+    {
+      "run": 3,
+      "onchain_result": "accepted",
+      "proof_only_gas": 316934,
+      "full_gas": 316934
+    },
+    {
+      "run": 4,
+      "onchain_result": "accepted",
+      "proof_only_gas": 316444,
+      "full_gas": 316444
+    },
+    {
+      "run": 5,
+      "onchain_result": "accepted",
+      "proof_only_gas": 318242,
+      "full_gas": 318242
+    }
+  ]
+}

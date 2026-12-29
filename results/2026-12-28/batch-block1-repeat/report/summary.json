@@ -1,0 +1,3910 @@
+{
+  "plan": "night",
+  "seed": "night-2026-12-28",
+  "environment": {
+    "recorded_at": "2026-12-28T04:29:05.354Z",
+    "git_commit": "abd031474633c3ff1cf39cb73902030e1284d954",
+    "macos": "27.3",
+    "node": "20.20.2",
+    "circom": "2.2.3",
+    "circom_flag": "--O1",
+    "snarkjs": "0.7.6",
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "hardhat": "2.28.6",
+    "hardfork": "osaka",
+    "solc": {
+      "version": "0.8.20",
+      "optimizer": true,
+      "runs": 200,
+      "evmVersion": "paris"
+    },
+    "gas_includes_21000_base": true,
+    "machine": {
+      "model": "Mac16,12",
+      "cpu": "Apple M4",
+      "cores": 10,
+      "ram_bytes": 17179869184,
+      "os": "Darwin 27.3.0 arm64"
+    }
+  },
+  "crossover_open": {
+    "uniswap_v2": {
+      "measured_sizes": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "plonk_cheaper_at": [
+        8,
+        16
+      ],
+      "first": 8,
+      "clear_at_first": true
+    },
+    "aave_health": {
+      "measured_sizes": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "plonk_cheaper_at": [
+        8,
+        16
+      ],
+      "first": 8,
+      "clear_at_first": true
+    }
+  },
+  "cheapest": {
+    "full_gas": {
+      "uniswap_v2": [
+        {
+          "n": 1,
+          "best": "uniswap_v2_open_1_groth16",
+          "second": "uniswap_v2_hybrid_1_groth16",
+          "best_on_mainnet": "uniswap_v2_open_1_groth16",
+          "compared": [
+            "uniswap_v2_open_1_groth16",
+            "uniswap_v2_hybrid_1_groth16",
+            "uniswap_v2_hashed_1_groth16",
+            "uniswap_v2_open_1_plonk",
+            "uniswap_v2_hashed_1_plonk"
+          ]
+        },
+        {
+          "n": 4,
+          "best": "uniswap_v2_hybrid_4_groth16",
+          "second": "uniswap_v2_open_4_groth16",
+          "best_on_mainnet": "uniswap_v2_hybrid_4_groth16",
+          "compared": [
+            "uniswap_v2_hybrid_4_groth16",
+            "uniswap_v2_open_4_groth16",
+            "uniswap_v2_open_4_plonk",
+            "uniswap_v2_hashed_4_groth16",
+            "uniswap_v2_hashed_4_plonk"
+          ]
+        },
+        {
+          "n": 8,
+          "best": "uniswap_v2_hybrid_8_groth16",
+          "second": "uniswap_v2_open_8_plonk",
+          "best_on_mainnet": "uniswap_v2_hybrid_8_groth16",
+          "compared": [
+            "uniswap_v2_hybrid_8_groth16",
+            "uniswap_v2_open_8_plonk",
+            "uniswap_v2_open_8_groth16",
+            "uniswap_v2_hashed_8_groth16",
+            "uniswap_v2_hashed_8_plonk"
+          ]
+        },
+        {
+          "n": 16,
+          "best": "uniswap_v2_hybrid_16_groth16",
+          "second": "uniswap_v2_open_16_plonk",
+          "best_on_mainnet": "uniswap_v2_hybrid_16_groth16",
+          "compared": [
+            "uniswap_v2_hybrid_16_groth16",
+            "uniswap_v2_open_16_plonk",
+            "uniswap_v2_open_16_groth16",
+            "uniswap_v2_hashed_16_groth16",
+            "uniswap_v2_hashed_16_plonk"
+          ]
+        }
+      ],
+      "aave_health": [
+        {
+          "n": 1,
+          "best": "aave_health_open_1_groth16",
+          "second": "aave_health_hybrid_1_groth16",
+          "best_on_mainnet": "aave_health_open_1_groth16",
+          "compared": [
+            "aave_health_open_1_groth16",
+            "aave_health_hybrid_1_groth16",
+            "aave_health_hashed_1_groth16",
+            "aave_health_open_1_plonk",
+            "aave_health_hashed_1_plonk"
+          ]
+        },
+        {
+          "n": 4,
+          "best": "aave_health_hybrid_4_groth16",
+          "second": "aave_health_open_4_groth16",
+          "best_on_mainnet": "aave_health_hybrid_4_groth16",
+          "compared": [
+            "aave_health_hybrid_4_groth16",
+            "aave_health_open_4_groth16",
+            "aave_health_open_4_plonk",
+            "aave_health_hashed_4_groth16",
+            "aave_health_hashed_4_plonk"
+          ]
+        },
+        {
+          "n": 8,
+          "best": "aave_health_hybrid_8_groth16",
+          "second": "aave_health_open_8_plonk",
+          "best_on_mainnet": "aave_health_hybrid_8_groth16",
+          "compared": [
+            "aave_health_hybrid_8_groth16",
+            "aave_health_open_8_plonk",
+            "aave_health_open_8_groth16",
+            "aave_health_hashed_8_groth16",
+            "aave_health_hashed_8_plonk"
+          ]
+        },
+        {
+          "n": 16,
+          "best": "aave_health_hybrid_16_groth16",
+          "second": "aave_health_open_16_plonk",
+          "best_on_mainnet": "aave_health_hybrid_16_groth16",
+          "compared": [
+            "aave_health_hybrid_16_groth16",
+            "aave_health_open_16_plonk",
+            "aave_health_open_16_groth16",
+            "aave_health_hashed_16_groth16",
+            "aave_health_hashed_16_plonk"
+          ]
+        }
+      ]
+    },
+    "prove_ms": {
+      "uniswap_v2": [
+        {
+          "n": 1,
+          "best": "uniswap_v2_open_1_groth16",
+          "second": "uniswap_v2_hashed_1_groth16",
+          "best_on_mainnet": "uniswap_v2_open_1_groth16",
+          "compared": [
+            "uniswap_v2_open_1_groth16",
+            "uniswap_v2_hashed_1_groth16",
+            "uniswap_v2_hybrid_1_groth16",
+            "uniswap_v2_hashed_1_plonk",
+            "uniswap_v2_open_1_plonk"
+          ]
+        },
+        {
+          "n": 4,
+          "best": "uniswap_v2_open_4_groth16",
+          "second": "uniswap_v2_hybrid_4_groth16",
+          "best_on_mainnet": "uniswap_v2_open_4_groth16",
+          "compared": [
+            "uniswap_v2_open_4_groth16",
+            "uniswap_v2_hybrid_4_groth16",
+            "uniswap_v2_hashed_4_groth16",
+            "uniswap_v2_hashed_4_plonk",
+            "uniswap_v2_open_4_plonk"
+          ]
+        },
+        {
+          "n": 8,
+          "best": "uniswap_v2_open_8_groth16",
+          "second": "uniswap_v2_hybrid_8_groth16",
+          "best_on_mainnet": "uniswap_v2_open_8_groth16",
+          "compared": [
+            "uniswap_v2_open_8_groth16",
+            "uniswap_v2_hybrid_8_groth16",
+            "uniswap_v2_hashed_8_groth16",
+            "uniswap_v2_hashed_8_plonk",
+            "uniswap_v2_open_8_plonk"
+          ]
+        },
+        {
+          "n": 16,
+          "best": "uniswap_v2_open_16_groth16",
+          "second": "uniswap_v2_hybrid_16_groth16",
+          "best_on_mainnet": "uniswap_v2_open_16_groth16",
+          "compared": [
+            "uniswap_v2_open_16_groth16",
+            "uniswap_v2_hybrid_16_groth16",
+            "uniswap_v2_hashed_16_groth16",
+            "uniswap_v2_hashed_16_plonk",
+            "uniswap_v2_open_16_plonk"
+          ]
+        }
+      ],
+      "aave_health": [
+        {
+          "n": 1,
+          "best": "aave_health_open_1_groth16",
+          "second": "aave_health_hashed_1_groth16",
+          "best_on_mainnet": "aave_health_open_1_groth16",
+          "compared": [
+            "aave_health_open_1_groth16",
+            "aave_health_hashed_1_groth16",
+            "aave_health_hybrid_1_groth16",
+            "aave_health_open_1_plonk",
+            "aave_health_hashed_1_plonk"
+          ]
+        },
+        {
+          "n": 4,
+          "best": "aave_health_open_4_groth16",
+          "second": "aave_health_hybrid_4_groth16",
+          "best_on_mainnet": "aave_health_open_4_groth16",
+          "compared": [
+            "aave_health_open_4_groth16",
+            "aave_health_hybrid_4_groth16",
+            "aave_health_hashed_4_groth16",
+            "aave_health_open_4_plonk",
+            "aave_health_hashed_4_plonk"
+          ]
+        },
+        {
+          "n": 8,
+          "best": "aave_health_open_8_groth16",
+          "second": "aave_health_hybrid_8_groth16",
+          "best_on_mainnet": "aave_health_open_8_groth16",
+          "compared": [
+            "aave_health_open_8_groth16",
+            "aave_health_hybrid_8_groth16",
+            "aave_health_hashed_8_groth16",
+            "aave_health_open_8_plonk",
+            "aave_health_hashed_8_plonk"
+          ]
+        },
+        {
+          "n": 16,
+          "best": "aave_health_open_16_groth16",
+          "second": "aave_health_hybrid_16_groth16",
+          "best_on_mainnet": "aave_health_open_16_groth16",
+          "compared": [
+            "aave_health_open_16_groth16",
+            "aave_health_hybrid_16_groth16",
+            "aave_health_hashed_16_groth16",
+            "aave_health_open_16_plonk",
+            "aave_health_hashed_16_plonk"
+          ]
+        }
+      ]
+    }
+  },
+  "reference": [
+    {
+      "at": "2026-12-28T04:29:08.853Z",
+      "prove_ms": [
+        48.122791,
+        46.969042,
+        47.806917,
+        46.95925,
+        45.882917
+      ],
+      "median_ms": 46.969042,
+      "therm": "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded"
+    },
+    {
+      "at": "2026-12-28T04:59:11.300Z",
+      "prove_ms": [
+        49.239875,
+        48.235042,
+        48.576333,
+        48.528417,
+        47.476375
+      ],
+      "median_ms": 48.528417,
+      "therm": "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded"
+    },
+    {
+      "at": "2026-12-28T05:29:15.730Z",
+      "prove_ms": [
+        49.1675,
+        48.410916,
+        48.649334,
+        48.546667,
+        47.605125
+      ],
+      "median_ms": 48.546667,
+      "therm": "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded"
+    }
+  ],
+  "disturbance": {
+    "busy_percent": 30,
+    "minutes": 67,
+    "busy_minutes": 6,
+    "configurations": [
+      {
+        "id": "aave_health_hashed_1_groth16",
+        "block": 1,
+        "disturbed_runs": 30,
+        "quiet_runs": 0,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_open_16_groth16",
+        "block": 1,
+        "disturbed_runs": 30,
+        "quiet_runs": 0,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_open_4_groth16",
+        "block": 1,
+        "disturbed_runs": 30,
+        "quiet_runs": 0,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_hashed_4_groth16",
+        "block": 1,
+        "disturbed_runs": 30,
+        "quiet_runs": 0,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_open_4_plonk",
+        "block": 1,
+        "disturbed_runs": 12,
+        "quiet_runs": 18,
+        "slowdown": 0.001213467063442053
+      },
+      {
+        "id": "aave_health_open_1_plonk",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_open_4_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_open_8_plonk",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_hashed_8_plonk",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_hybrid_4_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_hashed_16_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_hashed_16_plonk",
+        "block": 1,
+        "disturbed_runs": 9,
+        "quiet_runs": 21,
+        "slowdown": 6.493379527339194e-05
+      },
+      {
+        "id": "aave_health_hashed_16_plonk",
+        "block": 1,
+        "disturbed_runs": 8,
+        "quiet_runs": 22,
+        "slowdown": -0.0011233826252933232
+      },
+      {
+        "id": "uniswap_v2_hybrid_1_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_hashed_8_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_open_8_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_hashed_8_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_hashed_4_plonk",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_open_16_plonk",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_open_1_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_open_16_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_open_8_plonk",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_hashed_1_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_open_4_plonk",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_open_16_plonk",
+        "block": 1,
+        "disturbed_runs": 7,
+        "quiet_runs": 23,
+        "slowdown": -0.00162013438901909
+      },
+      {
+        "id": "aave_health_hybrid_8_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_hybrid_4_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_hybrid_8_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_hashed_8_plonk",
+        "block": 1,
+        "disturbed_runs": 12,
+        "quiet_runs": 18,
+        "slowdown": -0.00042219053485437197
+      },
+      {
+        "id": "uniswap_v2_hybrid_16_groth16",
+        "block": 1,
+        "disturbed_runs": 13,
+        "quiet_runs": 17,
+        "slowdown": -0.011290202615545808
+      },
+      {
+        "id": "aave_health_hybrid_1_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_hashed_1_plonk",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_open_1_plonk",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_hashed_1_plonk",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_hashed_16_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_hybrid_16_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_open_8_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_hashed_4_plonk",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "aave_health_open_1_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      },
+      {
+        "id": "uniswap_v2_hashed_4_groth16",
+        "block": 1,
+        "disturbed_runs": 0,
+        "quiet_runs": 30,
+        "slowdown": null
+      }
+    ]
+  },
+  "cuts": [],
+  "failures": [],
+  "missing": [
+    "aave_health_open_7_groth16: left out before the run",
+    "aave_health_open_6_groth16: left out before the run",
+    "aave_health_open_5_groth16: left out before the run",
+    "uniswap_v2_open_7_plonk: left out before the run",
+    "uniswap_v2_open_5_groth16: left out before the run",
+    "aave_health_open_6_plonk: left out before the run",
+    "uniswap_v2_open_6_plonk: left out before the run",
+    "uniswap_v2_open_7_groth16: left out before the run",
+    "uniswap_v2_open_6_groth16: left out before the run",
+    "uniswap_v2_open_5_plonk: left out before the run",
+    "aave_health_open_5_plonk: left out before the run",
+    "aave_health_open_7_plonk: left out before the run",
+    "uniswap_v2_open_1_groth16_worst_case: left out before the run",
+    "uniswap_v2_open_1_groth16_boundary: left out before the run",
+    "uniswap_v2_open_1_plonk_worst_case: left out before the run",
+    "aave_health_open_1_plonk_large: left out before the run",
+    "aave_health_open_1_plonk_boundary: left out before the run",
+    "aave_health_open_1_groth16_worst_case: left out before the run",
+    "uniswap_v2_open_1_groth16_medium: left out before the run",
+    "aave_health_open_1_groth16_medium: left out before the run",
+    "uniswap_v2_open_1_plonk_medium: left out before the run",
+    "aave_health_open_1_plonk_small: left out before the run",
+    "aave_health_open_1_groth16_large: left out before the run",
+    "aave_health_open_1_groth16_boundary: left out before the run",
+    "uniswap_v2_open_1_groth16_large: left out before the run",
+    "aave_health_open_1_plonk_worst_case: left out before the run",
+    "aave_health_open_1_groth16_small: left out before the run",
+    "uniswap_v2_open_1_plonk_boundary: left out before the run",
+    "uniswap_v2_open_1_plonk_small: left out before the run",
+    "uniswap_v2_open_1_groth16_small: left out before the run",
+    "aave_health_open_1_plonk_medium: left out before the run",
+    "uniswap_v2_open_1_plonk_large: left out before the run",
+    "uniswap_v2_open_64_groth16: left out before the run",
+    "uniswap_v2_open_64_plonk: left out before the run",
+    "uniswap_v2_hybrid_64_groth16: left out before the run",
+    "uniswap_v2_hashed_64_plonk: left out before the run",
+    "aave_health_hashed_64_plonk: left out before the run",
+    "aave_health_open_64_groth16: left out before the run",
+    "uniswap_v2_hashed_64_groth16: left out before the run",
+    "aave_health_open_64_plonk: left out before the run",
+    "aave_health_hybrid_64_groth16: left out before the run",
+    "aave_health_hashed_64_groth16: left out before the run",
+    "uniswap_v2_open_16_fflonk: left out before the run",
+    "aave_health_open_4_fflonk: left out before the run",
+    "uniswap_v2_open_4_fflonk: left out before the run",
+    "aave_health_open_16_fflonk: left out before the run",
+    "uniswap_v2_open_8_fflonk: left out before the run",
+    "aave_health_open_8_fflonk: left out before the run",
+    "aave_health_open_1_fflonk: left out before the run",
+    "uniswap_v2_open_1_fflonk: left out before the run",
+    "uniswap_v2_hashed_256_groth16: left out before the run",
+    "aave_health_hashed_256_groth16: left out before the run",
+    "uniswap_v2_open_256_groth16: left out before the run",
+    "uniswap_v2_hashed_256_plonk: left out before the run",
+    "aave_health_open_256_groth16: left out before the run",
+    "aave_health_hashed_256_plonk: left out before the run"
+  ],
+  "rows": [
+    {
+      "id": "uniswap_v2_open_1_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "system": "groth16",
+      "n": 1,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 221509.0,
+        "q1": 221497.0,
+        "q3": 221521.0,
+        "iqr": 24.0,
+        "min": 221473,
+        "max": 221521
+      },
+      "full_gas_per_op": 221509.0,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 221509.0,
+        "q1": 221497.0,
+        "q3": 221521.0,
+        "iqr": 24.0,
+        "min": 221473,
+        "max": 221521
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 46.179354000000004,
+        "q1": 45.86176025,
+        "q3": 46.825134999999996,
+        "iqr": 0.9633747499999927,
+        "min": 45.480083,
+        "max": 52.398417
+      },
+      "prove_ms_per_op": 46.179354000000004,
+      "witness_ms": {
+        "n": 30,
+        "median": 16.319187499999998,
+        "q1": 16.229197749999997,
+        "q3": 16.4118225,
+        "iqr": 0.18262475000000222,
+        "min": 16.006167,
+        "max": 17.01625
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.2795205,
+        "q1": 5.17830175,
+        "q3": 5.498885250000001,
+        "iqr": 0.3205835000000006,
+        "min": 4.995042,
+        "max": 6.518583
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 460636160,
+      "public_inputs": 2,
+      "r1cs": 1340,
+      "plonk_gates": 2221,
+      "setup_ms": 763.57725,
+      "setup_peak_rss_bytes": 205586432,
+      "key_bytes": 679228,
+      "deploy_gas": 368877,
+      "contract_bytes": {
+        "verifier": 1461
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_open_1_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "system": "plonk",
+      "n": 1,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 295561.0,
+        "q1": 294802.5,
+        "q3": 296548.5,
+        "iqr": 1746.0,
+        "min": 293236,
+        "max": 298350
+      },
+      "full_gas_per_op": 295561.0,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 295561.0,
+        "q1": 294802.5,
+        "q3": 296548.5,
+        "iqr": 1746.0,
+        "min": 293236,
+        "max": 298350
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 1151.7437915,
+        "q1": 1148.35318725,
+        "q3": 1153.7396669999998,
+        "iqr": 5.386479749999808,
+        "min": 1110.524584,
+        "max": 1158.744625
+      },
+      "prove_ms_per_op": 1151.7437915,
+      "witness_ms": {
+        "n": 30,
+        "median": 16.321229,
+        "q1": 16.220271,
+        "q3": 16.392312500000003,
+        "iqr": 0.1720415000000024,
+        "min": 16.139292,
+        "max": 18.382709
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.294541499999999,
+        "q1": 7.2593855000000005,
+        "q3": 7.3327605,
+        "iqr": 0.07337499999999952,
+        "min": 7.223958,
+        "max": 7.434792
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 593526784,
+      "public_inputs": 2,
+      "r1cs": 1340,
+      "plonk_gates": 2221,
+      "setup_ms": 341.295084,
+      "setup_peak_rss_bytes": 509280256,
+      "key_bytes": 6907048,
+      "deploy_gas": 1346446,
+      "contract_bytes": {
+        "verifier": 5988
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_hashed_1_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "system": "groth16",
+      "n": 1,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 267580.0,
+        "q1": 267571.0,
+        "q3": 267592.0,
+        "iqr": 21.0,
+        "min": 267544,
+        "max": 267592
+      },
+      "full_gas_per_op": 267580.0,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 214597.0,
+        "q1": 214588.0,
+        "q3": 214609.0,
+        "iqr": 21.0,
+        "min": 214561,
+        "max": 214609
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 57.1026875,
+        "q1": 56.484833249999994,
+        "q3": 57.627594,
+        "iqr": 1.1427607500000079,
+        "min": 55.170292,
+        "max": 59.117042
+      },
+      "prove_ms_per_op": 57.1026875,
+      "witness_ms": {
+        "n": 30,
+        "median": 16.6115415,
+        "q1": 16.51678075,
+        "q3": 16.77382275,
+        "iqr": 0.257042000000002,
+        "min": 16.160708,
+        "max": 17.581584
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.191896,
+        "q1": 5.1293125,
+        "q3": 5.3174165,
+        "iqr": 0.18810400000000005,
+        "min": 4.9895,
+        "max": 8.359458
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 489832448,
+      "public_inputs": 1,
+      "r1cs": 1945,
+      "plonk_gates": 2995,
+      "setup_ms": 1117.857833,
+      "setup_peak_rss_bytes": 211156992,
+      "key_bytes": 896016,
+      "deploy_gas": 3516936,
+      "contract_bytes": {
+        "verifier": 1374,
+        "poseidon": 12463,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_hashed_1_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "system": "plonk",
+      "n": 1,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 347175.0,
+        "q1": 346208.0,
+        "q3": 347820.0,
+        "iqr": 1612.0,
+        "min": 344905,
+        "max": 349249
+      },
+      "full_gas_per_op": 347175.0,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 294578.0,
+        "q1": 293611.0,
+        "q3": 295223.0,
+        "iqr": 1612.0,
+        "min": 292308,
+        "max": 296652
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 1136.3086250000001,
+        "q1": 1133.732073,
+        "q3": 1138.2387395,
+        "iqr": 4.506666500000165,
+        "min": 1101.364708,
+        "max": 1148.257333
+      },
+      "prove_ms_per_op": 1136.3086250000001,
+      "witness_ms": {
+        "n": 30,
+        "median": 17.313665999999998,
+        "q1": 16.97584375,
+        "q3": 18.03108325,
+        "iqr": 1.055239499999999,
+        "min": 16.695167,
+        "max": 19.287125
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.2933955,
+        "q1": 7.2541145,
+        "q3": 7.344375250000001,
+        "iqr": 0.09026075000000056,
+        "min": 7.218625,
+        "max": 9.506667
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 585367552,
+      "public_inputs": 1,
+      "r1cs": 1945,
+      "plonk_gates": 2995,
+      "setup_ms": 360.049208,
+      "setup_peak_rss_bytes": 521977856,
+      "key_bytes": 6273216,
+      "deploy_gas": 4460392,
+      "contract_bytes": {
+        "verifier": 5743,
+        "poseidon": 12463,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_hybrid_1_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "system": "groth16",
+      "n": 1,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 234168.0,
+        "q1": 234156.0,
+        "q3": 234180.0,
+        "iqr": 24.0,
+        "min": 234132,
+        "max": 234180
+      },
+      "full_gas_per_op": 234168.0,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 228917.0,
+        "q1": 228905.0,
+        "q3": 228929.0,
+        "iqr": 24.0,
+        "min": 228881,
+        "max": 228929
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 88.089875,
+        "q1": 87.6419475,
+        "q3": 88.74368774999999,
+        "iqr": 1.1017402499999918,
+        "min": 86.665833,
+        "max": 91.548042
+      },
+      "prove_ms_per_op": 88.089875,
+      "witness_ms": {
+        "n": 30,
+        "median": 48.845729500000004,
+        "q1": 48.558886,
+        "q3": 49.159499999999994,
+        "iqr": 0.6006139999999931,
+        "min": 48.053125,
+        "max": 49.768208
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.406167,
+        "q1": 5.3795725,
+        "q3": 5.51915625,
+        "iqr": 0.1395837499999999,
+        "min": 5.278208,
+        "max": 7.505625
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 573505536,
+      "public_inputs": 3,
+      "r1cs": 3434,
+      "plonk_gates": null,
+      "setup_ms": 2105.1225,
+      "setup_peak_rss_bytes": 233635840,
+      "key_bytes": 1534688,
+      "deploy_gas": 704322,
+      "contract_bytes": {
+        "verifier": 1560,
+        "wrapper": 1199
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_open_4_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "system": "groth16",
+      "n": 4,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 263589.0,
+        "q1": 263589.0,
+        "q3": 263601.0,
+        "iqr": 12.0,
+        "min": 263565,
+        "max": 263601
+      },
+      "full_gas_per_op": 65897.25,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 263589.0,
+        "q1": 263589.0,
+        "q3": 263601.0,
+        "iqr": 12.0,
+        "min": 263565,
+        "max": 263601
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 131.98085400000002,
+        "q1": 131.48525,
+        "q3": 132.506823,
+        "iqr": 1.0215729999999894,
+        "min": 129.339125,
+        "max": 137.224083
+      },
+      "prove_ms_per_op": 32.995213500000006,
+      "witness_ms": {
+        "n": 30,
+        "median": 19.944833,
+        "q1": 19.692604,
+        "q3": 20.036750249999997,
+        "iqr": 0.3441462499999979,
+        "min": 19.505209,
+        "max": 20.780375
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.5878335,
+        "q1": 5.503083,
+        "q3": 5.782000249999999,
+        "iqr": 0.27891724999999923,
+        "min": 5.290875,
+        "max": 9.206625
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 572293120,
+      "public_inputs": 8,
+      "r1cs": 5360,
+      "plonk_gates": 8884,
+      "setup_ms": 2742.088792,
+      "setup_peak_rss_bytes": 272924672,
+      "key_bytes": 2711968,
+      "deploy_gas": 490441,
+      "contract_bytes": {
+        "verifier": 2024
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_open_4_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "system": "plonk",
+      "n": 4,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 303308.0,
+        "q1": 302772.0,
+        "q3": 304081.5,
+        "iqr": 1309.5,
+        "min": 301399,
+        "max": 305951
+      },
+      "full_gas_per_op": 75827.0,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 303308.0,
+        "q1": 302772.0,
+        "q3": 304081.5,
+        "iqr": 1309.5,
+        "min": 301399,
+        "max": 305951
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 4503.549875000001,
+        "q1": 4490.1164165,
+        "q3": 4510.704615250001,
+        "iqr": 20.58819875000063,
+        "min": 4433.075166,
+        "max": 4532.509333
+      },
+      "prove_ms_per_op": 1125.8874687500002,
+      "witness_ms": {
+        "n": 30,
+        "median": 21.240771000000002,
+        "q1": 20.26984325,
+        "q3": 21.53726075,
+        "iqr": 1.2674175000000005,
+        "min": 19.862958,
+        "max": 22.040333
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.7288335,
+        "q1": 7.67778125,
+        "q3": 7.77933375,
+        "iqr": 0.10155250000000038,
+        "min": 7.637459,
+        "max": 9.615166
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 758448128,
+      "public_inputs": 8,
+      "r1cs": 5360,
+      "plonk_gates": 8884,
+      "setup_ms": 1056.022208,
+      "setup_peak_rss_bytes": 653967360,
+      "key_bytes": 43352740,
+      "deploy_gas": 1635728,
+      "contract_bytes": {
+        "verifier": 7330
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_hashed_4_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "system": "groth16",
+      "n": 4,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 406450.0,
+        "q1": 406441.0,
+        "q3": 406462.0,
+        "iqr": 21.0,
+        "min": 406426,
+        "max": 406462
+      },
+      "full_gas_per_op": 101612.5,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 214597.0,
+        "q1": 214588.0,
+        "q3": 214609.0,
+        "iqr": 21.0,
+        "min": 214573,
+        "max": 214609
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 166.165396,
+        "q1": 164.85859349999998,
+        "q3": 166.8708645,
+        "iqr": 2.012271000000027,
+        "min": 161.569791,
+        "max": 170.562875
+      },
+      "prove_ms_per_op": 41.541349,
+      "witness_ms": {
+        "n": 30,
+        "median": 20.808270999999998,
+        "q1": 20.773145749999998,
+        "q3": 21.00241675,
+        "iqr": 0.22927100000000067,
+        "min": 20.581333,
+        "max": 21.862791
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.322667,
+        "q1": 5.256687,
+        "q3": 5.3957185,
+        "iqr": 0.13903149999999975,
+        "min": 5.024541,
+        "max": 7.698791
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 620576768,
+      "public_inputs": 1,
+      "r1cs": 7780,
+      "plonk_gates": 11977,
+      "setup_ms": 3983.945125,
+      "setup_peak_rss_bytes": 285966336,
+      "key_bytes": 3578988,
+      "deploy_gas": 3516924,
+      "contract_bytes": {
+        "verifier": 1374,
+        "poseidon": 12463,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_hashed_4_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "system": "plonk",
+      "n": 4,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 485549.0,
+        "q1": 484827.0,
+        "q3": 486464.0,
+        "iqr": 1637.0,
+        "min": 483543,
+        "max": 487959
+      },
+      "full_gas_per_op": 121387.25,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 294082.0,
+        "q1": 293360.0,
+        "q3": 294997.0,
+        "iqr": 1637.0,
+        "min": 292076,
+        "max": 296492
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 4271.939646,
+        "q1": 4265.51882325,
+        "q3": 4281.57322925,
+        "iqr": 16.05440599999929,
+        "min": 4189.823833,
+        "max": 4297.504583
+      },
+      "prove_ms_per_op": 1067.9849115,
+      "witness_ms": {
+        "n": 30,
+        "median": 21.185979000000003,
+        "q1": 21.080885000000002,
+        "q3": 22.069052499999998,
+        "iqr": 0.9881674999999959,
+        "min": 20.856417,
+        "max": 23.695166
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.5842290000000006,
+        "q1": 7.56702125,
+        "q3": 7.61817675,
+        "iqr": 0.05115550000000013,
+        "min": 7.498584,
+        "max": 9.731375
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 716292096,
+      "public_inputs": 1,
+      "r1cs": 7780,
+      "plonk_gates": 11977,
+      "setup_ms": 885.543417,
+      "setup_peak_rss_bytes": 623198208,
+      "key_bytes": 25088736,
+      "deploy_gas": 4469052,
+      "contract_bytes": {
+        "verifier": 5783,
+        "poseidon": 12463,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_hybrid_4_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "system": "groth16",
+      "n": 4,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 238050.0,
+        "q1": 238050.0,
+        "q3": 238062.0,
+        "iqr": 12.0,
+        "min": 238026,
+        "max": 238062
+      },
+      "full_gas_per_op": 59512.5,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 228905.0,
+        "q1": 228905.0,
+        "q3": 228917.0,
+        "iqr": 12.0,
+        "min": 228881,
+        "max": 228917
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 152.4734795,
+        "q1": 151.20036449999998,
+        "q3": 153.3803335,
+        "iqr": 2.1799690000000282,
+        "min": 149.761459,
+        "max": 155.539583
+      },
+      "prove_ms_per_op": 38.118369875,
+      "witness_ms": {
+        "n": 30,
+        "median": 51.778229499999995,
+        "q1": 51.4315205,
+        "q3": 51.999176999999996,
+        "iqr": 0.5676564999999982,
+        "min": 50.92925,
+        "max": 52.437834
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.798978999999999,
+        "q1": 5.78360425,
+        "q3": 8.15052075,
+        "iqr": 2.3669165000000003,
+        "min": 5.18825,
+        "max": 10.605417
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 621232128,
+      "public_inputs": 3,
+      "r1cs": 7460,
+      "plonk_gates": null,
+      "setup_ms": 3945.165834,
+      "setup_peak_rss_bytes": 285147136,
+      "key_bytes": 3438540,
+      "deploy_gas": 704130,
+      "contract_bytes": {
+        "verifier": 1559,
+        "wrapper": 1199
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_open_8_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "system": "groth16",
+      "n": 8,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 319753.0,
+        "q1": 319741.0,
+        "q3": 319753.0,
+        "iqr": 12.0,
+        "min": 319729,
+        "max": 319765
+      },
+      "full_gas_per_op": 39969.125,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 319753.0,
+        "q1": 319741.0,
+        "q3": 319753.0,
+        "iqr": 12.0,
+        "min": 319729,
+        "max": 319765
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 237.197979,
+        "q1": 235.2164795,
+        "q3": 239.02322900000001,
+        "iqr": 3.8067495000000235,
+        "min": 233.440042,
+        "max": 243.359125
+      },
+      "prove_ms_per_op": 29.649747375,
+      "witness_ms": {
+        "n": 30,
+        "median": 23.4636875,
+        "q1": 23.2232185,
+        "q3": 23.750156,
+        "iqr": 0.526937499999999,
+        "min": 22.935209,
+        "max": 24.711333
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 4.8816665,
+        "q1": 4.485271,
+        "q3": 5.7818439999999995,
+        "iqr": 1.2965729999999995,
+        "min": 4.356209,
+        "max": 7.160042
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 622198784,
+      "public_inputs": 16,
+      "r1cs": 10720,
+      "plonk_gates": 17768,
+      "setup_ms": 5207.304083,
+      "setup_peak_rss_bytes": 335478784,
+      "key_bytes": 5422288,
+      "deploy_gas": 654728,
+      "contract_bytes": {
+        "verifier": 2785
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_open_8_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "system": "plonk",
+      "n": 8,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 313493.0,
+        "q1": 312484.0,
+        "q3": 313909.0,
+        "iqr": 1425.0,
+        "min": 310563,
+        "max": 315065
+      },
+      "full_gas_per_op": 39186.625,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 313493.0,
+        "q1": 312484.0,
+        "q3": 313909.0,
+        "iqr": 1425.0,
+        "min": 310563,
+        "max": 315065
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 9318.429437499999,
+        "q1": 9264.57182325,
+        "q3": 9338.970948,
+        "iqr": 74.39912474999983,
+        "min": 9227.41625,
+        "max": 9498.568792
+      },
+      "prove_ms_per_op": 1164.8036796874999,
+      "witness_ms": {
+        "n": 30,
+        "median": 25.2323545,
+        "q1": 24.9630625,
+        "q3": 25.3417815,
+        "iqr": 0.37871900000000025,
+        "min": 23.846166,
+        "max": 25.54225
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.8611045,
+        "q1": 7.8096875,
+        "q3": 7.9314687500000005,
+        "iqr": 0.12178125000000062,
+        "min": 7.747334,
+        "max": 10.151916
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 1094565888,
+      "public_inputs": 16,
+      "r1cs": 10720,
+      "plonk_gates": 17768,
+      "setup_ms": 2479.665584,
+      "setup_peak_rss_bytes": 763510784,
+      "key_bytes": 128647156,
+      "deploy_gas": 2005817,
+      "contract_bytes": {
+        "verifier": 9046
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_hashed_8_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "system": "groth16",
+      "n": 8,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 591614.0,
+        "q1": 591602.0,
+        "q3": 591614.0,
+        "iqr": 12.0,
+        "min": 591578,
+        "max": 591626
+      },
+      "full_gas_per_op": 73951.75,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 214597.0,
+        "q1": 214585.0,
+        "q3": 214597.0,
+        "iqr": 12.0,
+        "min": 214561,
+        "max": 214609
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 304.3885,
+        "q1": 301.28238575,
+        "q3": 307.8286045,
+        "iqr": 6.54621874999998,
+        "min": 297.336708,
+        "max": 311.393834
+      },
+      "prove_ms_per_op": 38.0485625,
+      "witness_ms": {
+        "n": 30,
+        "median": 25.3856665,
+        "q1": 25.22265625,
+        "q3": 25.55500025,
+        "iqr": 0.3323439999999991,
+        "min": 24.866125,
+        "max": 26.323541
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.8559375,
+        "q1": 5.2923545,
+        "q3": 7.7630099999999995,
+        "iqr": 2.4706554999999994,
+        "min": 5.086375,
+        "max": 9.339458
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 683474944,
+      "public_inputs": 1,
+      "r1cs": 15560,
+      "plonk_gates": 23953,
+      "setup_ms": 5997.877583,
+      "setup_peak_rss_bytes": 391249920,
+      "key_bytes": 7156284,
+      "deploy_gas": 3516948,
+      "contract_bytes": {
+        "verifier": 1374,
+        "poseidon": 12463,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_hashed_8_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "system": "plonk",
+      "n": 8,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 671257.0,
+        "q1": 670661.0,
+        "q3": 671958.5,
+        "iqr": 1297.5,
+        "min": 668284,
+        "max": 673986
+      },
+      "full_gas_per_op": 83907.125,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 294626.0,
+        "q1": 294030.0,
+        "q3": 295327.5,
+        "iqr": 1297.5,
+        "min": 291653,
+        "max": 297355
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 8480.4725625,
+        "q1": 8467.32259375,
+        "q3": 8492.60560425,
+        "iqr": 25.283010500001183,
+        "min": 8384.266834,
+        "max": 8526.863959
+      },
+      "prove_ms_per_op": 1060.0590703125,
+      "witness_ms": {
+        "n": 30,
+        "median": 27.027333499999997,
+        "q1": 26.229197499999998,
+        "q3": 27.2181875,
+        "iqr": 0.9889900000000011,
+        "min": 25.584625,
+        "max": 27.787167
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.703041499999999,
+        "q1": 7.66595825,
+        "q3": 9.3628955,
+        "iqr": 1.6969372500000004,
+        "min": 7.587958,
+        "max": 10.018959
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 1095139328,
+      "public_inputs": 1,
+      "r1cs": 15560,
+      "plonk_gates": 23953,
+      "setup_ms": 1594.034167,
+      "setup_peak_rss_bytes": 757989376,
+      "key_bytes": 50176096,
+      "deploy_gas": 4473321,
+      "contract_bytes": {
+        "verifier": 5803,
+        "poseidon": 12463,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_hybrid_8_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "system": "groth16",
+      "n": 8,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 243261.0,
+        "q1": 243249.0,
+        "q3": 243273.0,
+        "iqr": 24.0,
+        "min": 243237,
+        "max": 243273
+      },
+      "full_gas_per_op": 30407.625,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 228917.0,
+        "q1": 228905.0,
+        "q3": 228929.0,
+        "iqr": 24.0,
+        "min": 228893,
+        "max": 228929
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 257.6995,
+        "q1": 256.122208,
+        "q3": 259.40121849999997,
+        "iqr": 3.27901049999997,
+        "min": 250.418708,
+        "max": 262.165625
+      },
+      "prove_ms_per_op": 32.2124375,
+      "witness_ms": {
+        "n": 30,
+        "median": 55.307021000000006,
+        "q1": 54.761176999999996,
+        "q3": 55.62911475,
+        "iqr": 0.867937750000003,
+        "min": 53.816584,
+        "max": 58.167458
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 6.884354,
+        "q1": 5.39237475,
+        "q3": 7.5608645,
+        "iqr": 2.16848975,
+        "min": 5.094666,
+        "max": 9.395375
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 677658624,
+      "public_inputs": 3,
+      "r1cs": 12828,
+      "plonk_gates": null,
+      "setup_ms": 5505.763875,
+      "setup_peak_rss_bytes": 330678272,
+      "key_bytes": 6151772,
+      "deploy_gas": 704322,
+      "contract_bytes": {
+        "verifier": 1560,
+        "wrapper": 1199
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_open_16_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "system": "groth16",
+      "n": 16,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 432045.0,
+        "q1": 432033.0,
+        "q3": 432057.0,
+        "iqr": 24.0,
+        "min": 432009,
+        "max": 432057
+      },
+      "full_gas_per_op": 27002.8125,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 432045.0,
+        "q1": 432033.0,
+        "q3": 432057.0,
+        "iqr": 24.0,
+        "min": 432009,
+        "max": 432057
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 449.090292,
+        "q1": 445.02977100000004,
+        "q3": 452.587958,
+        "iqr": 7.558186999999975,
+        "min": 435.601292,
+        "max": 456.385667
+      },
+      "prove_ms_per_op": 28.06814325,
+      "witness_ms": {
+        "n": 30,
+        "median": 30.2032295,
+        "q1": 30.10493775,
+        "q3": 30.30728075,
+        "iqr": 0.20234299999999905,
+        "min": 29.803375,
+        "max": 31.086792
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 4.6041039999999995,
+        "q1": 4.5204475,
+        "q3": 5.093719,
+        "iqr": 0.5732714999999997,
+        "min": 4.445458,
+        "max": 6.016916
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 875233280,
+      "public_inputs": 32,
+      "r1cs": 21440,
+      "plonk_gates": 35536,
+      "setup_ms": 7166.100541,
+      "setup_peak_rss_bytes": 489226240,
+      "key_bytes": 10842928,
+      "deploy_gas": 983024,
+      "contract_bytes": {
+        "verifier": 4305
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_open_16_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "system": "plonk",
+      "n": 16,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 332912.0,
+        "q1": 332022.5,
+        "q3": 333603.5,
+        "iqr": 1581.0,
+        "min": 330844,
+        "max": 334442
+      },
+      "full_gas_per_op": 20807.0,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 332912.0,
+        "q1": 332022.5,
+        "q3": 333603.5,
+        "iqr": 1581.0,
+        "min": 330844,
+        "max": 334442
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 20161.255771,
+        "q1": 20104.900437750002,
+        "q3": 20185.951270499998,
+        "iqr": 81.0508327499956,
+        "min": 19995.316416,
+        "max": 20254.288375
+      },
+      "prove_ms_per_op": 1260.0784856875,
+      "witness_ms": {
+        "n": 30,
+        "median": 32.2332295,
+        "q1": 31.405750249999997,
+        "q3": 32.61173925,
+        "iqr": 1.2059890000000024,
+        "min": 30.569833,
+        "max": 33.748958
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 8.127521,
+        "q1": 8.0769275,
+        "q3": 8.41694825,
+        "iqr": 0.34002075000000076,
+        "min": 7.971916,
+        "max": 10.312333
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 1631010816,
+      "public_inputs": 32,
+      "r1cs": 21440,
+      "plonk_gates": 35536,
+      "setup_ms": 7303.213042,
+      "setup_peak_rss_bytes": 998391808,
+      "key_bytes": 425065108,
+      "deploy_gas": 2747823,
+      "contract_bytes": {
+        "verifier": 12488
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_hashed_16_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "system": "groth16",
+      "n": 16,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 961906.0,
+        "q1": 961894.0,
+        "q3": 961918.0,
+        "iqr": 24.0,
+        "min": 961870,
+        "max": 961918
+      },
+      "full_gas_per_op": 60119.125,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 214585.0,
+        "q1": 214573.0,
+        "q3": 214597.0,
+        "iqr": 24.0,
+        "min": 214549,
+        "max": 214597
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 574.6752915,
+        "q1": 572.24171825,
+        "q3": 578.1558232499999,
+        "iqr": 5.9141049999999495,
+        "min": 555.223625,
+        "max": 641.218834
+      },
+      "prove_ms_per_op": 35.91720571875,
+      "witness_ms": {
+        "n": 30,
+        "median": 35.3065,
+        "q1": 35.127489499999996,
+        "q3": 35.64564525,
+        "iqr": 0.5181557500000054,
+        "min": 34.666667,
+        "max": 36.765042
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.2588124999999994,
+        "q1": 5.19569825,
+        "q3": 5.576948,
+        "iqr": 0.3812497499999994,
+        "min": 5.100958,
+        "max": 9.073917
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 1153056768,
+      "public_inputs": 1,
+      "r1cs": 31120,
+      "plonk_gates": 47905,
+      "setup_ms": 8960.297417,
+      "setup_peak_rss_bytes": 530644992,
+      "key_bytes": 14310876,
+      "deploy_gas": 3516936,
+      "contract_bytes": {
+        "verifier": 1374,
+        "poseidon": 12463,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_hashed_16_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "system": "plonk",
+      "n": 16,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 1041923.0,
+        "q1": 1041363.0,
+        "q3": 1042363.0,
+        "iqr": 1000.0,
+        "min": 1039647,
+        "max": 1044039
+      },
+      "full_gas_per_op": 65120.1875,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 294988.0,
+        "q1": 294428.0,
+        "q3": 295428.0,
+        "iqr": 1000.0,
+        "min": 292712,
+        "max": 297104
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 16394.152791,
+        "q1": 16346.737353749999,
+        "q3": 16429.035770500002,
+        "iqr": 82.29841675000353,
+        "min": 16294.932167,
+        "max": 16473.508875
+      },
+      "prove_ms_per_op": 1024.6345494375,
+      "witness_ms": {
+        "n": 30,
+        "median": 36.3218335,
+        "q1": 35.6060935,
+        "q3": 36.7235735,
+        "iqr": 1.1174800000000005,
+        "min": 35.061625,
+        "max": 37.837084
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.7139375,
+        "q1": 7.66666625,
+        "q3": 7.866636,
+        "iqr": 0.19996975000000017,
+        "min": 7.584167,
+        "max": 9.84925
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 1408696320,
+      "public_inputs": 1,
+      "r1cs": 31120,
+      "plonk_gates": 47905,
+      "setup_ms": 3023.738417,
+      "setup_peak_rss_bytes": 1068482560,
+      "key_bytes": 100350816,
+      "deploy_gas": 4477617,
+      "contract_bytes": {
+        "verifier": 5823,
+        "poseidon": 12463,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "uniswap_v2_hybrid_16_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "system": "groth16",
+      "n": 16,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 253655.0,
+        "q1": 253655.0,
+        "q3": 253664.0,
+        "iqr": 9.0,
+        "min": 253595,
+        "max": 253667
+      },
+      "full_gas_per_op": 15853.4375,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 228905.0,
+        "q1": 228905.0,
+        "q3": 228914.0,
+        "iqr": 9.0,
+        "min": 228845,
+        "max": 228917
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 507.306667,
+        "q1": 502.153146,
+        "q3": 511.1430625,
+        "iqr": 8.989916499999993,
+        "min": 499.505375,
+        "max": 528.358584
+      },
+      "prove_ms_per_op": 31.7066666875,
+      "witness_ms": {
+        "n": 30,
+        "median": 68.65504200000001,
+        "q1": 67.077552,
+        "q3": 69.45609400000001,
+        "iqr": 2.37854200000001,
+        "min": 65.93075,
+        "max": 72.839084
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.4282915,
+        "q1": 5.373937,
+        "q3": 6.004313,
+        "iqr": 0.630376,
+        "min": 5.33925,
+        "max": 9.616917
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 1080606720,
+      "public_inputs": 3,
+      "r1cs": 27748,
+      "plonk_gates": null,
+      "setup_ms": 7940.449791,
+      "setup_peak_rss_bytes": 546996224,
+      "key_bytes": 13024828,
+      "deploy_gas": 704346,
+      "contract_bytes": {
+        "verifier": 1560,
+        "wrapper": 1199
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_open_1_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "system": "groth16",
+      "n": 1,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 228173.0,
+        "q1": 228173.0,
+        "q3": 228185.0,
+        "iqr": 12.0,
+        "min": 228149,
+        "max": 228185
+      },
+      "full_gas_per_op": 228173.0,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 228173.0,
+        "q1": 228173.0,
+        "q3": 228185.0,
+        "iqr": 12.0,
+        "min": 228149,
+        "max": 228185
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 45.1993545,
+        "q1": 44.77497925,
+        "q3": 45.8904165,
+        "iqr": 1.1154372499999994,
+        "min": 43.957375,
+        "max": 50.390959
+      },
+      "prove_ms_per_op": 45.1993545,
+      "witness_ms": {
+        "n": 30,
+        "median": 16.0219375,
+        "q1": 15.900771,
+        "q3": 16.2525935,
+        "iqr": 0.35182249999999904,
+        "min": 15.685875,
+        "max": 16.975958
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.24475,
+        "q1": 5.17920775,
+        "q3": 5.507864,
+        "iqr": 0.32865624999999987,
+        "min": 5.049167,
+        "max": 7.381
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 443613184,
+      "public_inputs": 3,
+      "r1cs": 1038,
+      "plonk_gates": 1610,
+      "setup_ms": 711.086917,
+      "setup_peak_rss_bytes": 202489856,
+      "key_bytes": 541280,
+      "deploy_gas": 390237,
+      "contract_bytes": {
+        "verifier": 1560
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_open_1_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "system": "plonk",
+      "n": 1,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 296315.0,
+        "q1": 295709.5,
+        "q3": 296777.0,
+        "iqr": 1067.5,
+        "min": 294620,
+        "max": 297740
+      },
+      "full_gas_per_op": 296315.0,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 296315.0,
+        "q1": 295709.5,
+        "q3": 296777.0,
+        "iqr": 1067.5,
+        "min": 294620,
+        "max": 297740
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 601.9775835,
+        "q1": 601.282604,
+        "q3": 603.10026075,
+        "iqr": 1.8176567499999692,
+        "min": 598.164292,
+        "max": 613.853625
+      },
+      "prove_ms_per_op": 601.9775835,
+      "witness_ms": {
+        "n": 30,
+        "median": 16.019646,
+        "q1": 15.985135,
+        "q3": 16.12954225,
+        "iqr": 0.14440725000000043,
+        "min": 15.700375,
+        "max": 16.968042
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.292916,
+        "q1": 7.280041499999999,
+        "q3": 7.3392295,
+        "iqr": 0.059188000000000685,
+        "min": 7.24725,
+        "max": 7.536125
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 556089344,
+      "public_inputs": 3,
+      "r1cs": 1038,
+      "plonk_gates": 1610,
+      "setup_ms": 273.7375,
+      "setup_peak_rss_bytes": 389513216,
+      "key_bytes": 3797204,
+      "deploy_gas": 1381985,
+      "contract_bytes": {
+        "verifier": 6153
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_hashed_1_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "system": "groth16",
+      "n": 1,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 292650.0,
+        "q1": 292638.0,
+        "q3": 292659.0,
+        "iqr": 21.0,
+        "min": 292638,
+        "max": 292662
+      },
+      "full_gas_per_op": 292650.0,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 214597.0,
+        "q1": 214585.0,
+        "q3": 214606.0,
+        "iqr": 21.0,
+        "min": 214585,
+        "max": 214609
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 57.858000000000004,
+        "q1": 57.7008125,
+        "q3": 58.3016665,
+        "iqr": 0.6008540000000053,
+        "min": 56.93775,
+        "max": 60.907833
+      },
+      "prove_ms_per_op": 57.858000000000004,
+      "witness_ms": {
+        "n": 30,
+        "median": 23.505000000000003,
+        "q1": 23.33853175,
+        "q3": 23.68724975,
+        "iqr": 0.3487179999999981,
+        "min": 23.100958,
+        "max": 24.17825
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.1424164999999995,
+        "q1": 5.0557605,
+        "q3": 5.459094,
+        "iqr": 0.40333350000000046,
+        "min": 4.9935,
+        "max": 8.004541
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 505151488,
+      "public_inputs": 1,
+      "r1cs": 1774,
+      "plonk_gates": 2632,
+      "setup_ms": 1030.767875,
+      "setup_peak_rss_bytes": 208830464,
+      "key_bytes": 803112,
+      "deploy_gas": 4341549,
+      "contract_bytes": {
+        "verifier": 1374,
+        "poseidon": 16276,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_hashed_1_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "system": "plonk",
+      "n": 1,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 371749.0,
+        "q1": 371360.5,
+        "q3": 372838.0,
+        "iqr": 1477.5,
+        "min": 370269,
+        "max": 374429
+      },
+      "full_gas_per_op": 371749.0,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 294082.0,
+        "q1": 293693.5,
+        "q3": 295171.0,
+        "iqr": 1477.5,
+        "min": 292602,
+        "max": 296762
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 1121.3192709999998,
+        "q1": 1117.9730315000002,
+        "q3": 1123.77526025,
+        "iqr": 5.802228749999813,
+        "min": 1092.879625,
+        "max": 1134.843916
+      },
+      "prove_ms_per_op": 1121.3192709999998,
+      "witness_ms": {
+        "n": 30,
+        "median": 23.688208000000003,
+        "q1": 23.48655175,
+        "q3": 24.97795775,
+        "iqr": 1.4914060000000013,
+        "min": 23.305833,
+        "max": 28.01525
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.292417,
+        "q1": 7.2563435,
+        "q3": 7.324385,
+        "iqr": 0.06804150000000053,
+        "min": 7.211167,
+        "max": 9.463333
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 581255168,
+      "public_inputs": 1,
+      "r1cs": 1774,
+      "plonk_gates": 2632,
+      "setup_ms": 346.488416,
+      "setup_peak_rss_bytes": 500973568,
+      "key_bytes": 6255036,
+      "deploy_gas": 5285005,
+      "contract_bytes": {
+        "verifier": 5743,
+        "poseidon": 16276,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_hybrid_1_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "system": "groth16",
+      "n": 1,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 234501.0,
+        "q1": 234492.0,
+        "q3": 234513.0,
+        "iqr": 21.0,
+        "min": 234477,
+        "max": 234513
+      },
+      "full_gas_per_op": 234501.0,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 228917.0,
+        "q1": 228908.0,
+        "q3": 228929.0,
+        "iqr": 21.0,
+        "min": 228893,
+        "max": 228929
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 87.03212450000001,
+        "q1": 86.555302,
+        "q3": 88.43440625,
+        "iqr": 1.8791042499999975,
+        "min": 84.727125,
+        "max": 90.227
+      },
+      "prove_ms_per_op": 87.03212450000001,
+      "witness_ms": {
+        "n": 30,
+        "median": 48.584854,
+        "q1": 48.368176999999996,
+        "q3": 48.8012295,
+        "iqr": 0.4330525000000023,
+        "min": 47.824834,
+        "max": 49.453417
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.435354500000001,
+        "q1": 5.35090625,
+        "q3": 5.5359685,
+        "iqr": 0.18506224999999965,
+        "min": 5.241125,
+        "max": 7.477333
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 584237056,
+      "public_inputs": 3,
+      "r1cs": 3133,
+      "plonk_gates": null,
+      "setup_ms": 1999.418125,
+      "setup_peak_rss_bytes": 233504768,
+      "key_bytes": 1397104,
+      "deploy_gas": 704358,
+      "contract_bytes": {
+        "verifier": 1560,
+        "wrapper": 1199
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_open_4_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "system": "groth16",
+      "n": 4,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 290369.0,
+        "q1": 290357.0,
+        "q3": 290381.0,
+        "iqr": 24.0,
+        "min": 290309,
+        "max": 290381
+      },
+      "full_gas_per_op": 72592.25,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 290369.0,
+        "q1": 290357.0,
+        "q3": 290381.0,
+        "iqr": 24.0,
+        "min": 290309,
+        "max": 290381
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 128.078146,
+        "q1": 127.731708,
+        "q3": 129.101656,
+        "iqr": 1.3699479999999937,
+        "min": 126.593708,
+        "max": 130.393916
+      },
+      "prove_ms_per_op": 32.0195365,
+      "witness_ms": {
+        "n": 30,
+        "median": 18.6221045,
+        "q1": 18.468354249999997,
+        "q3": 18.753510499999997,
+        "iqr": 0.28515625,
+        "min": 18.227708,
+        "max": 19.705959
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.5988125,
+        "q1": 5.5500205,
+        "q3": 5.68882275,
+        "iqr": 0.13880225000000035,
+        "min": 5.380542,
+        "max": 8.67125
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 578584576,
+      "public_inputs": 12,
+      "r1cs": 4152,
+      "plonk_gates": 6440,
+      "setup_ms": 2293.464167,
+      "setup_peak_rss_bytes": 255705088,
+      "key_bytes": 2160176,
+      "deploy_gas": 572680,
+      "contract_bytes": {
+        "verifier": 2405
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_open_4_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "system": "plonk",
+      "n": 4,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 307013.0,
+        "q1": 306092.0,
+        "q3": 307584.5,
+        "iqr": 1492.5,
+        "min": 304956,
+        "max": 308824
+      },
+      "full_gas_per_op": 76753.25,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 307013.0,
+        "q1": 306092.0,
+        "q3": 307584.5,
+        "iqr": 1492.5,
+        "min": 304956,
+        "max": 308824
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 2357.6770415,
+        "q1": 2353.561531,
+        "q3": 2362.1320935,
+        "iqr": 8.570562500000051,
+        "min": 2343.870959,
+        "max": 2370.499708
+      },
+      "prove_ms_per_op": 589.419260375,
+      "witness_ms": {
+        "n": 30,
+        "median": 19.234417,
+        "q1": 19.12609375,
+        "q3": 19.3988235,
+        "iqr": 0.2727297499999999,
+        "min": 18.908708,
+        "max": 19.737042
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.711625,
+        "q1": 7.69407275,
+        "q3": 7.74465675,
+        "iqr": 0.05058399999999974,
+        "min": 7.662083,
+        "max": 7.86825
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 663994368,
+      "public_inputs": 12,
+      "r1cs": 4152,
+      "plonk_gates": 6440,
+      "setup_ms": 714.555708,
+      "setup_peak_rss_bytes": 578289664,
+      "key_bytes": 26981204,
+      "deploy_gas": 1814344,
+      "contract_bytes": {
+        "verifier": 8158
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_hashed_4_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "system": "groth16",
+      "n": 4,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 506694.0,
+        "q1": 506682.0,
+        "q3": 506694.0,
+        "iqr": 12.0,
+        "min": 506670,
+        "max": 506706
+      },
+      "full_gas_per_op": 126673.5,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 214597.0,
+        "q1": 214585.0,
+        "q3": 214597.0,
+        "iqr": 12.0,
+        "min": 214573,
+        "max": 214609
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 170.2929375,
+        "q1": 168.59654175,
+        "q3": 174.260781,
+        "iqr": 5.6642392500000085,
+        "min": 165.295166,
+        "max": 200.117083
+      },
+      "prove_ms_per_op": 42.573234375,
+      "witness_ms": {
+        "n": 30,
+        "median": 27.7242915,
+        "q1": 27.426198,
+        "q3": 27.966020999999998,
+        "iqr": 0.5398229999999984,
+        "min": 27.159667,
+        "max": 28.72925
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.2975005,
+        "q1": 5.21394775,
+        "q3": 5.408844,
+        "iqr": 0.19489625000000022,
+        "min": 4.886459,
+        "max": 7.874375
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 602439680,
+      "public_inputs": 1,
+      "r1cs": 7096,
+      "plonk_gates": 10525,
+      "setup_ms": 3838.512792,
+      "setup_peak_rss_bytes": 278659072,
+      "key_bytes": 3207372,
+      "deploy_gas": 4341549,
+      "contract_bytes": {
+        "verifier": 1374,
+        "poseidon": 16276,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_hashed_4_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "system": "plonk",
+      "n": 4,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 586276.0,
+        "q1": 585622.0,
+        "q3": 586836.0,
+        "iqr": 1214.0,
+        "min": 583077,
+        "max": 588755
+      },
+      "full_gas_per_op": 146569.0,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 294565.0,
+        "q1": 293911.0,
+        "q3": 295125.0,
+        "iqr": 1214.0,
+        "min": 291366,
+        "max": 297044
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 4315.681375,
+        "q1": 4301.398333749999,
+        "q3": 4320.645437249999,
+        "iqr": 19.247103499999866,
+        "min": 4239.799625,
+        "max": 4345.528084
+      },
+      "prove_ms_per_op": 1078.92034375,
+      "witness_ms": {
+        "n": 30,
+        "median": 28.9467705,
+        "q1": 27.98607225,
+        "q3": 29.50563575,
+        "iqr": 1.5195635000000003,
+        "min": 27.502167,
+        "max": 30.994958
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.6365415,
+        "q1": 7.591761,
+        "q3": 7.76801,
+        "iqr": 0.17624900000000032,
+        "min": 7.556042,
+        "max": 9.753417
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 723419136,
+      "public_inputs": 1,
+      "r1cs": 7096,
+      "plonk_gates": 10525,
+      "setup_ms": 876.984584,
+      "setup_peak_rss_bytes": 639139840,
+      "key_bytes": 25016016,
+      "deploy_gas": 5293653,
+      "contract_bytes": {
+        "verifier": 5783,
+        "poseidon": 16276,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_hybrid_4_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "system": "groth16",
+      "n": 4,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 239358.0,
+        "q1": 239346.0,
+        "q3": 239370.0,
+        "iqr": 24.0,
+        "min": 239334,
+        "max": 239370
+      },
+      "full_gas_per_op": 59839.5,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 228905.0,
+        "q1": 228893.0,
+        "q3": 228917.0,
+        "iqr": 24.0,
+        "min": 228881,
+        "max": 228917
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 149.5920205,
+        "q1": 148.717771,
+        "q3": 150.09670775,
+        "iqr": 1.3789367500000083,
+        "min": 146.902125,
+        "max": 154.269375
+      },
+      "prove_ms_per_op": 37.398005125,
+      "witness_ms": {
+        "n": 30,
+        "median": 50.805875,
+        "q1": 50.532541499999994,
+        "q3": 51.03579225,
+        "iqr": 0.5032507500000065,
+        "min": 50.339791,
+        "max": 51.489417
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 6.802063,
+        "q1": 5.262719000000001,
+        "q3": 8.0543645,
+        "iqr": 2.7916454999999996,
+        "min": 5.143041,
+        "max": 11.755416
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 621658112,
+      "public_inputs": 3,
+      "r1cs": 6256,
+      "plonk_gates": null,
+      "setup_ms": 3520.756916,
+      "setup_peak_rss_bytes": 270696448,
+      "key_bytes": 2888204,
+      "deploy_gas": 704334,
+      "contract_bytes": {
+        "verifier": 1560,
+        "wrapper": 1199
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_open_8_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "system": "groth16",
+      "n": 8,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 373337.0,
+        "q1": 373313.0,
+        "q3": 373337.0,
+        "iqr": 24.0,
+        "min": 373289,
+        "max": 373349
+      },
+      "full_gas_per_op": 46667.125,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 373337.0,
+        "q1": 373313.0,
+        "q3": 373337.0,
+        "iqr": 24.0,
+        "min": 373289,
+        "max": 373349
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 236.4001875,
+        "q1": 233.15045824999999,
+        "q3": 238.62870875,
+        "iqr": 5.4782505000000015,
+        "min": 230.124959,
+        "max": 246.01775
+      },
+      "prove_ms_per_op": 29.5500234375,
+      "witness_ms": {
+        "n": 30,
+        "median": 22.133771,
+        "q1": 21.8848335,
+        "q3": 22.36100025,
+        "iqr": 0.47616675000000086,
+        "min": 21.372625,
+        "max": 24.492375
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.612979,
+        "q1": 4.68214625,
+        "q3": 5.94860375,
+        "iqr": 1.2664575000000005,
+        "min": 4.345333,
+        "max": 7.393792
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 648314880,
+      "public_inputs": 24,
+      "r1cs": 8304,
+      "plonk_gates": 12880,
+      "setup_ms": 4416.064916,
+      "setup_peak_rss_bytes": 307232768,
+      "key_bytes": 4318704,
+      "deploy_gas": 818901,
+      "contract_bytes": {
+        "verifier": 3545
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_open_8_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "system": "plonk",
+      "n": 8,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 320888.0,
+        "q1": 320312.5,
+        "q3": 321478.5,
+        "iqr": 1166.0,
+        "min": 318570,
+        "max": 322192
+      },
+      "full_gas_per_op": 40111.0,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 320888.0,
+        "q1": 320312.5,
+        "q3": 321478.5,
+        "iqr": 1166.0,
+        "min": 318570,
+        "max": 322192
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 5000.562125,
+        "q1": 4989.9200205,
+        "q3": 5007.9714272500005,
+        "iqr": 18.05140675000075,
+        "min": 4931.767541,
+        "max": 5036.568958
+      },
+      "prove_ms_per_op": 625.070265625,
+      "witness_ms": {
+        "n": 30,
+        "median": 22.271333,
+        "q1": 22.104885749999998,
+        "q3": 23.20952075,
+        "iqr": 1.1046350000000018,
+        "min": 21.846709,
+        "max": 24.526625
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.88025,
+        "q1": 7.8415005,
+        "q3": 7.911208,
+        "iqr": 0.06970749999999981,
+        "min": 7.806542,
+        "max": 9.966125
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 786219008,
+      "public_inputs": 24,
+      "r1cs": 8304,
+      "plonk_gates": 12880,
+      "setup_ms": 1537.303625,
+      "setup_peak_rss_bytes": 680755200,
+      "key_bytes": 85418324,
+      "deploy_gas": 2369065,
+      "contract_bytes": {
+        "verifier": 10730
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_hashed_8_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "system": "groth16",
+      "n": 8,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 792126.0,
+        "q1": 792117.0,
+        "q3": 792135.0,
+        "iqr": 18.0,
+        "min": 792102,
+        "max": 792138
+      },
+      "full_gas_per_op": 99015.75,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 214597.0,
+        "q1": 214588.0,
+        "q3": 214606.0,
+        "iqr": 18.0,
+        "min": 214573,
+        "max": 214609
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 305.1529165,
+        "q1": 302.87654175,
+        "q3": 306.5890215,
+        "iqr": 3.71247975,
+        "min": 297.623917,
+        "max": 311.477333
+      },
+      "prove_ms_per_op": 38.1441145625,
+      "witness_ms": {
+        "n": 30,
+        "median": 31.769020500000003,
+        "q1": 31.38145825,
+        "q3": 32.29246825,
+        "iqr": 0.9110099999999974,
+        "min": 31.151666,
+        "max": 34.086958
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.3549375,
+        "q1": 5.18278125,
+        "q3": 6.43930175,
+        "iqr": 1.2565205000000006,
+        "min": 5.028667,
+        "max": 9.276208
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 679575552,
+      "public_inputs": 1,
+      "r1cs": 14192,
+      "plonk_gates": 21049,
+      "setup_ms": 6103.501916,
+      "setup_peak_rss_bytes": 346390528,
+      "key_bytes": 6413052,
+      "deploy_gas": 4341549,
+      "contract_bytes": {
+        "verifier": 1374,
+        "poseidon": 16276,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_hashed_8_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "system": "plonk",
+      "n": 8,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 871666.0,
+        "q1": 870944.0,
+        "q3": 872809.5,
+        "iqr": 1865.5,
+        "min": 869922,
+        "max": 873996
+      },
+      "full_gas_per_op": 108958.25,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 294523.0,
+        "q1": 293801.0,
+        "q3": 295666.5,
+        "iqr": 1865.5,
+        "min": 292779,
+        "max": 296853
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 8409.499709,
+        "q1": 8389.30547925,
+        "q3": 8420.323437,
+        "iqr": 31.01795774999846,
+        "min": 8379.145833,
+        "max": 8447.166333
+      },
+      "prove_ms_per_op": 1051.187463625,
+      "witness_ms": {
+        "n": 30,
+        "median": 33.1365,
+        "q1": 32.3858855,
+        "q3": 33.527322749999996,
+        "iqr": 1.1414372499999956,
+        "min": 32.00225,
+        "max": 34.327
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.706479,
+        "q1": 7.66494775,
+        "q3": 9.24746875,
+        "iqr": 1.5825209999999998,
+        "min": 7.610334,
+        "max": 9.923042
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 1082228736,
+      "public_inputs": 1,
+      "r1cs": 14192,
+      "plonk_gates": 21049,
+      "setup_ms": 1567.167167,
+      "setup_peak_rss_bytes": 747651072,
+      "key_bytes": 50030656,
+      "deploy_gas": 5297946,
+      "contract_bytes": {
+        "verifier": 5803,
+        "poseidon": 16276,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_hybrid_8_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "system": "groth16",
+      "n": 8,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 245902.0,
+        "q1": 245890.0,
+        "q3": 245914.0,
+        "iqr": 24.0,
+        "min": 245878,
+        "max": 245914
+      },
+      "full_gas_per_op": 30737.75,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 228917.0,
+        "q1": 228905.0,
+        "q3": 228929.0,
+        "iqr": 24.0,
+        "min": 228893,
+        "max": 228929
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 271.9222085,
+        "q1": 269.77369799999997,
+        "q3": 274.21877125000003,
+        "iqr": 4.445073250000064,
+        "min": 264.258709,
+        "max": 278.65025
+      },
+      "prove_ms_per_op": 33.9902760625,
+      "witness_ms": {
+        "n": 30,
+        "median": 55.706625,
+        "q1": 55.41056225,
+        "q3": 56.00377125,
+        "iqr": 0.5932090000000017,
+        "min": 55.086208,
+        "max": 58.517292
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 6.9432290000000005,
+        "q1": 5.57937525,
+        "q3": 7.94107275,
+        "iqr": 2.3616975,
+        "min": 5.2,
+        "max": 9.466209
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 707182592,
+      "public_inputs": 3,
+      "r1cs": 12512,
+      "plonk_gates": null,
+      "setup_ms": 5696.375792,
+      "setup_peak_rss_bytes": 322142208,
+      "key_bytes": 5774396,
+      "deploy_gas": 704322,
+      "contract_bytes": {
+        "verifier": 1560,
+        "wrapper": 1199
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_open_16_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "system": "groth16",
+      "n": 16,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 539261.0,
+        "q1": 539249.0,
+        "q3": 539273.0,
+        "iqr": 24.0,
+        "min": 539213,
+        "max": 539273
+      },
+      "full_gas_per_op": 33703.8125,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 539261.0,
+        "q1": 539249.0,
+        "q3": 539273.0,
+        "iqr": 24.0,
+        "min": 539213,
+        "max": 539273
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 432.021854,
+        "q1": 430.34380224999995,
+        "q3": 434.48932275000004,
+        "iqr": 4.145520500000089,
+        "min": 420.345,
+        "max": 446.503708
+      },
+      "prove_ms_per_op": 27.001365875,
+      "witness_ms": {
+        "n": 30,
+        "median": 26.528208,
+        "q1": 26.28920825,
+        "q3": 26.73215625,
+        "iqr": 0.4429479999999977,
+        "min": 25.985291,
+        "max": 28.136917
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.666624499999999,
+        "q1": 4.701531500000001,
+        "q3": 5.9341665,
+        "iqr": 1.2326349999999993,
+        "min": 4.464083,
+        "max": 6.295542
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 881901568,
+      "public_inputs": 48,
+      "r1cs": 16608,
+      "plonk_gates": 25760,
+      "setup_ms": 6732.101667,
+      "setup_peak_rss_bytes": 425050112,
+      "key_bytes": 8635760,
+      "deploy_gas": 1310861,
+      "contract_bytes": {
+        "verifier": 5823
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_open_16_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "system": "plonk",
+      "n": 16,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 348319.0,
+        "q1": 347334.0,
+        "q3": 348866.5,
+        "iqr": 1532.5,
+        "min": 346520,
+        "max": 350118
+      },
+      "full_gas_per_op": 21769.9375,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 348319.0,
+        "q1": 347334.0,
+        "q3": 348866.5,
+        "iqr": 1532.5,
+        "min": 346520,
+        "max": 350118
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 11256.438624999999,
+        "q1": 11240.1610105,
+        "q3": 11278.789333,
+        "iqr": 38.62832250000065,
+        "min": 11221.813125,
+        "max": 11324.589083
+      },
+      "prove_ms_per_op": 703.5274140624999,
+      "witness_ms": {
+        "n": 30,
+        "median": 28.188375,
+        "q1": 27.13726025,
+        "q3": 28.28658325,
+        "iqr": 1.149322999999999,
+        "min": 26.631709,
+        "max": 29.323542
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 8.3447085,
+        "q1": 8.26829125,
+        "q3": 10.242906000000001,
+        "iqr": 1.9746147500000006,
+        "min": 8.230708,
+        "max": 10.390959
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 1239023616,
+      "public_inputs": 48,
+      "r1cs": 16608,
+      "plonk_gates": 25760,
+      "setup_ms": 4719.181167,
+      "setup_peak_rss_bytes": 780320768,
+      "key_bytes": 296664404,
+      "deploy_gas": 3469027,
+      "contract_bytes": {
+        "verifier": 15830
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_hashed_16_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "system": "groth16",
+      "n": 16,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 1362978.0,
+        "q1": 1362969.0,
+        "q3": 1362978.0,
+        "iqr": 9.0,
+        "min": 1362942,
+        "max": 1362990
+      },
+      "full_gas_per_op": 85186.125,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 214597.0,
+        "q1": 214588.0,
+        "q3": 214597.0,
+        "iqr": 9.0,
+        "min": 214561,
+        "max": 214609
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 569.4128539999999,
+        "q1": 564.10927125,
+        "q3": 572.35719775,
+        "iqr": 8.247926499999949,
+        "min": 556.361667,
+        "max": 589.630917
+      },
+      "prove_ms_per_op": 35.588303374999995,
+      "witness_ms": {
+        "n": 30,
+        "median": 40.178270999999995,
+        "q1": 39.942969000000005,
+        "q3": 40.3149685,
+        "iqr": 0.37199949999999404,
+        "min": 39.552042,
+        "max": 40.830541
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.2285625,
+        "q1": 5.183927000000001,
+        "q3": 5.358365,
+        "iqr": 0.17443799999999943,
+        "min": 5.0965,
+        "max": 9.299417
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 1030897664,
+      "public_inputs": 1,
+      "r1cs": 28384,
+      "plonk_gates": 42097,
+      "setup_ms": 8820.352708,
+      "setup_peak_rss_bytes": 501317632,
+      "key_bytes": 12824412,
+      "deploy_gas": 4341549,
+      "contract_bytes": {
+        "verifier": 1374,
+        "poseidon": 16276,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_hashed_16_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "system": "plonk",
+      "n": 16,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 1442744.0,
+        "q1": 1442303.0,
+        "q3": 1443099.0,
+        "iqr": 796.0,
+        "min": 1440413,
+        "max": 1444279
+      },
+      "full_gas_per_op": 90171.5,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 294749.0,
+        "q1": 294308.0,
+        "q3": 295104.0,
+        "iqr": 796.0,
+        "min": 292418,
+        "max": 296284
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 16458.619208,
+        "q1": 16425.9521255,
+        "q3": 16483.738061999997,
+        "iqr": 57.78593649999675,
+        "min": 16359.495125,
+        "max": 16560.309917
+      },
+      "prove_ms_per_op": 1028.6637005,
+      "witness_ms": {
+        "n": 30,
+        "median": 41.3897915,
+        "q1": 40.71114625,
+        "q3": 42.10507275,
+        "iqr": 1.3939264999999992,
+        "min": 40.137625,
+        "max": 43.902209
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 7.69775,
+        "q1": 7.665698,
+        "q3": 8.012031,
+        "iqr": 0.34633300000000045,
+        "min": 7.595584,
+        "max": 9.9315
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 768.0,
+        "q1": 768.0,
+        "q3": 768.0,
+        "iqr": 0.0,
+        "min": 768,
+        "max": 768
+      },
+      "peak_rss_bytes": 1402142720,
+      "public_inputs": 1,
+      "r1cs": 28384,
+      "plonk_gates": 42097,
+      "setup_ms": 2939.048917,
+      "setup_peak_rss_bytes": 1007960064,
+      "key_bytes": 100059936,
+      "deploy_gas": 5302266,
+      "contract_bytes": {
+        "verifier": 5823,
+        "poseidon": 16276,
+        "wrapper": 1690
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    },
+    {
+      "id": "aave_health_hybrid_16_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "system": "groth16",
+      "n": 16,
+      "input": "generated",
+      "runs": 30,
+      "planned_runs": 30,
+      "full_gas": {
+        "n": 30,
+        "median": 258998.0,
+        "q1": 258998.0,
+        "q3": 259010.0,
+        "iqr": 12.0,
+        "min": 258974,
+        "max": 259010
+      },
+      "full_gas_per_op": 16187.375,
+      "proof_only_gas": {
+        "n": 30,
+        "median": 228917.0,
+        "q1": 228917.0,
+        "q3": 228929.0,
+        "iqr": 12.0,
+        "min": 228893,
+        "max": 228929
+      },
+      "prove_ms": {
+        "n": 30,
+        "median": 526.0533539999999,
+        "q1": 520.24530225,
+        "q3": 531.41367775,
+        "iqr": 11.168375500000025,
+        "min": 511.143875,
+        "max": 538.75125
+      },
+      "prove_ms_per_op": 32.878334624999994,
+      "witness_ms": {
+        "n": 30,
+        "median": 70.3385,
+        "q1": 69.25491625000001,
+        "q3": 70.89657325,
+        "iqr": 1.641656999999995,
+        "min": 67.277583,
+        "max": 72.805291
+      },
+      "verify_ms": {
+        "n": 30,
+        "median": 5.544708,
+        "q1": 5.3885000000000005,
+        "q3": 5.8036977499999995,
+        "iqr": 0.41519774999999903,
+        "min": 5.32675,
+        "max": 8.139917
+      },
+      "proof_bytes": {
+        "n": 30,
+        "median": 256.0,
+        "q1": 256.0,
+        "q3": 256.0,
+        "iqr": 0.0,
+        "min": 256,
+        "max": 256
+      },
+      "peak_rss_bytes": 1080999936,
+      "public_inputs": 3,
+      "r1cs": 25024,
+      "plonk_gates": null,
+      "setup_ms": 7962.39,
+      "setup_peak_rss_bytes": 500809728,
+      "key_bytes": 11546780,
+      "deploy_gas": 704142,
+      "contract_bytes": {
+        "verifier": 1559,
+        "wrapper": 1199
+      },
+      "over_code_limit": false,
+      "over_tx_gas_cap": false
+    }
+  ]
+}

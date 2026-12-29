@@ -1,0 +1,42 @@
+{
+  "config": "uniswap_v2_open_5_groth16",
+  "contracts": {
+    "verifier": {
+      "deploy_gas": 531254,
+      "bytecode_bytes": 2213,
+      "mainnet": "deployable"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "onchain_result": "accepted",
+      "proof_only_gas": 277585,
+      "full_gas": 277585
+    },
+    {
+      "run": 2,
+      "onchain_result": "accepted",
+      "proof_only_gas": 277633,
+      "full_gas": 277633
+    },
+    {
+      "run": 3,
+      "onchain_result": "accepted",
+      "proof_only_gas": 277597,
+      "full_gas": 277597
+    },
+    {
+      "run": 4,
+      "onchain_result": "accepted",
+      "proof_only_gas": 277621,
+      "full_gas": 277621
+    },
+    {
+      "run": 5,
+      "onchain_result": "accepted",
+      "proof_only_gas": 277609,
+      "full_gas": 277609
+    }
+  ]
+}

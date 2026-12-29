@@ -1,0 +1,997 @@
+{
+  "plan": "night",
+  "seed": "night-2026-12-28",
+  "excluded": [],
+  "warmup_runs": 1,
+  "started_at": "2026-12-27T21:40:07.654Z",
+  "deadline": 1798434607655,
+  "environment": {
+    "recorded_at": "2026-12-27T21:40:07.658Z",
+    "git_commit": "1bf726395640e9b2b015b9b4ac200788e529cd6c",
+    "macos": "27.3",
+    "node": "20.20.2",
+    "circom": "2.2.3",
+    "circom_flag": "--O1",
+    "snarkjs": "0.7.6",
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "hardhat": "2.28.6",
+    "hardfork": "osaka",
+    "solc": {
+      "version": "0.8.20",
+      "optimizer": true,
+      "runs": 200,
+      "evmVersion": "paris"
+    },
+    "gas_includes_21000_base": true,
+    "machine": {
+      "model": "Mac16,12",
+      "cpu": "Apple M4",
+      "cores": 10,
+      "ram_bytes": 17179869184,
+      "os": "Darwin 27.3.0 arm64"
+    }
+  },
+  "order": [
+    {
+      "id": "aave_health_hashed_1_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_open_16_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 16,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_open_4_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_hashed_4_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_open_4_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 4,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_open_1_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_open_4_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_open_8_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 8,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_hashed_8_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 8,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_hybrid_4_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_hashed_16_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 16,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_hashed_16_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 16,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_hashed_16_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 16,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_hybrid_1_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_hashed_8_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 8,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_open_8_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 8,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_hashed_8_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 8,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_hashed_4_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 4,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_open_16_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 16,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_open_1_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_open_16_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 16,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_open_8_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 8,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_hashed_1_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_open_4_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 4,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_open_16_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 16,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_hybrid_8_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 8,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_hybrid_4_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_hybrid_8_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 8,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_hashed_8_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 8,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_hybrid_16_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 16,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_hybrid_1_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_hashed_1_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 1,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_open_1_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_hashed_1_plonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 1,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_hashed_16_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 16,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_hybrid_16_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 16,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_open_8_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 8,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_hashed_4_plonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 4,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_open_1_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "uniswap_v2_hashed_4_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 30
+    },
+    {
+      "id": "aave_health_open_7_groth16",
+      "block": 2,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 7,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 5
+    },
+    {
+      "id": "aave_health_open_5_plonk",
+      "block": 2,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 5,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 5
+    },
+    {
+      "id": "uniswap_v2_open_5_plonk",
+      "block": 2,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 5,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 5
+    },
+    {
+      "id": "uniswap_v2_open_6_plonk",
+      "block": 2,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 6,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 5
+    },
+    {
+      "id": "aave_health_open_6_plonk",
+      "block": 2,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 6,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 5
+    },
+    {
+      "id": "aave_health_open_5_groth16",
+      "block": 2,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 5,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 5
+    },
+    {
+      "id": "uniswap_v2_open_5_groth16",
+      "block": 2,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 5,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 5
+    },
+    {
+      "id": "uniswap_v2_open_7_plonk",
+      "block": 2,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 7,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 5
+    },
+    {
+      "id": "aave_health_open_6_groth16",
+      "block": 2,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 6,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 5
+    },
+    {
+      "id": "uniswap_v2_open_6_groth16",
+      "block": 2,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 6,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 5
+    },
+    {
+      "id": "uniswap_v2_open_7_groth16",
+      "block": 2,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 7,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 5
+    },
+    {
+      "id": "aave_health_open_7_plonk",
+      "block": 2,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 7,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 5
+    },
+    {
+      "id": "aave_health_open_1_plonk_worst_case",
+      "block": 3,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "plonk",
+      "input": "worst_case",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_1_groth16_medium",
+      "block": 3,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "medium",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_1_groth16_large",
+      "block": 3,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "large",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_1_groth16_worst_case",
+      "block": 3,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "worst_case",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_1_groth16_small",
+      "block": 3,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "small",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_1_groth16_large",
+      "block": 3,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "large",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_1_plonk_large",
+      "block": 3,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "plonk",
+      "input": "large",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_1_groth16_worst_case",
+      "block": 3,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "worst_case",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_1_groth16_boundary",
+      "block": 3,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "boundary",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_1_plonk_small",
+      "block": 3,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "plonk",
+      "input": "small",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_1_plonk_small",
+      "block": 3,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "plonk",
+      "input": "small",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_1_plonk_medium",
+      "block": 3,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "plonk",
+      "input": "medium",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_1_plonk_large",
+      "block": 3,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "plonk",
+      "input": "large",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_1_groth16_small",
+      "block": 3,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "small",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_1_groth16_boundary",
+      "block": 3,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "boundary",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_1_plonk_boundary",
+      "block": 3,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "plonk",
+      "input": "boundary",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_1_plonk_worst_case",
+      "block": 3,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "plonk",
+      "input": "worst_case",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_1_plonk_boundary",
+      "block": 3,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "plonk",
+      "input": "boundary",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_1_groth16_medium",
+      "block": 3,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "medium",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_1_plonk_medium",
+      "block": 3,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "plonk",
+      "input": "medium",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hybrid_64_groth16",
+      "block": 4,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 64,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hashed_64_plonk",
+      "block": 4,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 64,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_64_groth16",
+      "block": 4,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 64,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hashed_64_groth16",
+      "block": 4,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 64,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_64_groth16",
+      "block": 4,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 64,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_64_plonk",
+      "block": 4,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 64,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hybrid_64_groth16",
+      "block": 4,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 64,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hashed_64_plonk",
+      "block": 4,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 64,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_64_plonk",
+      "block": 4,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 64,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hashed_64_groth16",
+      "block": 4,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 64,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_4_fflonk",
+      "block": 5,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 4,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_16_fflonk",
+      "block": 5,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 16,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_4_fflonk",
+      "block": 5,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 4,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_1_fflonk",
+      "block": 5,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_1_fflonk",
+      "block": 5,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_8_fflonk",
+      "block": 5,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 8,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_8_fflonk",
+      "block": 5,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 8,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_16_fflonk",
+      "block": 5,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 16,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_256_groth16",
+      "block": 6,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 256,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hashed_256_groth16",
+      "block": 6,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 256,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hashed_256_plonk",
+      "block": 6,
+      "circuit": "uniswap_v2",
+      "mode": "hashed",
+      "n": 256,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_256_groth16",
+      "block": 6,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 256,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hashed_256_plonk",
+      "block": 6,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 256,
+      "system": "plonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hashed_256_groth16",
+      "block": 6,
+      "circuit": "aave_health",
+      "mode": "hashed",
+      "n": 256,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    }
+  ]
+}

@@ -1,133 +1,210 @@
 // =====================================================================
 // scripts/compute_inputs.js
 // ---------------------------------------------------------------------
-// Generates a valid input JSON for one of the circuits.  Run BEFORE
-// running scripts/build.sh + scripts/benchmark.sh, otherwise the witness
-// generator will fail with "constraint not satisfied" because the
-// commitment / expected output won't match.
+// Generates input JSON files for FIVE input regimes per circuit, so we
+// can empirically test whether prove/verify times depend on the input
+// magnitude (they shouldn't — R1CS circuit size is input-independent —
+// but the paper benefits from showing this rather than assuming it).
+//
+// Five regimes for each circuit:
+//   small        : tiny realistic values (retail-scale)
+//   medium       : typical values
+//   large        : whale-scale, still well inside the BIT_WIDTH cap
+//   boundary     : pushed near the BIT_WIDTH ceiling — stresses range checks
+//   worst_case   : pathological-but-valid (huge swap impact / extreme HF)
+//
+// Each regime writes to:
+//   inputs/<circuit>_input_<regime>.json
 //
 // Usage:
 //   node scripts/compute_inputs.js uniswap_v2
 //   node scripts/compute_inputs.js aave_health
-//   node scripts/compute_inputs.js curve_stableswap
-//
-// Output: writes  inputs/<circuit>_input.json
-//
-// Why this script exists:
-//   The commitment field must be the actual Poseidon hash of the private
-//   inputs.  You can't know it without running circomlibjs, so we
-//   compute it here in JavaScript using the SAME Poseidon instance the
-//   circuit uses.  Same goes for amountOut — we recompute it with
-//   BigInt math so the witness matches the constraint system bit-for-bit.
+//   node scripts/compute_inputs.js all
 // =====================================================================
 
 const fs = require("fs");
 const path = require("path");
 const { buildPoseidon } = require("circomlibjs");
 
-const CIRCUIT = process.argv[2];
-if (!CIRCUIT) {
-    console.error("Usage: node scripts/compute_inputs.js <circuit_name>");
-    console.error("       circuit_name in: uniswap_v2 | aave_health | curve_stableswap");
+const TARGET = process.argv[2];
+if (!TARGET) {
+    console.error("Usage: node scripts/compute_inputs.js <circuit|all>");
+    console.error("       circuit in: uniswap_v2 | aave_health | all");
     process.exit(1);
 }
 
 const OUT_DIR = path.join(__dirname, "..", "inputs");
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
+// ---------------------------------------------------------------------
+// Uniswap V2 regimes — the circuit range-checks amountIn, reserveIn and
+// reserveOut to 112 bits, so every value must be below 2^112 ≈ 5.19e33.
+// ---------------------------------------------------------------------
+function v2Regimes() {
+    const E15 = 10n ** 15n;
+    const E18 = 10n ** 18n;
+    return {
+        // Retail-scale: 0.001 ETH swap in a 1 ETH × 1 ETH pool
+        small: {
+            amountIn:   1n * E15,
+            reserveIn:  1n * E18,
+            reserveOut: 1n * E18,
+        },
+        // Existing default
+        medium: {
+            amountIn:   1n * E18,                 // 1 ETH
+            reserveIn:  5_000n * E18,             // 5,000 ETH
+            reserveOut: 10n * E18,                // 10 tokens
+        },
+        // Whale-scale, still ~10^22 wei range
+        large: {
+            amountIn:   100n * E18,               // 100 ETH
+            reserveIn:  100_000n * E18,           // 100k ETH
+            reserveOut: 1_000n * E18,             // 1k tokens
+        },
+        // Boundary: every private input at the 112-bit cap the circuit
+        // enforces (2^112 - 1, the uint112 maximum of Uniswap V2 reserves).
+        boundary: {
+            amountIn:   2n ** 112n - 1n,
+            reserveIn:  2n ** 112n - 1n,
+            reserveOut: 2n ** 112n - 1n,
+        },
+        // Worst-case: amountIn comparable to reserveIn (50% swap impact),
+        // moderate magnitude so the bit decomposition has work to do.
+        worst_case: {
+            amountIn:   1n * 10n ** 22n,
+            reserveIn:  1n * 10n ** 22n,
+            reserveOut: 5n * 10n ** 21n,
+        },
+    };
+}
+
+// ---------------------------------------------------------------------
+// Aave health-factor regimes — circuit BIT_WIDTH=64.
+// SafeDiv(64) range-checks the denominator (totalDebtETH) AND the
+// quotient (healthFactor) to fit in 64 bits.  2^64 ≈ 1.8e19.
+//
+// CRITICAL: totalDebtETH must satisfy totalDebtETH < 2^64 ≈ 1.8e19.
+// In wei terms, that's about 18.4 ETH max debt — a real constraint
+// the paper should mention.
+// ---------------------------------------------------------------------
+function aaveRegimes() {
+    const E15 = 10n ** 15n;
+    const E18 = 10n ** 18n;
+    return {
+        // Retail-scale: 0.1 ETH collateral, 0.05 ETH debt
+        small: {
+            totalCollateralETH:  100n * E15,      // 0.1 ETH
+            totalDebtETH:         50n * E15,      // 0.05 ETH
+            liquidationThreshold: 8000n,
+        },
+        // Existing default
+        medium: {
+            totalCollateralETH:  10n * E18,       // 10 ETH
+            totalDebtETH:         5n * E18,       // 5 ETH
+            liquidationThreshold: 8000n,
+        },
+        // Large: near the 64-bit cap (2^64 - 1 ≈ 18.4 ETH).
+        // 16 ETH collateral, 10 ETH debt — well under cap, healthy ratio.
+        large: {
+            totalCollateralETH:  16n * E18,       // 16 ETH
+            totalDebtETH:        10n * E18,       // 10 ETH
+            liquidationThreshold: 8000n,
+        },
+        // Boundary: healthFactor EXACTLY at 10000 (liquidation threshold).
+        // healthFactor = (C * T) / D = 10000  =>  C * T = 10000 * D
+        // Pick T=8000, D=8e18, then C * 8000 = 8e22  =>  C = 1e19.
+        boundary: {
+            totalCollateralETH: 10n * E18,
+            totalDebtETH:        8n * E18,
+            liquidationThreshold: 8000n,
+        },
+        // Worst-case: tiny debt → very large healthFactor (still 64-bit-safe).
+        // 16 ETH * 9999 / 0.001 ETH ≈ 1.6e8 — fits in 28 bits, well under 64.
+        worst_case: {
+            totalCollateralETH: 16n * E18,        // 16 ETH
+            totalDebtETH:       1n * E15,         // 0.001 ETH
+            liquidationThreshold: 9999n,
+        },
+    };
+}
+
+// ---------------------------------------------------------------------
+// Per-circuit constructors of the full input JSON (incl. Poseidon
+// commitment + closed-form expected output).
+// ---------------------------------------------------------------------
+function buildV2(F, poseidon, p) {
+    const numerator   = p.amountIn * 997n * p.reserveOut;
+    const denominator = p.reserveIn * 1000n + p.amountIn * 997n;
+    const amountOut   = numerator / denominator;
+
+    const commitment = F.toString(
+        poseidon([p.amountIn, p.reserveIn, p.reserveOut])
+    );
+
+    return {
+        amountIn:   p.amountIn.toString(),
+        reserveIn:  p.reserveIn.toString(),
+        reserveOut: p.reserveOut.toString(),
+        amountOut:  amountOut.toString(),
+        commitment,
+    };
+}
+
+function buildAave(F, poseidon, p) {
+    const healthFactor = (p.totalCollateralETH * p.liquidationThreshold)
+                       / p.totalDebtETH;
+    const isHealthy    = healthFactor >= 10000n ? 1n : 0n;
+
+    const commitment = F.toString(poseidon([
+        p.totalCollateralETH,
+        p.totalDebtETH,
+        p.liquidationThreshold,
+    ]));
+
+    return {
+        totalCollateralETH:   p.totalCollateralETH.toString(),
+        totalDebtETH:         p.totalDebtETH.toString(),
+        liquidationThreshold: p.liquidationThreshold.toString(),
+        healthFactor:         healthFactor.toString(),
+        isHealthy:            isHealthy.toString(),
+        commitment,
+    };
+}
+
 (async () => {
     const poseidon = await buildPoseidon();
     const F = poseidon.F;
 
-    if (CIRCUIT === "uniswap_v2") {
-        // ---- choose realistic-but-small numbers (units: wei) ----
-        const amountIn   = 1_000_000_000_000_000_000n;       // 1 token in
-        const reserveIn  = 5_000_000_000_000_000_000_000n;   // 5000 token in pool
-        const reserveOut = 10_000_000_000_000_000_000n;      // 10 token out pool
-
-        // Constant-product with 0.3% fee, exactly like UniswapV2Library:
-        const numerator   = amountIn * 997n * reserveOut;
-        const denominator = reserveIn * 1000n + amountIn * 997n;
-        const amountOut   = numerator / denominator;
-
-        // Poseidon(3) over the same field the circuit uses.
-        const commitment = F.toString(
-            poseidon([amountIn, reserveIn, reserveOut])
-        );
-
-        const json = {
-            amountIn:   amountIn.toString(),
-            reserveIn:  reserveIn.toString(),
-            reserveOut: reserveOut.toString(),
-            amountOut:  amountOut.toString(),
-            commitment: commitment,
-        };
-        const out = path.join(OUT_DIR, "uniswap_v2_input.json");
-        fs.writeFileSync(out, JSON.stringify(json, null, 2));
-        console.log("wrote", out);
-        console.log(json);
-        return;
+    const wantV2   = TARGET === "uniswap_v2"  || TARGET === "all";
+    const wantAave = TARGET === "aave_health" || TARGET === "all";
+    if (!wantV2 && !wantAave) {
+        console.error(`Unknown target: ${TARGET}`);
+        process.exit(1);
     }
 
-    if (CIRCUIT === "aave_health") {
-        const totalCollateralETH    = 10_000_000_000_000_000_000n; // 10 ETH
-        const totalDebtETH          =  5_000_000_000_000_000_000n; //  5 ETH
-        const liquidationThreshold  = 8000n;                       // 80%, in bps
-
-        // healthFactor = (collateral * threshold) / debt   (in bps)
-        const healthFactor = (totalCollateralETH * liquidationThreshold)
-                             / totalDebtETH;
-        const isHealthy    = healthFactor >= 10000n ? 1n : 0n;
-
-        const commitment = F.toString(poseidon([
-            totalCollateralETH,
-            totalDebtETH,
-            liquidationThreshold,
-        ]));
-
-        const json = {
-            totalCollateralETH:   totalCollateralETH.toString(),
-            totalDebtETH:         totalDebtETH.toString(),
-            liquidationThreshold: liquidationThreshold.toString(),
-            healthFactor:         healthFactor.toString(),
-            isHealthy:            isHealthy.toString(),
-            commitment:           commitment,
-        };
-        const out = path.join(OUT_DIR, "aave_health_input.json");
-        fs.writeFileSync(out, JSON.stringify(json, null, 2));
-        console.log("wrote", out);
-        console.log(json);
-        return;
+    if (wantV2) {
+        const regimes = v2Regimes();
+        for (const [name, p] of Object.entries(regimes)) {
+            const json = buildV2(F, poseidon, p);
+            const out = path.join(OUT_DIR, `uniswap_v2_input_${name}.json`);
+            fs.writeFileSync(out, JSON.stringify(json, null, 2));
+            console.log(`[uniswap_v2/${name}] wrote ${out}`);
+            console.log(`  amountIn=${json.amountIn}  amountOut=${json.amountOut}`);
+        }
     }
 
-    if (CIRCUIT === "curve_stableswap") {
-        // 2-token, perfectly balanced pool: x1 == x2 means D == 2*x1 is the
-        // fixed point of Newton's method, so D_new == D_prev exactly.  This
-        // gives us a stable, reproducible test vector.
-        const x1     = 1_000_000_000_000_000_000_000n;
-        const x2     = 1_000_000_000_000_000_000_000n;
-        const A      = 100n;
-        const D_prev = 2_000_000_000_000_000_000_000n;
-        const D_new  = 2_000_000_000_000_000_000_000n;
-
-        const commitment = F.toString(poseidon([x1, x2, A, D_prev]));
-
-        const json = {
-            x1:         x1.toString(),
-            x2:         x2.toString(),
-            A:          A.toString(),
-            D_prev:     D_prev.toString(),
-            D_new:      D_new.toString(),
-            commitment: commitment,
-        };
-        const out = path.join(OUT_DIR, "curve_stableswap_input.json");
-        fs.writeFileSync(out, JSON.stringify(json, null, 2));
-        console.log("wrote", out);
-        console.log(json);
-        return;
+    if (wantAave) {
+        const regimes = aaveRegimes();
+        for (const [name, p] of Object.entries(regimes)) {
+            const json = buildAave(F, poseidon, p);
+            const out = path.join(OUT_DIR, `aave_health_input_${name}.json`);
+            fs.writeFileSync(out, JSON.stringify(json, null, 2));
+            console.log(`[aave_health/${name}] wrote ${out}`);
+            console.log(`  collateral=${json.totalCollateralETH}  debt=${json.totalDebtETH}  HF=${json.healthFactor}  healthy=${json.isHealthy}`);
+        }
     }
-
-    console.error(`Unknown circuit: ${CIRCUIT}`);
-    console.error("Supported: uniswap_v2 | aave_health | curve_stableswap");
+})().catch((err) => {
+    console.error("compute_inputs failed:", err);
     process.exit(1);
-})();
+});

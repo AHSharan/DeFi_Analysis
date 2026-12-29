@@ -1,0 +1,390 @@
+[00:40:07] === block 1: 40 configurations, estimate 1.42 h
+[00:40:07] build uniswap_v2_open_1
+[00:40:11] build aave_health_hashed_1
+[00:40:14] block 1, 1/40 aave_health_hashed_1_groth16: 30 runs
+[00:40:17] build aave_health_open_16
+[00:40:35] block 1, 2/40 aave_health_open_16_groth16: 30 runs
+[00:40:50] build uniswap_v2_open_4
+[00:40:57] block 1, 3/40 uniswap_v2_open_4_groth16: 30 runs
+[00:41:02] build aave_health_hashed_4
+[00:41:08] block 1, 4/40 aave_health_hashed_4_groth16: 30 runs
+[00:41:15] block 1, 5/40 uniswap_v2_open_4_plonk: 30 runs
+[00:43:36] build aave_health_open_1
+[00:43:38] block 1, 6/40 aave_health_open_1_plonk: 30 runs
+[00:43:58] build aave_health_open_4
+[00:44:03] block 1, 7/40 aave_health_open_4_groth16: 30 runs
+[00:44:09] build uniswap_v2_open_8
+[00:44:21] block 1, 8/40 uniswap_v2_open_8_plonk: 30 runs
+[00:49:18] build uniswap_v2_hashed_8
+[00:49:28] block 1, 9/40 uniswap_v2_hashed_8_plonk: 30 runs
+[00:54:09] build uniswap_v2_hybrid_4
+[00:54:15] block 1, 10/40 uniswap_v2_hybrid_4_groth16: 30 runs
+[00:54:23] build aave_health_hashed_16
+[00:54:37] block 1, 11/40 aave_health_hashed_16_groth16: 30 runs
+[00:54:59] build uniswap_v2_hashed_16
+[00:55:13] block 1, 12/40 uniswap_v2_hashed_16_plonk: 30 runs
+[01:04:16] block 1, 13/40 aave_health_hashed_16_plonk: 30 runs
+[01:13:16] build uniswap_v2_hybrid_1
+[01:13:20] block 1, 14/40 uniswap_v2_hybrid_1_groth16: 30 runs
+[01:13:25] build aave_health_hashed_8
+[01:13:34] block 1, 15/40 aave_health_hashed_8_groth16: 30 runs
+[01:13:46] block 1, 16/40 uniswap_v2_open_8_groth16: 30 runs
+[01:13:55] block 1, 17/40 uniswap_v2_hashed_8_groth16: 30 runs
+[01:14:07] build uniswap_v2_hashed_4
+[01:14:13] block 1, 18/40 uniswap_v2_hashed_4_plonk: 30 runs
+[01:16:30] block 1, 19/40 aave_health_open_16_plonk: 30 runs
+[01:22:23] block 1, 20/40 uniswap_v2_open_1_groth16: 30 runs
+[01:22:26] build uniswap_v2_open_16
+[01:22:50] block 1, 21/40 uniswap_v2_open_16_groth16: 30 runs
+[01:23:06] build aave_health_open_8
+[01:23:15] block 1, 22/40 aave_health_open_8_plonk: 30 runs
+[01:25:50] build uniswap_v2_hashed_1
+[01:25:53] block 1, 23/40 uniswap_v2_hashed_1_groth16: 30 runs
+[01:25:56] block 1, 24/40 aave_health_open_4_plonk: 30 runs
+[01:27:11] block 1, 25/40 uniswap_v2_open_16_plonk: 30 runs
+[01:38:10] build aave_health_hybrid_8
+[01:38:18] block 1, 26/40 aave_health_hybrid_8_groth16: 30 runs
+[01:38:30] build aave_health_hybrid_4
+[01:38:36] block 1, 27/40 aave_health_hybrid_4_groth16: 30 runs
+[01:38:43] build uniswap_v2_hybrid_8
+[01:38:51] block 1, 28/40 uniswap_v2_hybrid_8_groth16: 30 runs
+[01:39:02] block 1, 29/40 aave_health_hashed_8_plonk: 30 runs
+[01:43:43] build uniswap_v2_hybrid_16
+[01:43:54] block 1, 30/40 uniswap_v2_hybrid_16_groth16: 30 runs
+[01:44:14] build aave_health_hybrid_1
+[01:44:18] block 1, 31/40 aave_health_hybrid_1_groth16: 30 runs
+[01:44:24] block 1, 32/40 aave_health_hashed_1_plonk: 30 runs
+[01:45:03] block 1, 33/40 uniswap_v2_open_1_plonk: 30 runs
+[01:45:43] block 1, 34/40 uniswap_v2_hashed_1_plonk: 30 runs
+[01:46:22] block 1, 35/40 uniswap_v2_hashed_16_groth16: 30 runs
+[01:46:47] build aave_health_hybrid_16
+[01:46:58] block 1, 36/40 aave_health_hybrid_16_groth16: 30 runs
+[01:47:21] block 1, 37/40 aave_health_open_8_groth16: 30 runs
+[01:47:31] block 1, 38/40 aave_health_hashed_4_plonk: 30 runs
+[01:49:55] block 1, 39/40 aave_health_open_1_groth16: 30 runs
+[01:49:58] block 1, 40/40 uniswap_v2_hashed_4_groth16: 30 runs
+[01:50:06] block 1: on-chain verification and gas
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_hashed_16_PlonkVerifier.sol:121:26:
+    |
+121 |     function verifyProof(uint256[24] calldata _proof, uint256[1] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_hashed_8_PlonkVerifier.sol:121:26:
+    |
+121 |     function verifyProof(uint256[24] calldata _proof, uint256[1] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_open_16_PlonkVerifier.sol:215:26:
+    |
+215 |     function verifyProof(uint256[24] calldata _proof, uint256[48] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_open_8_FflonkVerifier.sol:208:26:
+    |
+208 |     function verifyProof(bytes32[24] calldata proof, uint256[24] calldata pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_open_8_PlonkVerifier.sol:167:26:
+    |
+167 |     function verifyProof(uint256[24] calldata _proof, uint256[24] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/uniswap_v2_hashed_8_PlonkVerifier.sol:121:26:
+    |
+121 |     function verifyProof(uint256[24] calldata _proof, uint256[1] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/uniswap_v2_open_16_PlonkVerifier.sol:183:26:
+    |
+183 |     function verifyProof(uint256[24] calldata _proof, uint256[32] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/uniswap_v2_open_8_FflonkVerifier.sol:192:26:
+    |
+192 |     function verifyProof(bytes32[24] calldata proof, uint256[16] calldata pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/uniswap_v2_open_8_PlonkVerifier.sol:151:26:
+    |
+151 |     function verifyProof(uint256[24] calldata _proof, uint256[16] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Compiled 33 Solidity files successfully (evm target: paris).
+  aave_health_hashed_1_groth16: 30 proofs verified on-chain
+  aave_health_open_16_groth16: 30 proofs verified on-chain
+  uniswap_v2_open_4_groth16: 30 proofs verified on-chain
+  aave_health_hashed_4_groth16: 30 proofs verified on-chain
+  uniswap_v2_open_4_plonk: 30 proofs verified on-chain
+  aave_health_open_1_plonk: 30 proofs verified on-chain
+  aave_health_open_4_groth16: 30 proofs verified on-chain
+  uniswap_v2_open_8_plonk: 30 proofs verified on-chain
+  uniswap_v2_hashed_8_plonk: 30 proofs verified on-chain
+  uniswap_v2_hybrid_4_groth16: 30 proofs verified on-chain
+  aave_health_hashed_16_groth16: 30 proofs verified on-chain
+  uniswap_v2_hashed_16_plonk: 30 proofs verified on-chain
+  aave_health_hashed_16_plonk: 30 proofs verified on-chain
+  uniswap_v2_hybrid_1_groth16: 30 proofs verified on-chain
+  aave_health_hashed_8_groth16: 30 proofs verified on-chain
+  uniswap_v2_open_8_groth16: 30 proofs verified on-chain
+  uniswap_v2_hashed_8_groth16: 30 proofs verified on-chain
+  uniswap_v2_hashed_4_plonk: 30 proofs verified on-chain
+  aave_health_open_16_plonk: 30 proofs verified on-chain
+  uniswap_v2_open_1_groth16: 30 proofs verified on-chain
+  uniswap_v2_open_16_groth16: 30 proofs verified on-chain
+  aave_health_open_8_plonk: 30 proofs verified on-chain
+  uniswap_v2_hashed_1_groth16: 30 proofs verified on-chain
+  aave_health_open_4_plonk: 30 proofs verified on-chain
+  uniswap_v2_open_16_plonk: 30 proofs verified on-chain
+  aave_health_hybrid_8_groth16: 30 proofs verified on-chain
+  aave_health_hybrid_4_groth16: 30 proofs verified on-chain
+  uniswap_v2_hybrid_8_groth16: 30 proofs verified on-chain
+  aave_health_hashed_8_plonk: 30 proofs verified on-chain
+  uniswap_v2_hybrid_16_groth16: 30 proofs verified on-chain
+  aave_health_hybrid_1_groth16: 30 proofs verified on-chain
+  aave_health_hashed_1_plonk: 30 proofs verified on-chain
+  uniswap_v2_open_1_plonk: 30 proofs verified on-chain
+  uniswap_v2_hashed_1_plonk: 30 proofs verified on-chain
+  uniswap_v2_hashed_16_groth16: 30 proofs verified on-chain
+  aave_health_hybrid_16_groth16: 30 proofs verified on-chain
+  aave_health_open_8_groth16: 30 proofs verified on-chain
+  aave_health_hashed_4_plonk: 30 proofs verified on-chain
+  aave_health_open_1_groth16: 30 proofs verified on-chain
+  uniswap_v2_hashed_4_groth16: 30 proofs verified on-chain
+[01:50:22] === block 2: 12 configurations, estimate 0.09 h
+[01:50:22] build aave_health_open_7
+[01:50:28] block 2, 1/12 aave_health_open_7_groth16: 5 runs
+[01:50:30] build aave_health_open_5
+[01:50:35] block 2, 2/12 aave_health_open_5_plonk: 5 runs
+[01:50:51] build uniswap_v2_open_5
+[01:50:57] block 2, 3/12 uniswap_v2_open_5_plonk: 5 runs
+[01:51:27] build uniswap_v2_open_6
+[01:51:33] block 2, 4/12 uniswap_v2_open_6_plonk: 5 runs
+[01:52:03] build aave_health_open_6
+[01:52:10] block 2, 5/12 aave_health_open_6_plonk: 5 runs
+[01:52:41] block 2, 6/12 aave_health_open_5_groth16: 5 runs
+[01:52:42] block 2, 7/12 uniswap_v2_open_5_groth16: 5 runs
+[01:52:43] build uniswap_v2_open_7
+[01:52:51] block 2, 8/12 uniswap_v2_open_7_plonk: 5 runs
+[01:53:22] block 2, 9/12 aave_health_open_6_groth16: 5 runs
+[01:53:23] block 2, 10/12 uniswap_v2_open_6_groth16: 5 runs
+[01:53:25] block 2, 11/12 uniswap_v2_open_7_groth16: 5 runs
+[01:53:27] block 2, 12/12 aave_health_open_7_plonk: 5 runs
+[01:53:58] block 2: on-chain verification and gas
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_open_5_PlonkVerifier.sol:149:26:
+    |
+149 |     function verifyProof(uint256[24] calldata _proof, uint256[15] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_open_6_PlonkVerifier.sol:155:26:
+    |
+155 |     function verifyProof(uint256[24] calldata _proof, uint256[18] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_open_7_PlonkVerifier.sol:161:26:
+    |
+161 |     function verifyProof(uint256[24] calldata _proof, uint256[21] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/uniswap_v2_open_5_PlonkVerifier.sol:139:26:
+    |
+139 |     function verifyProof(uint256[24] calldata _proof, uint256[10] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/uniswap_v2_open_6_PlonkVerifier.sol:143:26:
+    |
+143 |     function verifyProof(uint256[24] calldata _proof, uint256[12] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/uniswap_v2_open_7_PlonkVerifier.sol:147:26:
+    |
+147 |     function verifyProof(uint256[24] calldata _proof, uint256[14] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Compiled 12 Solidity files successfully (evm target: paris).
+  aave_health_open_7_groth16: 5 proofs verified on-chain
+  aave_health_open_5_plonk: 5 proofs verified on-chain
+  uniswap_v2_open_5_plonk: 5 proofs verified on-chain
+  uniswap_v2_open_6_plonk: 5 proofs verified on-chain
+  aave_health_open_6_plonk: 5 proofs verified on-chain
+  aave_health_open_5_groth16: 5 proofs verified on-chain
+  uniswap_v2_open_5_groth16: 5 proofs verified on-chain
+  uniswap_v2_open_7_plonk: 5 proofs verified on-chain
+  aave_health_open_6_groth16: 5 proofs verified on-chain
+  uniswap_v2_open_6_groth16: 5 proofs verified on-chain
+  uniswap_v2_open_7_groth16: 5 proofs verified on-chain
+  aave_health_open_7_plonk: 5 proofs verified on-chain
+[01:54:02] === block 3: 20 configurations, estimate 0.09 h
+[01:54:02] block 3, 1/20 aave_health_open_1_plonk_worst_case: 10 runs
+[01:54:09] block 3, 2/20 uniswap_v2_open_1_groth16_medium: 10 runs
+[01:54:10] block 3, 3/20 aave_health_open_1_groth16_large: 10 runs
+[01:54:11] block 3, 4/20 uniswap_v2_open_1_groth16_worst_case: 10 runs
+[01:54:12] block 3, 5/20 aave_health_open_1_groth16_small: 10 runs
+[01:54:13] block 3, 6/20 uniswap_v2_open_1_groth16_large: 10 runs
+[01:54:14] block 3, 7/20 aave_health_open_1_plonk_large: 10 runs
+[01:54:21] block 3, 8/20 aave_health_open_1_groth16_worst_case: 10 runs
+[01:54:22] block 3, 9/20 aave_health_open_1_groth16_boundary: 10 runs
+[01:54:23] block 3, 10/20 uniswap_v2_open_1_plonk_small: 10 runs
+[01:54:36] block 3, 11/20 aave_health_open_1_plonk_small: 10 runs
+[01:54:44] block 3, 12/20 uniswap_v2_open_1_plonk_medium: 10 runs
+[01:54:57] block 3, 13/20 uniswap_v2_open_1_plonk_large: 10 runs
+[01:55:10] block 3, 14/20 uniswap_v2_open_1_groth16_small: 10 runs
+[01:55:11] block 3, 15/20 uniswap_v2_open_1_groth16_boundary: 10 runs
+[01:55:12] block 3, 16/20 aave_health_open_1_plonk_boundary: 10 runs
+[01:55:19] block 3, 17/20 uniswap_v2_open_1_plonk_worst_case: 10 runs
+[01:55:32] block 3, 18/20 uniswap_v2_open_1_plonk_boundary: 10 runs
+[01:55:45] block 3, 19/20 aave_health_open_1_groth16_medium: 10 runs
+[01:55:47] block 3, 20/20 aave_health_open_1_plonk_medium: 10 runs
+[01:55:54] block 3: on-chain verification and gas
+  aave_health_open_1_plonk_worst_case: 10 proofs verified on-chain
+  uniswap_v2_open_1_groth16_medium: 10 proofs verified on-chain
+  aave_health_open_1_groth16_large: 10 proofs verified on-chain
+  uniswap_v2_open_1_groth16_worst_case: 10 proofs verified on-chain
+  aave_health_open_1_groth16_small: 10 proofs verified on-chain
+  uniswap_v2_open_1_groth16_large: 10 proofs verified on-chain
+  aave_health_open_1_plonk_large: 10 proofs verified on-chain
+  aave_health_open_1_groth16_worst_case: 10 proofs verified on-chain
+  aave_health_open_1_groth16_boundary: 10 proofs verified on-chain
+  uniswap_v2_open_1_plonk_small: 10 proofs verified on-chain
+  aave_health_open_1_plonk_small: 10 proofs verified on-chain
+  uniswap_v2_open_1_plonk_medium: 10 proofs verified on-chain
+  uniswap_v2_open_1_plonk_large: 10 proofs verified on-chain
+  uniswap_v2_open_1_groth16_small: 10 proofs verified on-chain
+  uniswap_v2_open_1_groth16_boundary: 10 proofs verified on-chain
+  aave_health_open_1_plonk_boundary: 10 proofs verified on-chain
+  uniswap_v2_open_1_plonk_worst_case: 10 proofs verified on-chain
+  uniswap_v2_open_1_plonk_boundary: 10 proofs verified on-chain
+  aave_health_open_1_groth16_medium: 10 proofs verified on-chain
+  aave_health_open_1_plonk_medium: 10 proofs verified on-chain
+[01:55:56] === block 4: 10 configurations, estimate 1.49 h
+[01:55:56] build aave_health_hybrid_64
+[01:56:16] block 4, 1/10 aave_health_hybrid_64_groth16: 10 runs
+[01:56:38] build uniswap_v2_hashed_64
+[01:57:17] block 4, 2/10 uniswap_v2_hashed_64_plonk: 10 runs
+[02:09:10] build uniswap_v2_open_64
+[02:11:00] block 4, 3/10 uniswap_v2_open_64_groth16: 10 runs
+[02:11:21] block 4, 4/10 uniswap_v2_hashed_64_groth16: 10 runs
+[02:11:45] build aave_health_open_64
+[02:13:13] block 4, 5/10 aave_health_open_64_groth16: 10 runs
+[02:13:32] block 4, 6/10 uniswap_v2_open_64_plonk: 10 runs
+[02:37:53] build uniswap_v2_hybrid_64
+[02:38:15] block 4, 7/10 uniswap_v2_hybrid_64_groth16: 10 runs
+[02:38:36] build aave_health_hashed_64
+[02:39:13] block 4, 8/10 aave_health_hashed_64_plonk: 10 runs
+[02:51:04] block 4, 9/10 aave_health_open_64_plonk: 10 runs
+[03:05:52] block 4, 10/10 aave_health_hashed_64_groth16: 10 runs
+[03:06:14] block 4: on-chain verification and gas
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_hashed_64_PlonkVerifier.sol:121:26:
+    |
+121 |     function verifyProof(uint256[24] calldata _proof, uint256[1] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_open_64_PlonkVerifier.sol:503:26:
+    |
+503 |     function verifyProof(uint256[24] calldata _proof, uint256[192] calldata _pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Contract code size is 46588 bytes and exceeds 24576 bytes (a limit introduced in Spurious Dragon). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+  --> contracts/aave_health_open_64_PlonkVerifier.sol:24:1:
+   |
+24 | contract aave_health_open_64_PlonkVerifier {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Compiled 8 Solidity files successfully (evm target: paris).
+  aave_health_hybrid_64_groth16: 10 proofs verified on-chain
+  uniswap_v2_hashed_64_plonk: 10 proofs verified on-chain
+  uniswap_v2_open_64_groth16: 10 proofs verified on-chain
+  uniswap_v2_hashed_64_groth16: 10 proofs verified on-chain
+  aave_health_open_64_groth16: 10 proofs verified on-chain
+  uniswap_v2_open_64_plonk: 10 proofs verified on-chain
+  uniswap_v2_hybrid_64_groth16: 10 proofs verified on-chain
+  aave_health_hashed_64_plonk: 10 proofs verified on-chain
+  aave_health_open_64_plonk: 10 proofs verified on-chain
+  aave_health_hashed_64_groth16: 10 proofs verified on-chain
+[03:06:21] === block 5: 8 configurations, estimate 0.44 h
+[03:06:21] block 5, 1/8 aave_health_open_4_fflonk: 10 runs
+[03:06:57] block 5, 2/8 uniswap_v2_open_16_fflonk: 10 runs
+[03:12:00] block 5, 3/8 uniswap_v2_open_4_fflonk: 10 runs
+[03:13:10] block 5, 4/8 uniswap_v2_open_1_fflonk: 10 runs
+[03:13:29] block 5, 5/8 aave_health_open_1_fflonk: 10 runs
+[03:13:39] block 5, 6/8 uniswap_v2_open_8_fflonk: 10 runs
+[03:16:01] block 5, 7/8 aave_health_open_8_fflonk: 10 runs
+[03:17:16] block 5, 8/8 aave_health_open_16_fflonk: 10 runs
+[03:19:58] block 5: on-chain verification and gas
+  aave_health_open_4_fflonk: 10 proofs verified on-chain
+  uniswap_v2_open_16_fflonk: 10 proofs verified on-chain
+  uniswap_v2_open_4_fflonk: 10 proofs verified on-chain
+  uniswap_v2_open_1_fflonk: 10 proofs verified on-chain
+  aave_health_open_1_fflonk: 10 proofs verified on-chain
+  uniswap_v2_open_8_fflonk: 10 proofs verified on-chain
+  aave_health_open_8_fflonk: 10 proofs verified on-chain
+  aave_health_open_16_fflonk: 10 proofs verified on-chain
+[03:20:00] === block 6: 6 configurations, estimate 2.21 h
+[03:20:00] build aave_health_open_256
+[03:20:55] block 6, 1/6 aave_health_open_256_groth16: 10 runs
+[03:22:00] build uniswap_v2_hashed_256
+[03:24:30] block 6, 2/6 uniswap_v2_hashed_256_groth16: 10 runs
+[03:25:59] block 6, 3/6 uniswap_v2_hashed_256_plonk: 10 runs
+[04:13:32] build uniswap_v2_open_256
+[04:14:38] block 6, 4/6 uniswap_v2_open_256_groth16: 10 runs
+[04:15:46] build aave_health_hashed_256
+[04:18:08] block 6, 5/6 aave_health_hashed_256_plonk: 10 runs
+[05:05:31] block 6, 6/6 aave_health_hashed_256_groth16: 10 runs
+[05:06:55] block 6: on-chain verification and gas
+Warning: Contract code size is 77289 bytes and exceeds 24576 bytes (a limit introduced in Spurious Dragon). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+  --> contracts/aave_health_open_256_Groth16Verifier.sol:23:1:
+   |
+23 | contract aave_health_open_256_Groth16Verifier {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Warning: Contract code size is 49889 bytes and exceeds 24576 bytes (a limit introduced in Spurious Dragon). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+  --> contracts/uniswap_v2_open_256_Groth16Verifier.sol:23:1:
+   |
+23 | contract uniswap_v2_open_256_Groth16Verifier {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Compiled 4 Solidity files successfully (evm target: paris).
+  aave_health_open_256_groth16: 10 proofs verified on-chain
+  uniswap_v2_hashed_256_groth16: 10 proofs verified on-chain
+  uniswap_v2_hashed_256_plonk: 10 proofs verified on-chain
+  uniswap_v2_open_256_groth16: 10 proofs verified on-chain
+  aave_health_hashed_256_plonk: 10 proofs verified on-chain
+  aave_health_hashed_256_groth16: 10 proofs verified on-chain
+[05:07:06] finished
+2026-12-28T05:07:22 runner exit code 0
