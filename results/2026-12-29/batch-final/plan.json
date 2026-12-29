@@ -1,0 +1,347 @@
+{
+  "plan": "final",
+  "seed": "night-2026-12-28",
+  "excluded": [],
+  "warmup_runs": 1,
+  "started_at": "2026-12-28T22:28:33.659Z",
+  "deadline": null,
+  "environment": {
+    "recorded_at": "2026-12-28T22:28:33.666Z",
+    "git_commit": "c9d0ed32046043f92571a0407eb44967f558f531",
+    "macos": "27.3",
+    "node": "20.20.2",
+    "circom": "2.2.3",
+    "circom_flag": "--O1",
+    "snarkjs": "0.7.6",
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "hardhat": "2.28.6",
+    "hardfork": "osaka",
+    "solc": {
+      "version": "0.8.20",
+      "optimizer": true,
+      "runs": 200,
+      "evmVersion": "paris"
+    },
+    "gas_includes_21000_base": true,
+    "machine": {
+      "model": "Mac16,12",
+      "cpu": "Apple M4",
+      "cores": 10,
+      "ram_bytes": 17179869184,
+      "os": "Darwin 27.3.0 arm64"
+    }
+  },
+  "order": [
+    {
+      "id": "uniswap_v2_hybrid_64_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 64,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_1_fflonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hybrid_4_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hybrid_16_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 16,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_8_fflonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 8,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hybrid_8_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 8,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_16_fflonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 16,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_1_fflonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 1,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hybrid_1_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hybrid_1_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hybrid_16_fflonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 16,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hybrid_8_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 8,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_4_fflonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 4,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hybrid_8_fflonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 8,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hybrid_64_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 64,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_open_1_groth16",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "open",
+      "n": 1,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_4_fflonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 4,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_16_fflonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 16,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_open_8_fflonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "open",
+      "n": 8,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hybrid_4_fflonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 4,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hybrid_4_fflonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 4,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hybrid_16_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 16,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hybrid_16_fflonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 16,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hybrid_1_fflonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 1,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hybrid_1_fflonk",
+      "block": 1,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 1,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hybrid_8_fflonk",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 8,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hybrid_4_groth16",
+      "block": 1,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 4,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hybrid_256_groth16",
+      "block": 7,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 256,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hybrid_256_groth16",
+      "block": 7,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 256,
+      "system": "groth16",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "aave_health_hybrid_64_fflonk",
+      "block": 8,
+      "circuit": "aave_health",
+      "mode": "hybrid",
+      "n": 64,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    },
+    {
+      "id": "uniswap_v2_hybrid_64_fflonk",
+      "block": 8,
+      "circuit": "uniswap_v2",
+      "mode": "hybrid",
+      "n": 64,
+      "system": "fflonk",
+      "input": "generated",
+      "runs": 10
+    }
+  ]
+}

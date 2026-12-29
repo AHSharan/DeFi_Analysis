@@ -29,4 +29,5 @@ Benchmarks for a preprint. Circuits: Uniswap V2 swap and Aave health factor, sin
 - For HASHED and HYBRID, report `full_gas`. `proof_only_gas` is not the full cost.
 - Gas is `gasUsed` of a mined transaction, 21,000 base included. Proof size is bytes on-chain.
 - Never run anything else on the machine during timed runs.
-- 2026-12-28 results: gas from `batch-night`; proving times at N = 1, 4, 8, 16 (except FFLONK) from `batch-block1-repeat`.
+- The published table is `results/2026-12-29/combined/main_table.md`, made from `batch-night`, `batch-block1-repeat` and
+  `batch-final`, in that order. `sources.csv` next to it lists the source of every value.

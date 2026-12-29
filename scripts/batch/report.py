@@ -318,7 +318,7 @@ def line_figure(report, rows, name, value, spread, ylabel, sizes):
         ax.yaxis.set_tick_params(labelleft=True)
     axes[0].set_ylim(min(lows) / 1.4, max(highs) * 1.4)
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=6, frameon=False, bbox_to_anchor=(0.5, 1.04),
+    fig.legend(handles, labels, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.98),
                labelcolor=INK, fontsize=9)
     fig.tight_layout()
     save(fig, report, name)
@@ -340,7 +340,7 @@ def cheapest_figure(report, rows, summary):
         style(ax, title, "Gas per operation" if ax is axes[0] else "")
         ax.grid(False, axis="x")
         ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
-    fig.legend(used.values(), used.keys(), loc="upper center", ncol=6, frameon=False, bbox_to_anchor=(0.5, 1.05),
+    fig.legend(used.values(), used.keys(), loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.98),
                labelcolor=INK, fontsize=9)
     fig.tight_layout()
     save(fig, report, "cheapest_gas")

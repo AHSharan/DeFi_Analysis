@@ -1,0 +1,160 @@
+2026-12-29T01:27:36 apps open: Terminal, Finder, QuickTime Player, Code, Preview, Pages, Safari, WhatsApp
+2026-12-29T01:27:42 start check: AC=1 idle=96.13% photo=[] quiet=1/3
+2026-12-29T01:28:08 start check: AC=1 idle=95.88% photo=[] quiet=2/3
+2026-12-29T01:28:33 start check: AC=1 idle=95.92% photo=[] quiet=3/3
+Now drawing from 'AC Power'
+[01:28:33] === block 1: 27 configurations, estimate 0.98 h
+[01:28:33] build uniswap_v2_open_1
+[01:28:37] build uniswap_v2_hybrid_64
+[01:29:17] block 1, 1/27 uniswap_v2_hybrid_64_groth16: 10 runs
+[01:29:38] block 1, 2/27 uniswap_v2_open_1_fflonk: 10 runs
+[01:29:56] build uniswap_v2_hybrid_4
+[01:30:03] block 1, 3/27 uniswap_v2_hybrid_4_groth16: 10 runs
+[01:30:06] build uniswap_v2_hybrid_16
+[01:30:20] block 1, 4/27 uniswap_v2_hybrid_16_groth16: 10 runs
+[01:30:27] build uniswap_v2_open_8
+[01:30:31] block 1, 5/27 uniswap_v2_open_8_fflonk: 10 runs
+[01:32:53] build uniswap_v2_hybrid_8
+[01:33:02] block 1, 6/27 uniswap_v2_hybrid_8_groth16: 10 runs
+[01:33:06] build uniswap_v2_open_16
+[01:33:16] block 1, 7/27 uniswap_v2_open_16_fflonk: 10 runs
+[01:38:17] build aave_health_open_1
+[01:38:18] block 1, 8/27 aave_health_open_1_fflonk: 10 runs
+[01:38:29] build aave_health_hybrid_1
+[01:38:33] block 1, 9/27 aave_health_hybrid_1_groth16: 10 runs
+[01:38:35] build uniswap_v2_hybrid_1
+[01:38:40] block 1, 10/27 uniswap_v2_hybrid_1_groth16: 10 runs
+[01:38:42] block 1, 11/27 uniswap_v2_hybrid_16_fflonk: 10 runs
+[01:43:11] build aave_health_hybrid_8
+[01:43:21] block 1, 12/27 aave_health_hybrid_8_groth16: 10 runs
+[01:43:25] build uniswap_v2_open_4
+[01:43:28] block 1, 13/27 uniswap_v2_open_4_fflonk: 10 runs
+[01:44:40] block 1, 14/27 uniswap_v2_hybrid_8_fflonk: 10 runs
+[01:46:55] build aave_health_hybrid_64
+[01:47:34] block 1, 15/27 aave_health_hybrid_64_groth16: 10 runs
+[01:47:55] block 1, 16/27 uniswap_v2_open_1_groth16: 10 runs
+[01:47:56] build aave_health_open_4
+[01:47:58] block 1, 17/27 aave_health_open_4_fflonk: 10 runs
+[01:48:35] build aave_health_open_16
+[01:48:41] block 1, 18/27 aave_health_open_16_fflonk: 10 runs
+[01:51:24] build aave_health_open_8
+[01:51:27] block 1, 19/27 aave_health_open_8_fflonk: 10 runs
+[01:52:42] block 1, 20/27 uniswap_v2_hybrid_4_fflonk: 10 runs
+[01:53:51] build aave_health_hybrid_4
+[01:53:57] block 1, 21/27 aave_health_hybrid_4_fflonk: 10 runs
+[01:55:06] build aave_health_hybrid_16
+[01:55:20] block 1, 22/27 aave_health_hybrid_16_groth16: 10 runs
+[01:55:27] block 1, 23/27 aave_health_hybrid_16_fflonk: 10 runs
+[01:59:51] block 1, 24/27 aave_health_hybrid_1_fflonk: 10 runs
+[02:00:27] block 1, 25/27 uniswap_v2_hybrid_1_fflonk: 10 runs
+[02:01:02] block 1, 26/27 aave_health_hybrid_8_fflonk: 10 runs
+[02:03:17] block 1, 27/27 aave_health_hybrid_4_groth16: 10 runs
+[02:03:19] block 1: on-chain verification and gas
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_hybrid_16_FflonkVerifier.sol:166:26:
+    |
+166 |     function verifyProof(bytes32[24] calldata proof, uint256[3] calldata pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_hybrid_8_FflonkVerifier.sol:166:26:
+    |
+166 |     function verifyProof(bytes32[24] calldata proof, uint256[3] calldata pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_open_16_FflonkVerifier.sol:256:26:
+    |
+256 |     function verifyProof(bytes32[24] calldata proof, uint256[48] calldata pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/aave_health_open_8_FflonkVerifier.sol:208:26:
+    |
+208 |     function verifyProof(bytes32[24] calldata proof, uint256[24] calldata pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/uniswap_v2_hybrid_16_FflonkVerifier.sol:166:26:
+    |
+166 |     function verifyProof(bytes32[24] calldata proof, uint256[3] calldata pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/uniswap_v2_hybrid_8_FflonkVerifier.sol:166:26:
+    |
+166 |     function verifyProof(bytes32[24] calldata proof, uint256[3] calldata pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/uniswap_v2_open_16_FflonkVerifier.sol:224:26:
+    |
+224 |     function verifyProof(bytes32[24] calldata proof, uint256[32] calldata pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/uniswap_v2_open_8_FflonkVerifier.sol:192:26:
+    |
+192 |     function verifyProof(bytes32[24] calldata proof, uint256[16] calldata pubSignals) public view returns (bool) {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Warning: Contract code size is 28611 bytes and exceeds 24576 bytes (a limit introduced in Spurious Dragon). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+  --> contracts/aave_health_open_16_FflonkVerifier.sol:23:1:
+   |
+23 | contract aave_health_open_16_FflonkVerifier {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Compiled 19 Solidity files successfully (evm target: paris).
+  uniswap_v2_hybrid_64_groth16: 10 proofs verified on-chain
+  uniswap_v2_open_1_fflonk: 10 proofs verified on-chain
+  uniswap_v2_hybrid_4_groth16: 10 proofs verified on-chain
+  uniswap_v2_hybrid_16_groth16: 10 proofs verified on-chain
+  uniswap_v2_open_8_fflonk: 10 proofs verified on-chain
+  uniswap_v2_hybrid_8_groth16: 10 proofs verified on-chain
+  uniswap_v2_open_16_fflonk: 10 proofs verified on-chain
+  aave_health_open_1_fflonk: 10 proofs verified on-chain
+  aave_health_hybrid_1_groth16: 10 proofs verified on-chain
+  uniswap_v2_hybrid_1_groth16: 10 proofs verified on-chain
+  uniswap_v2_hybrid_16_fflonk: 10 proofs verified on-chain
+  aave_health_hybrid_8_groth16: 10 proofs verified on-chain
+  uniswap_v2_open_4_fflonk: 10 proofs verified on-chain
+  uniswap_v2_hybrid_8_fflonk: 10 proofs verified on-chain
+  aave_health_hybrid_64_groth16: 10 proofs verified on-chain
+  uniswap_v2_open_1_groth16: 10 proofs verified on-chain
+  aave_health_open_4_fflonk: 10 proofs verified on-chain
+  aave_health_open_16_fflonk: 10 proofs verified on-chain
+  aave_health_open_8_fflonk: 10 proofs verified on-chain
+  uniswap_v2_hybrid_4_fflonk: 10 proofs verified on-chain
+  aave_health_hybrid_4_fflonk: 10 proofs verified on-chain
+  aave_health_hybrid_16_groth16: 10 proofs verified on-chain
+  aave_health_hybrid_16_fflonk: 10 proofs verified on-chain
+  aave_health_hybrid_1_fflonk: 10 proofs verified on-chain
+  uniswap_v2_hybrid_1_fflonk: 10 proofs verified on-chain
+  aave_health_hybrid_8_fflonk: 10 proofs verified on-chain
+  aave_health_hybrid_4_groth16: 10 proofs verified on-chain
+[02:03:26] === block 7: 2 configurations, estimate 0.13 h
+[02:03:26] build uniswap_v2_hybrid_256
+[02:04:44] block 7, 1/2 uniswap_v2_hybrid_256_groth16: 10 runs
+[02:06:00] build aave_health_hybrid_256
+[02:07:15] block 7, 2/2 aave_health_hybrid_256_groth16: 10 runs
+[02:08:32] block 7: on-chain verification and gas
+Compiled 2 Solidity files successfully (evm target: paris).
+  uniswap_v2_hybrid_256_groth16: 10 proofs verified on-chain
+  aave_health_hybrid_256_groth16: 10 proofs verified on-chain
+[02:08:34] === block 8: 2 configurations, estimate 0.98 h
+[02:08:34] block 8, 1/2 aave_health_hybrid_64_fflonk: 10 runs
+[02:27:38] block 8, 2/2 uniswap_v2_hybrid_64_fflonk: 10 runs
+[02:46:52] block 8: on-chain verification and gas
+  aave_health_hybrid_64_fflonk: 10 proofs verified on-chain
+  uniswap_v2_hybrid_64_fflonk: 10 proofs verified on-chain
+[02:46:54] finished
+2026-12-29T02:47:39 runner exit code 0

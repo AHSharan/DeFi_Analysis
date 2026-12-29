@@ -1,0 +1,103 @@
+{
+  "total": 12,
+  "failed": 0,
+  "soundness_check_passed": true,
+  "results": [
+    {
+      "circuit": "uniswap_v2",
+      "case": "valid_input",
+      "expected": "accepted",
+      "actual": "accepted",
+      "reason": "all constraints satisfied",
+      "passed": true
+    },
+    {
+      "circuit": "uniswap_v2",
+      "case": "wrong_amountOut",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 90 ",
+      "passed": true
+    },
+    {
+      "circuit": "uniswap_v2",
+      "case": "wrong_commitment",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 ",
+      "passed": true
+    },
+    {
+      "circuit": "uniswap_v2",
+      "case": "wrong_amountIn",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 ",
+      "passed": true
+    },
+    {
+      "circuit": "uniswap_v2",
+      "case": "wrong_reserveIn",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 ",
+      "passed": true
+    },
+    {
+      "circuit": "uniswap_v2",
+      "case": "swapped_reserves",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template UniswapV2Swap_76 line: 45 ",
+      "passed": true
+    },
+    {
+      "circuit": "aave_health",
+      "case": "valid_input",
+      "expected": "accepted",
+      "actual": "accepted",
+      "reason": "all constraints satisfied",
+      "passed": true
+    },
+    {
+      "circuit": "aave_health",
+      "case": "wrong_healthFactor",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 74 ",
+      "passed": true
+    },
+    {
+      "circuit": "aave_health",
+      "case": "flipped_isHealthy",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 82 ",
+      "passed": true
+    },
+    {
+      "circuit": "aave_health",
+      "case": "wrong_commitment",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 ",
+      "passed": true
+    },
+    {
+      "circuit": "aave_health",
+      "case": "wrong_collateral",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 ",
+      "passed": true
+    },
+    {
+      "circuit": "aave_health",
+      "case": "wrong_threshold",
+      "expected": "rejected",
+      "actual": "rejected",
+      "reason": "Error: Assert Failed. Error in template AaveHealthFactor_79 line: 43 ",
+      "passed": true
+    }
+  ]
+}
